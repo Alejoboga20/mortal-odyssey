@@ -233,7 +233,10 @@ mapped or vibrates.
 
 ### Testing physical controllers
 
-**Not done yet.** On the computer with the controllers, open `/controllers` as described above
+The project owner confirmed on 2026-12-26 that physical controllers work on macOS. Models, connection
+types and individual steps were not recorded, and Windows is untested.
+
+On the computer with the controllers, open `/controllers` as described above
 (locally: <http://localhost:5173/controllers>) in Chrome or Edge:
 
 1. Under "Advanced", "Secure context" says yes and "Gamepad API" says available.
