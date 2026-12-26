@@ -7,6 +7,7 @@ import { InputSystem } from './input-system.ts';
 export type { InputState } from './input-system.ts';
 export type { Vibration } from './adapters/gamepad.ts';
 export {
+  INPUT_ACTIONS,
   LOCAL_PLAYER_SLOTS,
   type ActionEvent,
   type ActionPhase,

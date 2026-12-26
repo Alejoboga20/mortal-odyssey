@@ -69,6 +69,8 @@ export interface InputDevice {
   /** Whether the default bindings apply. Without them a device only offers raw input. */
   readonly hasStandardMapping: boolean;
   readonly canVibrate: boolean;
+  /** Which labels its buttons carry. A guess for display, `xbox` when unknown. */
+  readonly gamepadFamily: 'xbox' | 'playstation';
 }
 
 export interface ActionEvent {

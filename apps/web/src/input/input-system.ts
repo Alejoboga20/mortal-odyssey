@@ -4,6 +4,7 @@ import { ActionTracker, combineReaders, type ActionChange } from './action-track
 import {
   canGamepadVibrate,
   gamepadDisplayName,
+  gamepadFamily,
   getGamepadAvailability,
   normalizeGamepad,
   readGamepads,
@@ -47,6 +48,7 @@ const KEYBOARD_MOUSE: InputDevice = {
   name: 'Keyboard and mouse',
   hasStandardMapping: true,
   canVibrate: false,
+  gamepadFamily: 'xbox',
 };
 
 /** State that changes rarely, so React may observe it. Never put per-frame input here. */
@@ -97,7 +99,8 @@ export class InputSystem {
   readonly application: InputReader;
 
   readonly #config: InputConfig;
-  readonly #bindings: InputBindings;
+  /** For showing people which control does what. */
+  readonly bindings: InputBindings;
   readonly #keyboard = new KeyboardAdapter();
   readonly #mouse = new MouseAdapter();
   /** By `Gamepad.index`, which only identifies a controller while it stays connected. */
@@ -119,7 +122,7 @@ export class InputSystem {
 
   constructor(config = DEFAULT_INPUT_CONFIG, bindings = DEFAULT_BINDINGS) {
     this.#config = config;
-    this.#bindings = bindings;
+    this.bindings = bindings;
     this.#trackers.set(KEYBOARD_MOUSE_ID, new ActionTracker(config));
     this.application = combineReaders(() => this.#trackers.values());
     const player = (slot: LocalPlayerSlot) =>
@@ -261,7 +264,7 @@ export class InputSystem {
     const keys = this.#keyboard.read();
     const mouse = this.#mouse.read();
     this.#raw.set(KEYBOARD_MOUSE_ID, { kind: 'keyboard-mouse', keys, mouse });
-    this.#update(KEYBOARD_MOUSE, mapKeyboardAndMouse(keys, mouse, this.#bindings), now);
+    this.#update(KEYBOARD_MOUSE, mapKeyboardAndMouse(keys, mouse, this.bindings), now);
   }
 
   #readGamepads(now: number): void {
@@ -272,7 +275,7 @@ export class InputSystem {
       this.#raw.set(device.id, { kind: 'gamepad', ...raw });
       // Without a known layout, guessing would trigger the wrong actions.
       const sample = device.hasStandardMapping
-        ? mapGamepad(normalizeGamepad(raw, this.#config.deadZones), this.#bindings.gamepad)
+        ? mapGamepad(normalizeGamepad(raw, this.#config.deadZones), this.bindings.gamepad)
         : NEUTRAL_SAMPLE;
       this.#update(device, sample, now);
     }
@@ -332,6 +335,7 @@ export class InputSystem {
       name: gamepadDisplayName(pad.id),
       hasStandardMapping: pad.mapping === 'standard',
       canVibrate: canGamepadVibrate(pad),
+      gamepadFamily: gamepadFamily(pad.id),
     };
     this.#gamepads.set(pad.index, { device, browserId: pad.id });
     this.#trackers.set(device.id, new ActionTracker(this.#config));

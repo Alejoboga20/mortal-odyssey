@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { inputSystem, type ActionEvent } from '../../../input/index.ts';
+import { inputSystem, type ActionEvent } from '../../input/index.ts';
 
 const LENGTH = 8;
 

@@ -7,6 +7,7 @@ import type { InputAction } from '../types.ts';
 import {
   canGamepadVibrate,
   gamepadDisplayName,
+  gamepadFamily,
   getGamepadAvailability,
   normalizeGamepad,
   readGamepads,
@@ -75,6 +76,17 @@ describe('gamepadDisplayName', () => {
     ['', 'Unnamed controller'],
   ])('turns "%s" into "%s"', (id, name) => {
     expect(gamepadDisplayName(id)).toBe(name);
+  });
+});
+
+describe('gamepadFamily', () => {
+  it.each([
+    ['Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 09cc)', 'playstation'],
+    ['054c-0ce6-DualSense Wireless Controller', 'playstation'],
+    ['Xbox Wireless Controller (STANDARD GAMEPAD Vendor: 045e Product: 0b13)', 'xbox'],
+    ['Unknown pad', 'xbox'],
+  ])('recognizes "%s" as %s', (id, family) => {
+    expect(gamepadFamily(id)).toBe(family);
   });
 });
 

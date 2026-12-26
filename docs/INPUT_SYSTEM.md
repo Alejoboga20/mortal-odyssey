@@ -5,9 +5,18 @@ people at one screen. It lives in `apps/web/src/input`, uses the browser's own A
 no gameplay. The backend is not involved.
 
 **Rule:** outside that directory, consume actions. Never read `navigator.getGamepads()`, keys or
-button indexes. The input diagnostics page is the one exception, because showing them is its purpose.
+button indexes. The controllers page is the one exception, because showing them is its purpose.
 
-![Input diagnostics with four simulated controllers](images/input-diagnostics.png)
+![Controllers page with simulated controllers](images/controllers.png)
+
+## Controllers page
+
+`/controllers` checks controllers before playing. Unlike the technical diagnostics page it is part of
+production builds. Each player's card draws the device, lights what is pressed and lists what every
+control does, with Xbox or PlayStation labels. "Advanced" holds the environment, the event log and
+raw input. PlayStation controllers are recognized by name or vendor code, for the labels only.
+
+It is a tool: not the game's player selection, and no precedent for its visual identity.
 
 ## Architecture
 
@@ -151,7 +160,7 @@ run.
 | Firefox      | Yes         | No                       |
 
 The mapping and vibration also depend on the operating system, its driver and the connection (USB or
-Bluetooth). The diagnostics page shows what was detected. Chrome or Edge is recommended.
+Bluetooth). The controllers page shows what was detected. Chrome or Edge is recommended.
 
 **Discovery:** to prevent fingerprinting, browsers hide controllers until a button is pressed while
 the page is visible and focused.
@@ -166,7 +175,7 @@ often precedes a restriction. Firefox's release notes for version 91 say that it
 its current source has no such check. So plain HTTP may work, and must not be relied on. The
 diagnostics page warns about it and keeps working if it can.
 
-![Warning on an insecure origin](images/input-insecure-origin.png)
+![Warning on an insecure origin](images/controllers-insecure-origin.png)
 
 ## Remote access through the homelab
 
@@ -193,7 +202,7 @@ configuration, so run it yourself:
    tailscale serve --https=443 off     # undo
    ```
 
-3. Open `https://homelab.your-tailnet.ts.net/diagnostics/input` on the gaming PC.
+3. Open `https://homelab.your-tailnet.ts.net/controllers` on the gaming PC.
 
 `WEB_HOST=127.0.0.1` is enough then. Machine names with certificates appear in public certificate
 logs. Do not use `tailscale funnel`: it publishes the development server to the internet.
@@ -204,7 +213,7 @@ logs. Do not use `tailscale funnel`: it publishes the development server to the 
 ssh -N -L 5173:localhost:5173 <user>@<homelab-hostname>
 ```
 
-Then open <http://localhost:5173/diagnostics/input>. Windows 10 and 11 include `ssh`.
+Then open <http://localhost:5173/controllers>. Windows 10 and 11 include `ssh`.
 
 ### Not recommended
 
@@ -219,15 +228,15 @@ mapped or vibrates.
 
 | Test                                     | Covers                                                          |
 | ---------------------------------------- | --------------------------------------------------------------- |
-| `pnpm --filter @mortal-odyssey/web test` | Every module and the diagnostics page, in jsdom                 |
+| `pnpm --filter @mortal-odyssey/web test` | Every module and the controllers page, in jsdom                 |
 | `pnpm test:e2e` (`input.spec.ts`)        | The page in Chromium, simulated controllers, plain HTTP warning |
 
 ### Testing physical controllers
 
-**Not done yet.** On the computer with the controllers, open `/diagnostics/input` as described above
-(locally: <http://localhost:5173/diagnostics/input>) in Chrome or Edge:
+**Not done yet.** On the computer with the controllers, open `/controllers` as described above
+(locally: <http://localhost:5173/controllers>) in Chrome or Edge:
 
-1. "Secure context" says yes and "Gamepad API" says available.
+1. Under "Advanced", "Secure context" says yes and "Gamepad API" says available.
 2. Connect four controllers, click the page and press A / Cross on each. They take slots 1 to 4, each
    with mapping "standard".
 3. On each one, press every button and move both sticks and triggers. Only that player's panel
@@ -253,5 +262,5 @@ Nothing here is implemented.
 - Game sessions relate slots to participants. The slot itself stays an input concept.
 - Input becomes a game command in the client, and the rules in `game-core` receive that command,
   never an action or a device.
-- A player selection screen would enable joining and call the same functions as the diagnostics page.
+- A player selection screen would enable joining and call the same functions as the controllers page.
 - Persisting preferences belongs in the browser. Physical controller identifiers are not stored.

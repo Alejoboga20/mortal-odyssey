@@ -59,7 +59,8 @@ applications resolve them. Delete it when a real export exists.
 
 ## Frontend
 
-- `App` lazily loads the diagnostics pages (`/` and `/diagnostics/input`) in development only. Production builds contain a
+- `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
+  page (`/`) in development only. Any static host must answer `/controllers` with `index.html`. Production builds contain a
   placeholder message and no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
   no GPU.

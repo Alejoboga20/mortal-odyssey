@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
-import { inputSystem, type InputDevice } from '../../../input/index.ts';
-import type { RawInput } from '../../../input/input-system.ts';
+import { inputSystem, type InputDevice } from '../../input/index.ts';
+import type { RawInput } from '../../input/input-system.ts';
 import { useInputFrame } from './use-input-frame.ts';
 
 const list = (values: readonly number[]) =>

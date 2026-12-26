@@ -9,7 +9,7 @@ import { useDiagnosticsStore } from '../../stores/diagnostics-store.ts';
 import { Button } from '../ui/button.tsx';
 import { PingTest } from './PingTest.tsx';
 import { ScenePanel } from './ScenePanel.tsx';
-import { StatusRow } from './StatusRow.tsx';
+import { StatusRow } from '../StatusRow.tsx';
 
 /** Development-only page that verifies the technology stack. Not part of the game's UI. */
 export default function DiagnosticsPage() {
@@ -23,8 +23,8 @@ export default function DiagnosticsPage() {
       <header>
         <h1 className="text-xl font-medium">Mortal Odyssey</h1>
         <p className="text-sm text-muted-foreground">Technical diagnostics (development only)</p>
-        <a href="/diagnostics/input" className="text-sm underline">
-          Input diagnostics
+        <a href="/controllers" className="text-sm underline">
+          Controllers
         </a>
       </header>
 

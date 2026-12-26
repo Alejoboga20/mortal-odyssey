@@ -150,7 +150,7 @@ CI does not run graphical tests, because software rendering is slow and its timi
 | Port already in use                         | Change `WEB_PORT`, `SERVER_PORT`, or `POSTGRES_PORT` together with `DATABASE_URL` |
 | Changed credentials are rejected            | They only apply to a new volume. Restore the old values or alter the user         |
 | "3D rendering is unavailable"               | Enable hardware acceleration in the browser and check `chrome://gpu`              |
-| Controller not found                        | Click the page and press a button on it. Then see `/diagnostics/input`            |
+| Controller not found                        | Click the page and press a button on it. Then see `/controllers`                  |
 | `THREE.Clock` deprecation warning           | Comes from React Three Fiber. Harmless                                            |
 
 ## Version constraints

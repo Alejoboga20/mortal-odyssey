@@ -93,6 +93,10 @@ export function gamepadDisplayName(id: string): string {
   return name || 'Unnamed controller';
 }
 
+/** Sony's vendor code covers controllers that only call themselves "Wireless Controller". */
+export const gamepadFamily = (id: string) =>
+  /054c|sony|playstation|dualshock|dualsense/i.test(id) ? 'playstation' : 'xbox';
+
 /** TypeScript declares these as always present, which is not true in every browser. */
 type MaybeActuator = (GamepadHapticActuator & { effects?: readonly string[] }) | null | undefined;
 

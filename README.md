@@ -32,7 +32,7 @@ pnpm dev        # starts the frontend and the backend
 ```
 
 Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
-<http://localhost:5173/diagnostics/input>.
+<http://localhost:5173/controllers>.
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
 
