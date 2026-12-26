@@ -12,6 +12,7 @@ export const INPUT_ACTIONS = [
   'SECONDARY_ACTION',
   'PREVIOUS_TAB',
   'NEXT_TAB',
+  'TOGGLE_FULLSCREEN',
 ] as const;
 export type InputAction = (typeof INPUT_ACTIONS)[number];
 

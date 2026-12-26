@@ -59,18 +59,24 @@ applications resolve them. Delete it when a real export exists.
 
 ## Frontend
 
+- `ApplicationShell` hosts every page: a rendering surface, the interface over it, and an overlay with
+  the full-screen control and notices. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md).
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
-  page (`/`) in development only. Any static host must answer `/controllers` with `index.html`. Production builds contain a
-  placeholder message and no diagnostics code.
+  page (`/`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
+  no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
   no GPU.
 - `scenes/` holds React Three Fiber scenes, loaded lazily because Three.js is large.
-  `scenes/diagnostics` is isolated and not a base for game scenes.
+  `SceneCanvas` creates the renderer for all of them. `scenes/diagnostics` is isolated and not a base
+  for game scenes.
 - Without WebGL 2, after losing the context, or if the scene throws, a message replaces the
   canvas and the rest of the page keeps working.
 - `input/` turns keyboard, mouse and up to four controllers into semantic actions per local
   player. It is the only code that reads devices, and is independent of React and of the rendering
   loop. See [INPUT_SYSTEM.md](INPUT_SYSTEM.md).
+- `display/` owns full screen, display preferences (saved in the browser only) and graphics presets.
+  `pwa/` handles installation and new versions. There is no service worker.
 - `stores/` holds Zustand stores, `services/` network access without React, `hooks/` the glue.
   `models/` and `animations/` are reserved for loading runtime assets, `audio/` for Howler.js.
 
@@ -141,12 +147,12 @@ Time, randomness and I/O are passed in, never read from the environment.
 
 ## Testing
 
-| Level       | Tool                          | Needs               | Covers                                                         |
-| ----------- | ----------------------------- | ------------------- | -------------------------------------------------------------- |
-| Unit        | Vitest, React Testing Library | Nothing             | Packages, configuration, UI states                             |
-| Integration | Vitest, Supertest             | PostgreSQL          | Real Nest application, database, Socket.IO                     |
-| Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; simulated controllers; WebGL not assumed |
-| No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                                           |
-| Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders and animates, on the CPU                     |
+| Level       | Tool                          | Needs               | Covers                                                                                      |
+| ----------- | ----------------------------- | ------------------- | ------------------------------------------------------------------------------------------- |
+| Unit        | Vitest, React Testing Library | Nothing             | Packages, configuration, UI states                                                          |
+| Integration | Vitest, Supertest             | PostgreSQL          | Real Nest application, database, Socket.IO                                                  |
+| Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; simulated controllers; full screen and preferences; WebGL not assumed |
+| No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                                                                        |
+| Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders, animates and follows the presets, on the CPU                             |
 
 Integration and browser tests use a separate database whose name must end in `_test`.

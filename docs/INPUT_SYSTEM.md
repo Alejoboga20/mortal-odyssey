@@ -46,9 +46,9 @@ flowchart LR
 
 ## Consuming input
 
-Call `useInputSystem()` in a component that stays mounted while anything needs input, ideally the
-application's root: when its last user unmounts, controllers are forgotten and must join again. Then read it in
-one of two ways. Neither renders React.
+The application shell runs the system for the whole session (`useInputSystem()`), so screens only read
+it, in one of two ways. Neither renders React. If it ever stopped, controllers would be forgotten and
+have to join again.
 
 ```ts
 import { inputSystem } from '../input/index.ts';
@@ -83,8 +83,7 @@ const stop = inputSystem.onAction(({ player, action, type, value }) => {});
 | Other gamepads     | Raw input only. Their layout is unknown, so guessing would misfire actions |
 
 Typing in a field, pressing Enter or Space on a focused button, clicking page controls and browser
-shortcuts do not produce actions. Escape also leaves the browser's full-screen mode; pages cannot
-prevent that.
+shortcuts do not produce actions. Escape also leaves full screen; pages cannot prevent that.
 
 ## Actions and default bindings
 
@@ -101,9 +100,13 @@ Provisional defaults, not final gameplay bindings.
 | `SECONDARY_ACTION`    | Y / Triangle, left trigger   | F                | Right |
 | `PREVIOUS_TAB`        | Left bumper                  | Q                |       |
 | `NEXT_TAB`            | Right bumper                 | E                |       |
+| `TOGGLE_FULLSCREEN`   | Right stick button           | V                |       |
 | `NAVIGATION` (analog) | Left stick                   | Arrow keys, WASD |       |
 | `SECONDARY` (analog)  | Right stick                  |                  |       |
 | `POINTER`, `SCROLL`   |                              |                  | Yes   |
+
+`TOGGLE_FULLSCREEN` is handled by the application shell, for any device, assigned or not. Browsers do
+not let a controller enter full screen: see [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md#browser-restrictions).
 
 To add an action, add it to `INPUT_ACTIONS`; TypeScript then requires its bindings. `InputSystem`
 receives its bindings as a parameter, so per-player or user-defined ones can be added without
@@ -121,6 +124,7 @@ touching consumers. There is no remapping interface yet.
 - **Lost focus:** everything is released, and nothing is read until the page has focus again. A
   button still held then is ignored until it is let go. Clicking in the developer tools counts as
   losing focus.
+- **Full screen:** entering or leaving releases everything once. Slots and the loop are unaffected.
 
 ## Local players
 
@@ -243,7 +247,7 @@ On the computer with the controllers, open `/controllers` as described above
 2. Connect four controllers, click the page and press A / Cross on each. They take slots 1 to 4, each
    with mapping "standard".
 3. On each one, press every button and move both sticks and triggers. Only that player's panel
-   reacts, with the right labels.
+   reacts, with the right labels. The right stick button also toggles full screen.
 4. Let go of the sticks: they read 0.00. If one does not, compare "Raw input" with the dead zone in
    `config.ts`.
 5. Have four people press and move at the same time. Every panel reacts independently.

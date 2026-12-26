@@ -32,7 +32,8 @@ pnpm dev        # starts the frontend and the backend
 ```
 
 Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
-<http://localhost:5173/controllers>.
+<http://localhost:5173/controllers>. The button in the corner enters full screen, and Chrome, Edge and
+Safari can [install the application](docs/DISPLAY_SYSTEM.md#installation-pwa).
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
 
@@ -86,6 +87,7 @@ docs                        Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr)
 - [Input system and controllers](docs/INPUT_SYSTEM.md)
+- [Application shell, full screen, graphics and installation](docs/DISPLAY_SYSTEM.md)
 - [Development guide](docs/DEVELOPMENT.md)
 - [Asset pipeline](docs/ASSET_PIPELINE.md)
 - [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (placeholders)

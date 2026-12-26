@@ -9,20 +9,23 @@ server, PostgreSQL + Prisma, Zod contracts.
 
 ## Where things are
 
-| Path                    | Contents                                                               |
-| ----------------------- | ---------------------------------------------------------------------- |
-| `apps/web/src/input`    | Keyboard, mouse and controllers as actions per local player            |
-| `apps/web/src`          | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks` |
-| `apps/server/src`       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`         |
-| `packages/game-core`    | Future rules. Pure TypeScript                                          |
-| `packages/game-content` | Future definitions. Data only                                          |
-| `packages/contracts`    | Every payload that crosses the network                                 |
-| `packages/database`     | Prisma schema, migrations, client                                      |
-| `e2e`                   | Playwright tests                                                       |
+| Path                     | Contents                                                               |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `apps/web/src/app/shell` | Application shell: layers, full-screen button, notices                 |
+| `apps/web/src/display`   | Full screen, display preferences, graphics presets                     |
+| `apps/web/src/input`     | Keyboard, mouse and controllers as actions per local player            |
+| `apps/web/src`           | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks` |
+| `apps/server/src`        | `modules` (REST), `realtime` (Socket.IO), `database`, `config`         |
+| `packages/game-core`     | Future rules. Pure TypeScript                                          |
+| `packages/game-content`  | Future definitions. Data only                                          |
+| `packages/contracts`     | Every payload that crosses the network                                 |
+| `packages/database`      | Prisma schema, migrations, client                                      |
+| `e2e`                    | Playwright tests                                                       |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
-[docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls.
+[docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
+[docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings.
 
 ## Commands
 
@@ -69,6 +72,12 @@ pnpm --filter @mortal-odyssey/web test   # one package
 - Consume semantic input (`inputSystem.player(slot)`, `.application`, `.onAction`) from
   `src/input/index.ts`. Never read gamepads, `KeyboardEvent`s or button indexes elsewhere. Physical
   controls belong in `src/input/bindings.ts` only. Local player slots are not game entities.
+- Every screen lives in `ApplicationShell`, and every scene uses `SceneCanvas`, the only `<Canvas>`.
+  Move between pages with `PageLink` or `navigate`: a page load leaves full screen and drops controllers.
+- Full screen goes through `displaySystem`, never through the browser API or a scene. Take rendering
+  settings from `useGraphicsSettings()`; presets are defined only in `src/display/graphics.ts`.
+- Size interfaces in `rem`, so they scale on a TV. Do not add a service worker: see ADR 8.
+- Browser APIs stay in `apps/web`, never in `game-core`.
 - Simulated controllers prove logic only. Never report physical controllers as tested unless they were.
 - Do not cause React renders per frame: mutate refs in `useFrame`, read stores with `getState()`.
 - `apps/web/src/components/ui` is generated. Add components from `apps/web` with

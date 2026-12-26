@@ -37,7 +37,7 @@ export default defineConfig({
     // Makes no assumption about WebGL.
     {
       name: 'functional',
-      testMatch: ['functional.spec.ts', 'input.spec.ts'],
+      testMatch: ['functional.spec.ts', 'input.spec.ts', 'display.spec.ts'],
       use: {
         ...chrome,
         launchOptions: { args: [`--host-resolver-rules=MAP ${INSECURE_HOST} localhost`] },

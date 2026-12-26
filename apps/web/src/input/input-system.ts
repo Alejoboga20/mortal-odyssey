@@ -226,6 +226,8 @@ export class InputSystem {
       { signal },
     );
     window.addEventListener('blur', () => this.#suspend(), { signal });
+    // The browser may swallow a release while it changes the window.
+    document.addEventListener('fullscreenchange', () => this.#suspend(), { signal });
     // Hidden pages get no animation frames, so this cannot wait for the next update.
     document.addEventListener(
       'visibilitychange',
