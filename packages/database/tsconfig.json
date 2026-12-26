@@ -1,0 +1,5 @@
+{
+  "extends": "@mortal-odyssey/typescript-config/library.json",
+  "compilerOptions": { "types": ["node"], "noEmit": true },
+  "include": ["src", "tests", "*.config.ts", "*.config.js"]
+}

@@ -1,0 +1,13 @@
+// Intentionally has no models: persistence requirements are not defined yet.
+// See docs/ARCHITECTURE.md for the intended strategy.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}

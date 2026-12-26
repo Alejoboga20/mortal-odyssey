@@ -1,0 +1,40 @@
+{
+  "name": "mortal-odyssey",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": "^24.15.0 || ^26.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint && pnpm lint:boundaries",
+    "lint:fix": "turbo run lint -- --fix",
+    "lint:boundaries": "node scripts/check-boundaries.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "test:e2e:graphics": "turbo run test:e2e:graphics",
+    "test:e2e:install": "pnpm --filter @mortal-odyssey/e2e exec playwright install --only-shell chromium",
+    "check": "pnpm format:check && pnpm lint && turbo run typecheck test build",
+    "check:full": "pnpm check && pnpm test:integration && pnpm test:e2e",
+    "db:up": "docker compose up --detach --wait postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs --follow postgres",
+    "db:generate": "pnpm --filter @mortal-odyssey/database db:generate",
+    "db:migrate": "pnpm --filter @mortal-odyssey/database db:migrate",
+    "db:migrate:deploy": "pnpm --filter @mortal-odyssey/database db:migrate:deploy",
+    "db:studio": "pnpm --filter @mortal-odyssey/database db:studio"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "turbo": "2.11.17"
+  }
+}

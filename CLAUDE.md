@@ -1,0 +1,84 @@
+# Mortal Odyssey: agent guide
+
+Cooperative, turn-based, tabletop-inspired RPG set in a mythological Ancient Greece.
+**Phase: technical foundation. No gameplay exists.** Do not add any without an explicit
+product requirement.
+
+TypeScript monorepo (pnpm, Turborepo): React + React Three Fiber client, NestJS + Socket.IO
+server, PostgreSQL + Prisma, Zod contracts.
+
+## Where things are
+
+| Path                    | Contents                                                               |
+| ----------------------- | ---------------------------------------------------------------------- |
+| `apps/web/src`          | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks` |
+| `apps/server/src`       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`         |
+| `packages/game-core`    | Future rules. Pure TypeScript                                          |
+| `packages/game-content` | Future definitions. Data only                                          |
+| `packages/contracts`    | Every payload that crosses the network                                 |
+| `packages/database`     | Prisma schema, migrations, client                                      |
+| `e2e`                   | Playwright tests                                                       |
+
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting.
+
+## Commands
+
+```bash
+pnpm check              # format, lint, boundaries, types, unit tests, build
+pnpm db:up              # required by the next two
+pnpm test:integration   # backend and database
+pnpm test:e2e           # browser
+pnpm test:e2e:graphics  # when changing 3D rendering
+pnpm --filter @mortal-odyssey/web test   # one package
+```
+
+## Rules
+
+1. Keep `game-core` independent of frameworks and infrastructure.
+2. Keep game content separate from game rules.
+3. Keep rendering logic separate from domain logic.
+4. Use `contracts` for client/server communication, and validate incoming payloads with it.
+5. Never expose the database package or secrets to the frontend. `VITE_*` variables are public.
+6. Preserve the strict TypeScript settings.
+7. Do not introduce circular dependencies. `scripts/check-boundaries.mjs` holds the allowed graph.
+8. Prefer simple, explicit implementations.
+9. Do not add infrastructure without a demonstrated requirement.
+10. Do not make undocumented architectural changes; record decisions in `docs/adr`.
+11. Run the relevant tests before declaring a task complete.
+12. Do not claim that unexecuted tests passed.
+13. Do not invent game mechanics or art direction.
+14. Avoid changes unrelated to the assigned task.
+15. Never expose development services publicly or modify host configuration without authorization.
+
+## Conventions
+
+- ES modules everywhere. Relative imports end in `.js` in the server, packages and e2e tests,
+  and in `.ts`/`.tsx` in `apps/web`.
+- Import other packages by name through their `exports`. No TypeScript path aliases.
+- Unit tests sit next to the source in apps and in `tests/` in packages. Backend tests that
+  need PostgreSQL are named `*.integration.test.ts`.
+- The server reads configuration through `ConfigService<Env, true>`. A new variable goes in
+  the schema (`apps/server/src/config/env.ts` or `apps/web/config/web-env.ts`),
+  `.env.example`, `docs/DEVELOPMENT.md` and, unless a prefix there covers it,
+  `globalPassThroughEnv` in `turbo.json`.
+- The frontend is opened over plain HTTP from other devices, so secure-context APIs such as
+  `crypto.randomUUID()` are unavailable there.
+- Do not cause React renders per frame: mutate refs in `useFrame`, read stores with `getState()`.
+- `apps/web/src/components/ui` is generated. Add components from `apps/web` with
+  `pnpm exec shadcn add <name>`.
+
+## Dependencies
+
+- Add with `pnpm --filter <package> add <dependency>`. Versions are exact; versions used by
+  several packages live in the catalog in `pnpm-workspace.yaml`.
+- Stable releases only, after checking peer compatibility (`pnpm peers check`). Commit the
+  lockfile. Never install globally.
+- TypeScript stays on 6.0 and Prisma on 7 for now: see
+  [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#version-constraints).
+
+## Definition of done
+
+- `pnpm check` passes, plus integration or e2e tests when that behaviour changed.
+- New behaviour has tests; documentation matches the change.
+- The report says what was run, what was not, and why.

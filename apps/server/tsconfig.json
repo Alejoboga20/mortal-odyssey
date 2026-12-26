@@ -1,0 +1,5 @@
+{
+  "extends": "@mortal-odyssey/typescript-config/nest.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["src", "test", "*.config.ts"]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "stream",
+  "globalPassThroughEnv": [
+    "CI",
+    "CORS_ORIGINS",
+    "DATABASE_URL",
+    "NODE_ENV",
+    "PLAYWRIGHT_*",
+    "SERVER_*",
+    "TEST_DATABASE_URL",
+    "WEB_*"
+  ],
+  "tasks": {
+    "db:generate": {
+      "inputs": ["prisma/schema.prisma", "prisma.config.ts", "package.json"],
+      "outputs": ["src/generated/**"]
+    },
+    "build": {
+      "dependsOn": ["^build", "db:generate"],
+      "outputs": ["dist/**"]
+    },
+    "lint": {
+      "dependsOn": ["^build", "db:generate"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build", "db:generate"]
+    },
+    "test": {
+      "dependsOn": ["^build", "db:generate"]
+    },
+    "test:watch": {
+      "dependsOn": ["^build", "db:generate"],
+      "cache": false,
+      "persistent": true
+    },
+    "test:prepare": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "test:integration": {
+      "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
+      "cache": false
+    },
+    "test:e2e": {
+      "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
+      "cache": false
+    },
+    "test:e2e:graphics": {
+      "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
+      "cache": false
+    },
+    "dev": {
+      "dependsOn": ["^build", "db:generate"],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+dist
+dist-dev
+generated
+.turbo
+coverage
+playwright-report
+test-results
+# Vendored from the shadcn/ui registry; kept as generated.
+apps/web/src/components/ui
