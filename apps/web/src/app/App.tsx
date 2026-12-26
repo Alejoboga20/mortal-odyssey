@@ -15,10 +15,12 @@ const diagnostics = import.meta.env.DEV
       Scene: lazy(() => import('../scenes/diagnostics/DiagnosticScene.tsx')),
       StudioPage: lazy(() => import('../components/asset-studio/AssetStudioPage.tsx')),
       StudioSurface: lazy(() => import('../components/asset-studio/AssetStudioSurface.tsx')),
+      BoardPage: lazy(() => import('../diagnostics/board/BoardSandboxPage.tsx')),
+      BoardSurface: lazy(() => import('../diagnostics/board/BoardSandboxSurface.tsx')),
     }
   : null;
 
-// Three pages do not justify a router yet.
+// A few pages do not justify a router yet.
 function currentScreen(pathname: string) {
   if (pathname === '/controllers') return { ui: <ControllersPage /> };
   // Not /assets, where the files themselves are served.
@@ -28,6 +30,16 @@ function currentScreen(pathname: string) {
       surface: (
         <Suspense fallback={null}>
           <diagnostics.StudioSurface />
+        </Suspense>
+      ),
+    };
+  }
+  if (diagnostics && pathname === '/board-sandbox') {
+    return {
+      ui: <diagnostics.BoardPage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.BoardSurface />
         </Suspense>
       ),
     };

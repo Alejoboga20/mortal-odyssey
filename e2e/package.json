@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test --project=functional --project=no-webgl",
     "test:e2e:graphics": "playwright test --project=graphics",
-    "test:e2e:assets": "playwright test --config playwright.assets.config.ts"
+    "test:e2e:assets": "playwright test --config playwright.assets.config.ts",
+    "test:e2e:board": "playwright test --config playwright.board.config.ts"
   },
   "devDependencies": {
     "@mortal-odyssey/contracts": "workspace:*",
