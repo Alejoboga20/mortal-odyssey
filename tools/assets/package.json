@@ -1,0 +1,29 @@
+{
+  "name": "@mortal-odyssey/asset-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Offline asset pipeline around Blender. Never part of the game",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:blender": "vitest run --project blender"
+  },
+  "dependencies": {
+    "@mortal-odyssey/contracts": "workspace:*",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@mortal-odyssey/eslint-config": "workspace:*",
+    "@mortal-odyssey/typescript-config": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/three": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

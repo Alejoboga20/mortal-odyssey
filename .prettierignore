@@ -8,3 +8,6 @@ playwright-report
 test-results
 # Vendored from the shadcn/ui registry; kept as generated.
 apps/web/src/components/ui
+# Written by tools/assets.
+apps/web/public/assets
+*.build.json

@@ -1,0 +1,20 @@
+{
+  "id": "column-test",
+  "name": "Column test",
+  "category": "diagnostics",
+  "description": "Technical test asset, not game art. Hierarchy, scale and ground placement. Not a precedent for the game's architecture.",
+  "generator": "diagnostics/column",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.9,
+      "y": 2.9,
+      "z": 0.9
+    },
+    "placement": "ground"
+  }
+}

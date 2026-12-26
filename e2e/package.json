@@ -7,9 +7,11 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test --project=functional --project=no-webgl",
-    "test:e2e:graphics": "playwright test --project=graphics"
+    "test:e2e:graphics": "playwright test --project=graphics",
+    "test:e2e:assets": "playwright test --config playwright.assets.config.ts"
   },
   "devDependencies": {
+    "@mortal-odyssey/contracts": "workspace:*",
     "@mortal-odyssey/database": "workspace:*",
     "@mortal-odyssey/eslint-config": "workspace:*",
     "@mortal-odyssey/server": "workspace:*",

@@ -35,6 +35,7 @@ flowchart TD
   server --> contracts
   server --> database[database]
   content -.->|only when necessary| core
+  tools[asset-tools] --> contracts
 ```
 
 | Package        | Responsibility                                         | Must not contain                         |
@@ -45,6 +46,7 @@ flowchart TD
 | `game-content` | Declarative definitions (empty)                        | Behaviour                                |
 | `contracts`    | Network payload schemas and types                      | Database entities, application code      |
 | `database`     | Prisma schema, migrations, client, test database tools | API contracts                            |
+| `asset-tools`  | Offline asset pipeline. Nothing depends on it          | Anything the game needs at runtime       |
 
 How the boundaries are enforced:
 
@@ -62,7 +64,7 @@ applications resolve them. Delete it when a real export exists.
 - `ApplicationShell` hosts every page: a rendering surface, the interface over it, and an overlay with
   the full-screen control and notices. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md).
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
-  page (`/`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  page (`/`) and the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
@@ -78,10 +80,16 @@ applications resolve them. Delete it when a real export exists.
 - `display/` owns full screen, display preferences (saved in the browser only) and graphics presets.
   `pwa/` handles installation and new versions. There is no service worker.
 - `stores/` holds Zustand stores, `services/` network access without React, `hooks/` the glue.
-  `models/` and `animations/` are reserved for loading runtime assets, `audio/` for Howler.js.
+  `models/` loads and measures GLB files, `animations/` is reserved, `audio/` is for Howler.js.
 
 **Future:** evaluate WebGPU once React Three Fiber, Drei and the target browsers support it
 well. Nothing depends on it today.
+
+## Assets
+
+Models are made offline by `tools/assets` with Blender and committed as static files. The browser reads
+`assets/manifest.json`, whose schema is in `contracts`, and loads GLB files on demand. Game rules never
+depend on them. See [ASSET_PIPELINE.md](ASSET_PIPELINE.md).
 
 ## Backend
 
@@ -153,6 +161,8 @@ Time, randomness and I/O are passed in, never read from the environment.
 | Integration | Vitest, Supertest             | PostgreSQL          | Real Nest application, database, Socket.IO                                                  |
 | Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; simulated controllers; full screen and preferences; WebGL not assumed |
 | No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                                                                        |
+| Assets      | Playwright, SwiftShader       | Browser             | Asset Studio; every registered asset loads in Three.js                                      |
+| Blender     | Vitest                        | Blender             | Generation, export and previews                                                             |
 | Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders, animates and follows the presets, on the CPU                             |
 
 Integration and browser tests use a separate database whose name must end in `_test`.

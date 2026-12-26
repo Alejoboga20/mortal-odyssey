@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "animation-test",
+      "name": "Animation test",
+      "category": "diagnostics",
+      "description": "Technical test asset, not game art. One looping animation.",
+      "format": "glb",
+      "runtimePath": "models/diagnostics/animation-test.glb",
+      "previewPath": "previews/diagnostics/animation-test.png",
+      "fileSizeBytes": 6080,
+      "sha256": "156f144d73dd3c6f681c007844cd05c73531db00950f6d3a53d571bd1b6ab4ae",
+      "runtime": {
+        "vertexCount": 72,
+        "triangleCount": 40,
+        "meshCount": 2,
+        "materialCount": 2,
+        "dimensions": {
+          "x": 1,
+          "y": 0.7,
+          "z": 1
+        },
+        "textures": [],
+        "animations": [
+          {
+            "name": "turn-and-bob",
+            "durationSeconds": 2
+          }
+        ]
+      },
+      "source": {
+        "objectCount": 3,
+        "vertexCount": 24,
+        "polygonCount": 16,
+        "triangleCount": 40,
+        "materialCount": 2
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "diagnostics/animation_test",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "column-test",
+      "name": "Column test",
+      "category": "diagnostics",
+      "description": "Technical test asset, not game art. Hierarchy, scale and ground placement. Not a precedent for the game's architecture.",
+      "format": "glb",
+      "runtimePath": "models/diagnostics/column-test.glb",
+      "previewPath": "previews/diagnostics/column-test.png",
+      "fileSizeBytes": 10348,
+      "sha256": "de193f2fed9628ebd3aea6a7ce5075e07ba9981dc30cd5a32da13080bda5e4ed",
+      "runtime": {
+        "vertexCount": 264,
+        "triangleCount": 156,
+        "meshCount": 5,
+        "materialCount": 2,
+        "dimensions": {
+          "x": 0.9,
+          "y": 2.9,
+          "z": 0.9
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 8,
+        "vertexCount": 88,
+        "polygonCount": 54,
+        "triangleCount": 156,
+        "materialCount": 2
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "diagnostics/column",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "geometry-test",
+      "name": "Geometry test",
+      "category": "diagnostics",
+      "description": "Technical test asset, not game art. Several primitives, materials and shadings.",
+      "format": "glb",
+      "runtimePath": "models/diagnostics/geometry-test.glb",
+      "previewPath": "previews/diagnostics/geometry-test.png",
+      "fileSizeBytes": 8996,
+      "sha256": "8416ba0936427b5c85035f28771e6a2a899a9ab29007d275840caf2779195310",
+      "runtime": {
+        "vertexCount": 138,
+        "triangleCount": 124,
+        "meshCount": 6,
+        "materialCount": 4,
+        "dimensions": {
+          "x": 2,
+          "y": 0.9,
+          "z": 1.3
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 6,
+        "vertexCount": 72,
+        "polygonCount": 106,
+        "triangleCount": 124,
+        "materialCount": 4
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "diagnostics/geometry_test",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    }
+  ]
+}

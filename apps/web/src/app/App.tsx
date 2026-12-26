@@ -8,17 +8,30 @@ import { RenderingSurface } from './shell/RenderingSurface.tsx';
 const ControllersPage = lazy(() => import('../components/controllers/ControllersPage.tsx'));
 
 // `import.meta.env.DEV` is replaced at build time, so production bundles contain
-// neither the diagnostics page nor its dependencies.
+// neither these pages nor their dependencies.
 const diagnostics = import.meta.env.DEV
   ? {
       Page: lazy(() => import('../components/diagnostics/DiagnosticsPage.tsx')),
       Scene: lazy(() => import('../scenes/diagnostics/DiagnosticScene.tsx')),
+      StudioPage: lazy(() => import('../components/asset-studio/AssetStudioPage.tsx')),
+      StudioSurface: lazy(() => import('../components/asset-studio/AssetStudioSurface.tsx')),
     }
   : null;
 
-// Two pages do not justify a router yet.
+// Three pages do not justify a router yet.
 function currentScreen(pathname: string) {
   if (pathname === '/controllers') return { ui: <ControllersPage /> };
+  // Not /assets, where the files themselves are served.
+  if (diagnostics && pathname === '/asset-studio') {
+    return {
+      ui: <diagnostics.StudioPage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.StudioSurface />
+        </Suspense>
+      ),
+    };
+  }
   if (diagnostics) {
     return {
       ui: <diagnostics.Page />,

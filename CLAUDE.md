@@ -20,12 +20,15 @@ server, PostgreSQL + Prisma, Zod contracts.
 | `packages/game-content`  | Future definitions. Data only                                          |
 | `packages/contracts`     | Every payload that crosses the network                                 |
 | `packages/database`      | Prisma schema, migrations, client                                      |
+| `tools/assets`           | Offline asset pipeline: TypeScript, and Python for Blender             |
+| `assets/source`          | Asset definitions and editable sources                                 |
 | `e2e`                    | Playwright tests                                                       |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
-[docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings.
+[docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
+[docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset.
 
 ## Commands
 
@@ -35,6 +38,9 @@ pnpm db:up              # required by the next two
 pnpm test:integration   # backend and database
 pnpm test:e2e           # browser
 pnpm test:e2e:graphics  # when changing 3D rendering
+pnpm test:e2e:assets    # when changing the Asset Studio or models. No database needed
+pnpm assets:generate <id>   # also :doctor, :preview, :screenshot, :validate, :check
+pnpm test:blender       # when changing tools/assets/blender. Needs Blender
 pnpm --filter @mortal-odyssey/web test   # one package
 ```
 
@@ -59,7 +65,7 @@ pnpm --filter @mortal-odyssey/web test   # one package
 ## Conventions
 
 - ES modules everywhere. Relative imports end in `.js` in the server, packages and e2e tests,
-  and in `.ts`/`.tsx` in `apps/web`.
+  and in `.ts`/`.tsx` in `apps/web` and `tools/assets`.
 - Import other packages by name through their `exports`. No TypeScript path aliases.
 - Unit tests sit next to the source in apps and in `tests/` in packages. Backend tests that
   need PostgreSQL are named `*.integration.test.ts`.
@@ -82,6 +88,18 @@ pnpm --filter @mortal-odyssey/web test   # one package
 - Do not cause React renders per frame: mutate refs in `useFrame`, read stores with `getState()`.
 - `apps/web/src/components/ui` is generated. Add components from `apps/web` with
   `pnpm exec shadcn add <name>`.
+
+## 3D assets
+
+- Every asset goes through the pipeline: a definition, a reproducible generator, `pnpm assets:generate`.
+  Never edit a GLB, preview, build record or `manifest.json`, and commit an asset's files together.
+- Look at it: open the images from `pnpm assets:preview <id> --views all` and
+  `pnpm assets:screenshot --grep <id>`, adjust the generator, repeat. Say so if you could not open them.
+- Passing validation is not artistic approval. Style, budgets and content come only from explicit product
+  requirements. The diagnostic assets are no precedent.
+- Python stays in `tools/assets/blender`. The game, its build and CI must never need Blender, a desktop or a
+  GPU. No external generation services or downloaded assets without explicit approval.
+- Inspect assets at `/asset-studio`: [docs/ASSET_STUDIO.md](docs/ASSET_STUDIO.md).
 
 ## Dependencies
 

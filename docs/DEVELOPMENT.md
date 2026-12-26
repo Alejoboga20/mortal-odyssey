@@ -29,23 +29,24 @@ Docker Compose and the tests all read it. **Variables already set in the shell w
 can be overridden without editing files: `WEB_PORT=5200 pnpm dev`. The backend and Vite validate
 their variables at startup and list every problem.
 
-| Variable            | Default when unset | `.env.example`          | Purpose                                                        |
-| ------------------- | ------------------ | ----------------------- | -------------------------------------------------------------- |
-| `DATABASE_URL`      | required           | matches `POSTGRES_*`    | Backend and Prisma connection                                  |
-| `SERVER_HOST`       | `127.0.0.1`        | `127.0.0.1`             | Interface the backend listens on                               |
-| `SERVER_PORT`       | `3000`             | `3000`                  | Backend port                                                   |
-| `CORS_ORIGINS`      | none               | `http://localhost:5173` | Origins that may call the backend directly, comma-separated    |
-| `WEB_HOST`          | `127.0.0.1`        | `0.0.0.0`               | Interface Vite listens on                                      |
-| `WEB_PORT`          | `5173`             | `5173`                  | Vite port                                                      |
-| `WEB_ALLOWED_HOSTS` | none               | empty                   | Extra hostnames Vite accepts, comma-separated                  |
-| `POSTGRES_PORT`     | `5433`             | `5433`                  | Host port of the container, on loopback only                   |
-| `POSTGRES_DB`       | required           | `mortal_odyssey`        | Database created on first start                                |
-| `POSTGRES_USER`     | required           | `mortal_odyssey`        | Database user created on first start                           |
-| `POSTGRES_PASSWORD` | required           | local-only value        | Its password                                                   |
-| `TEST_DATABASE_URL` | derived            | not listed              | Test database; by default `DATABASE_URL` with `_test` appended |
-| `VITE_API_URL`      | `/api`             | not listed              | REST base URL, only if not same-origin. **Public**             |
-| `VITE_SOCKET_URL`   | page origin        | not listed              | Socket.IO URL, only if not same-origin. **Public**             |
-| `NODE_ENV`          | `development`      | not listed              | Set by the process manager, not in `.env`                      |
+| Variable            | Default when unset | `.env.example`          | Purpose                                                         |
+| ------------------- | ------------------ | ----------------------- | --------------------------------------------------------------- |
+| `DATABASE_URL`      | required           | matches `POSTGRES_*`    | Backend and Prisma connection                                   |
+| `SERVER_HOST`       | `127.0.0.1`        | `127.0.0.1`             | Interface the backend listens on                                |
+| `SERVER_PORT`       | `3000`             | `3000`                  | Backend port                                                    |
+| `CORS_ORIGINS`      | none               | `http://localhost:5173` | Origins that may call the backend directly, comma-separated     |
+| `WEB_HOST`          | `127.0.0.1`        | `0.0.0.0`               | Interface Vite listens on                                       |
+| `WEB_PORT`          | `5173`             | `5173`                  | Vite port                                                       |
+| `WEB_ALLOWED_HOSTS` | none               | empty                   | Extra hostnames Vite accepts, comma-separated                   |
+| `POSTGRES_PORT`     | `5433`             | `5433`                  | Host port of the container, on loopback only                    |
+| `POSTGRES_DB`       | required           | `mortal_odyssey`        | Database created on first start                                 |
+| `POSTGRES_USER`     | required           | `mortal_odyssey`        | Database user created on first start                            |
+| `POSTGRES_PASSWORD` | required           | local-only value        | Its password                                                    |
+| `TEST_DATABASE_URL` | derived            | not listed              | Test database; by default `DATABASE_URL` with `_test` appended  |
+| `VITE_API_URL`      | `/api`             | not listed              | REST base URL, only if not same-origin. **Public**              |
+| `VITE_SOCKET_URL`   | page origin        | not listed              | Socket.IO URL, only if not same-origin. **Public**              |
+| `BLENDER_BIN`       | `blender` in PATH  | empty                   | Blender 4.5, only [to create assets](ASSET_PIPELINE.md#blender) |
+| `NODE_ENV`          | `development`      | not listed              | Set by the process manager, not in `.env`                       |
 
 - If you change `POSTGRES_*`, change `DATABASE_URL` too. The name, user and password only take
   effect when the volume is first created.
@@ -130,6 +131,10 @@ verify that, open the diagnostics page from a MacBook and check that:
 
 Full screen, installation and TVs have [their own checklist](DISPLAY_SYSTEM.md#manual-verification).
 
+`pnpm test:e2e:assets` does the same for the [Asset Studio](ASSET_STUDIO.md) and every 3D model. It starts
+only the frontend, on port 5274, and needs no database. `pnpm test:blender` is described in
+[ASSET_PIPELINE.md](ASSET_PIPELINE.md#tests).
+
 CI does not run graphical tests, because software rendering is slow and its timing varies there.
 
 ## Debugging
@@ -156,6 +161,7 @@ CI does not run graphical tests, because software rendering is slow and its timi
 | Full screen refused or unavailable          | The notice says why. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md#browser-restrictions) |
 | Old version or another application appears  | [Clear stale state](DISPLAY_SYSTEM.md#clearing-stale-state) of that origin           |
 | "Install application" is disabled           | Needs HTTPS or `localhost`, a click and 30 seconds. Or use the browser's menu        |
+| Problems with 3D assets or Blender          | See [ASSET_PIPELINE.md](ASSET_PIPELINE.md#troubleshooting)                           |
 | `THREE.Clock` deprecation warning           | Comes from React Three Fiber. Harmless                                               |
 
 ## Version constraints

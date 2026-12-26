@@ -15,6 +15,7 @@ Ancient Greece.
 | Backend     | NestJS, REST, Socket.IO                                                      |
 | Contracts   | Zod                                                                          |
 | Persistence | PostgreSQL, Prisma                                                           |
+| 3D assets   | Blender 4.5 LTS (offline, optional), Python, glTF                            |
 | Testing     | Vitest, React Testing Library, Supertest, Playwright                         |
 
 ## Prerequisites
@@ -33,7 +34,8 @@ pnpm dev        # starts the frontend and the backend
 
 Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
 <http://localhost:5173/controllers>. The button in the corner enters full screen, and Chrome, Edge and
-Safari can [install the application](docs/DISPLAY_SYSTEM.md#installation-pwa).
+Safari can [install the application](docs/DISPLAY_SYSTEM.md#installation-pwa). 3D models can be inspected at
+<http://localhost:5173/asset-studio>.
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
 
@@ -52,6 +54,9 @@ PostgreSQL is published on port **5433** to avoid clashing with an existing one 
 | `pnpm test:integration`    | Backend against an isolated test database                          |
 | `pnpm test:e2e`            | Browser tests; run `pnpm test:e2e:install` once first              |
 | `pnpm test:e2e:graphics`   | 3D rendering test, on the CPU                                      |
+| `pnpm test:e2e:assets`     | Asset Studio tests, on the CPU, without PostgreSQL                 |
+| `pnpm assets:check`        | Validate the 3D assets                                             |
+| `pnpm assets:generate`     | Create 3D assets with Blender: see the asset pipeline              |
 | `pnpm db:up` / `db:down`   | Start / stop PostgreSQL; data is kept                              |
 | `pnpm db:logs`             | Follow PostgreSQL logs                                             |
 | `pnpm db:generate`         | Generate the Prisma client                                         |
@@ -78,7 +83,8 @@ packages/database           Prisma schema, migrations and client; server only
 packages/eslint-config      Shared ESLint configuration
 packages/typescript-config  Shared TypeScript configuration
 e2e                         Playwright tests
-assets/source               Editable source assets
+assets/source               Asset definitions and editable sources
+tools/assets                Offline 3D asset pipeline (Blender)
 scripts                     Repository tooling
 docs                        Documentation
 ```
@@ -89,6 +95,6 @@ docs                        Documentation
 - [Input system and controllers](docs/INPUT_SYSTEM.md)
 - [Application shell, full screen, graphics and installation](docs/DISPLAY_SYSTEM.md)
 - [Development guide](docs/DEVELOPMENT.md)
-- [Asset pipeline](docs/ASSET_PIPELINE.md)
+- [Asset pipeline](docs/ASSET_PIPELINE.md) and [Asset Studio](docs/ASSET_STUDIO.md)
 - [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (placeholders)
 - [Instructions for AI agents](CLAUDE.md)

@@ -1,0 +1,20 @@
+{
+  "id": "geometry-test",
+  "name": "Geometry test",
+  "category": "diagnostics",
+  "description": "Technical test asset, not game art. Several primitives, materials and shadings.",
+  "generator": "diagnostics/geometry_test",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 2,
+      "y": 0.9,
+      "z": 1.3
+    },
+    "placement": "ground"
+  }
+}
