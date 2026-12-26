@@ -17,9 +17,11 @@ packages/database/src/generated/
 e2e/playwright-report/
 e2e/test-results/
 
-# Blender backups
+# Assets: Blender backups, Python caches and images for reviews
 *.blend1
 *.blend2
+__pycache__/
+tools/assets/output/
 
 # OS / editor
 .DS_Store

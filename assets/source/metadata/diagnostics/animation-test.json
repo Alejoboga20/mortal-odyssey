@@ -1,0 +1,21 @@
+{
+  "id": "animation-test",
+  "name": "Animation test",
+  "category": "diagnostics",
+  "description": "Technical test asset, not game art. One looping animation.",
+  "generator": "diagnostics/animation_test",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1,
+      "y": 0.7,
+      "z": 1
+    },
+    "placement": "ground",
+    "animations": ["turn-and-bob"]
+  }
+}

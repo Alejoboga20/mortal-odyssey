@@ -44,6 +44,7 @@ export default function DiagnosticsPage() {
         <h1 className="text-xl font-medium">Mortal Odyssey</h1>
         <p className="text-sm text-muted-foreground">Technical diagnostics (development only)</p>
         <PageLink to="/controllers">Controllers</PageLink>
+        <PageLink to="/asset-studio">Asset Studio</PageLink>
       </header>
 
       <div className="flex gap-2">

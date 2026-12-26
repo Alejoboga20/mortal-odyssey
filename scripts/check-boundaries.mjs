@@ -17,13 +17,14 @@ const allowed = {
   database: [],
   'eslint-config': [],
   'typescript-config': [],
-  e2e: ['web', 'server', 'database'],
+  'asset-tools': ['contracts'],
+  e2e: ['web', 'server', 'database', 'contracts'],
 };
 
 const root = path.join(import.meta.dirname, '..');
 const problems = [];
 
-for (const file of globSync('{apps/*,packages/*,e2e}/package.json', { cwd: root })) {
+for (const file of globSync('{apps/*,packages/*,tools/*,e2e}/package.json', { cwd: root })) {
   const manifest = JSON.parse(readFileSync(path.join(root, file), 'utf8'));
   const name = manifest.name.replace(SCOPE, '');
   const rules = allowed[name];

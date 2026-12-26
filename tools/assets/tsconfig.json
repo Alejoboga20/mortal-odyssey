@@ -1,0 +1,11 @@
+{
+  "extends": "@mortal-odyssey/typescript-config/base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM"],
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src", "tests", "*.config.ts"]
+}

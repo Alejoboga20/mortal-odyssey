@@ -1,13 +1,16 @@
 packages:
   - apps/*
   - packages/*
+  - tools/*
   - e2e
 
 # Versions shared by more than one workspace package. Reference with "catalog:".
 catalog:
   '@types/node': 24.19.5
+  '@types/three': 0.188.0
   eslint: 10.17.0
   socket.io-client: 4.8.4
+  three: 0.188.0
   typescript: 6.0.3
   vite: 8.4.6
   vitest: 5.1.2

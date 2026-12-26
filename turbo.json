@@ -2,6 +2,7 @@
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "stream",
   "globalPassThroughEnv": [
+    "BLENDER_BIN",
     "CI",
     "CORS_ORIGINS",
     "DATABASE_URL",
@@ -42,12 +43,20 @@
       "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
       "cache": false
     },
+    "test:blender": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
     "test:e2e": {
       "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
       "cache": false
     },
     "test:e2e:graphics": {
       "dependsOn": ["^build", "@mortal-odyssey/database#test:prepare"],
+      "cache": false
+    },
+    "test:e2e:assets": {
+      "dependsOn": ["^build"],
       "cache": false
     },
     "dev": {
