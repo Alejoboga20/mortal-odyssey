@@ -39,7 +39,9 @@ describe('library', () => {
       }),
     );
     render(<AssetStudioPage />);
-    expect(await screen.findAllByRole('listitem')).toHaveLength(4);
+    expect(await screen.findAllByRole('listitem')).toHaveLength(
+      committedManifest.assets.length + 1,
+    );
     expect(screen.getByRole('img', { name: 'Preview of Column test' })).toHaveAttribute(
       'src',
       expect.stringContaining('/assets/previews/diagnostics/column-test.png?v='),
@@ -95,7 +97,7 @@ describe('library', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(message);
     stubAssetFiles();
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }));
-    expect(await screen.findAllByRole('listitem')).toHaveLength(3);
+    expect(await screen.findAllByRole('listitem')).toHaveLength(committedManifest.assets.length);
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
