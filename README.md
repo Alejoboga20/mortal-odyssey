@@ -1,0 +1,90 @@
+# Mortal Odyssey
+
+Provisional name of a cooperative, turn-based, tabletop-inspired RPG set in a mythological
+Ancient Greece.
+
+> **Status: technical foundation.** No gameplay is implemented. Running the project shows a
+> development-only diagnostics page that proves the stack works end to end.
+
+## Stack
+
+| Area        | Technology                                                                   |
+| ----------- | ---------------------------------------------------------------------------- |
+| Monorepo    | TypeScript, pnpm workspaces, Turborepo                                       |
+| Frontend    | React, Vite, Three.js, React Three Fiber, Drei, Zustand, Tailwind, shadcn/ui |
+| Backend     | NestJS, REST, Socket.IO                                                      |
+| Contracts   | Zod                                                                          |
+| Persistence | PostgreSQL, Prisma                                                           |
+| Testing     | Vitest, React Testing Library, Supertest, Playwright                         |
+
+## Prerequisites
+
+- Node.js 24 (`.nvmrc`); 26 is also accepted
+- pnpm, at the version pinned in `package.json`. Corepack ships with Node.js 24: `corepack enable`
+- Docker with Compose v2
+
+## Quick start
+
+```bash
+pnpm setup      # creates .env, installs dependencies, generates the Prisma client
+pnpm db:up      # starts PostgreSQL
+pnpm dev        # starts the frontend and the backend
+```
+
+Open <http://localhost:5173>.
+
+PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
+
+## Commands
+
+| Command                    | Purpose                                                            |
+| -------------------------- | ------------------------------------------------------------------ |
+| `pnpm dev`                 | Frontend, backend and shared packages in watch mode                |
+| `pnpm build`               | Build everything                                                   |
+| `pnpm check`               | Formatting, lint, package boundaries, types, unit tests, build     |
+| `pnpm check:full`          | `check` plus integration and end-to-end tests (needs PostgreSQL)   |
+| `pnpm lint` / `lint:fix`   | ESLint                                                             |
+| `pnpm format`              | Prettier (`format:check` only verifies)                            |
+| `pnpm typecheck`           | TypeScript                                                         |
+| `pnpm test` / `test:watch` | Unit tests, no services needed                                     |
+| `pnpm test:integration`    | Backend against an isolated test database                          |
+| `pnpm test:e2e`            | Browser tests; run `pnpm test:e2e:install` once first              |
+| `pnpm test:e2e:graphics`   | 3D rendering test, on the CPU                                      |
+| `pnpm db:up` / `db:down`   | Start / stop PostgreSQL; data is kept                              |
+| `pnpm db:logs`             | Follow PostgreSQL logs                                             |
+| `pnpm db:generate`         | Generate the Prisma client                                         |
+| `pnpm db:migrate`          | **Modifies the database**: create and apply development migrations |
+| `pnpm db:migrate:deploy`   | **Modifies the database**: apply existing migrations               |
+| `pnpm db:studio`           | Prisma Studio. **Can edit data**                                   |
+
+## Remote development
+
+The project runs on a headless server and renders in the browser of another device. With
+Tailscale, open `http://<homelab-hostname>:5173` after adding the hostname to
+`WEB_ALLOWED_HOSTS`. Details and the SSH alternative:
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#remote-access).
+
+## Structure
+
+```text
+apps/web                    React client; all rendering happens here
+apps/server                 NestJS API and Socket.IO gateway
+packages/game-core          Game rules, framework-independent (empty)
+packages/game-content       Declarative game definitions (empty)
+packages/contracts          Zod schemas shared by client and server
+packages/database           Prisma schema, migrations and client; server only
+packages/eslint-config      Shared ESLint configuration
+packages/typescript-config  Shared TypeScript configuration
+e2e                         Playwright tests
+assets/source               Editable source assets
+scripts                     Repository tooling
+docs                        Documentation
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr)
+- [Development guide](docs/DEVELOPMENT.md)
+- [Asset pipeline](docs/ASSET_PIPELINE.md)
+- [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (placeholders)
+- [Instructions for AI agents](CLAUDE.md)

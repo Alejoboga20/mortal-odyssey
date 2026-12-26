@@ -1,0 +1,5 @@
+{
+  "extends": "@mortal-odyssey/typescript-config/react.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": ["node"] },
+  "include": ["config", "*.config.ts"]
+}

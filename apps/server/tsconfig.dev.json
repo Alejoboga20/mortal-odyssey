@@ -1,0 +1,6 @@
+{
+  // Separate output, because watch mode wipes its directory: building or running the
+  // end-to-end tests must stay possible while `pnpm dev` is running.
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": { "outDir": "dist-dev" }
+}

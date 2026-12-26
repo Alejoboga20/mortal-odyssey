@@ -1,0 +1,30 @@
+node_modules/
+dist/
+dist-dev/
+.turbo/
+*.tsbuildinfo
+coverage/
+
+# Generated Prisma client
+packages/database/src/generated/
+
+# Environment files (examples are committed)
+.env
+.env.*
+!.env.example
+
+# Playwright
+e2e/playwright-report/
+e2e/test-results/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+.claude/settings.local.json

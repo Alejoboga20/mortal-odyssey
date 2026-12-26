@@ -1,0 +1,148 @@
+# Architecture
+
+Sections marked **Future** describe intentions. Nothing in them is implemented.
+
+## Overview
+
+```mermaid
+flowchart LR
+  subgraph device[Player's device]
+    web[apps/web<br/>React + React Three Fiber]
+  end
+  subgraph host[Server]
+    vite[Vite dev server<br/>development only]
+    server[apps/server<br/>NestJS]
+    db[(PostgreSQL)]
+  end
+  web -->|page, /api, /socket.io| vite
+  vite -->|proxy| server
+  server -->|Prisma| db
+```
+
+In development the browser only talks to Vite, which proxies REST and WebSocket traffic to the
+backend. Requests are therefore same-origin from any device and no backend address reaches the
+browser. How production serves these is undecided.
+
+## Packages and boundaries
+
+```mermaid
+flowchart TD
+  web[web] --> core[game-core]
+  web --> content[game-content]
+  web --> contracts[contracts]
+  server[server] --> core
+  server --> content
+  server --> contracts
+  server --> database[database]
+  content -.->|only when necessary| core
+```
+
+| Package        | Responsibility                                         | Must not contain                         |
+| -------------- | ------------------------------------------------------ | ---------------------------------------- |
+| `web`          | Rendering, input, presentation state                   | Game rules, secrets, database access     |
+| `server`       | REST, WebSockets, persistence orchestration            | Game rules, rendering                    |
+| `game-core`    | Authoritative rules (empty)                            | Frameworks, I/O, browser or Node.js APIs |
+| `game-content` | Declarative definitions (empty)                        | Behaviour                                |
+| `contracts`    | Network payload schemas and types                      | Database entities, application code      |
+| `database`     | Prisma schema, migrations, client, test database tools | API contracts                            |
+
+How the boundaries are enforced:
+
+- **Between packages:** `scripts/check-boundaries.mjs` (part of `pnpm lint`) compares workspace
+  dependencies with the allowed, acyclic graph. pnpm does not link undeclared packages.
+- **Pure packages:** `game-core`, `game-content` and `contracts` compile without DOM or Node.js
+  types, so platform APIs are type errors. ESLint rejects framework imports.
+- **Public API:** packages are compiled to `dist` and expose only what `exports` lists.
+
+`game-core` and `game-content` each export one placeholder constant, used to verify that both
+applications resolve them. Delete it when a real export exists.
+
+## Frontend
+
+- `App` lazily loads the diagnostics page in development only. Production builds contain a
+  placeholder message and no diagnostics code.
+- All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
+  no GPU.
+- `scenes/` holds React Three Fiber scenes, loaded lazily because Three.js is large.
+  `scenes/diagnostics` is isolated and not a base for game scenes.
+- Without WebGL 2, after losing the context, or if the scene throws, a message replaces the
+  canvas and the rest of the page keeps working.
+- `stores/` holds Zustand stores, `services/` network access without React, `hooks/` the glue.
+  `models/` and `animations/` are reserved for loading runtime assets, `audio/` for Howler.js.
+
+**Future:** evaluate WebGPU once React Three Fiber, Drei and the target browsers support it
+well. Nothing depends on it today.
+
+## Backend
+
+- One NestJS application. `configure-app.ts` holds the setup shared by `main.ts` and tests.
+- `GET /api/health` reports that the process runs. `GET /api/health/ready` runs a trivial query
+  and answers 503 when PostgreSQL is unavailable. The server starts without the database.
+- Failed requests return the `ApiError` contract. Unexpected errors are logged and reach the
+  client only as "Internal server error".
+- Logs use Nest's `ConsoleLogger`: readable in development, JSON when `NODE_ENV=production`.
+- `SIGTERM` and `SIGINT` close connections and the Prisma client before exiting.
+
+## Contracts
+
+Zod schemas in `contracts` are the single definition of every payload; types are inferred from
+them. Receivers validate, in both directions. Socket.IO events are named `<area>:<event>`; only
+`system:ping` and `system:pong` exist.
+
+CORS restricts which pages can read REST responses. It does not restrict WebSocket handshakes,
+so the origin must be checked when authentication is introduced.
+
+## Database
+
+PostgreSQL is the only database. The Prisma schema has no models, because no persistence
+requirement is defined.
+
+**Future:**
+
+- Relational tables for users, sessions, memberships and structured metadata.
+- JSONB for complex serialized game state, as versioned snapshots.
+- Append-only event history where appropriate.
+- Optimistic concurrency control.
+
+## Future: server-authoritative multiplayer
+
+Clients will send intentions; the server will validate them with `game-core`, apply them, persist
+the result and broadcast it. Clients never decide outcomes. Rooms, sessions, identities and state
+synchronization are undesigned.
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  participant G as game-core
+  participant D as PostgreSQL
+  C->>S: command
+  S->>G: validate and apply
+  G-->>S: new state + events
+  S->>D: persist
+  S-->>C: broadcast result
+```
+
+## Future: deterministic game engine
+
+Intended properties of `game-core`:
+
+- **Commands:** every game action is a serializable description of an intention.
+- **Deterministic transitions:** the same state and command always give the same result.
+- **Seeded randomness:** random numbers come from a generator whose seed is part of the state.
+- **Serializable, versioned state:** plain data with a version, so old saves can be migrated.
+- **Domain events:** transitions report what happened, for rendering and history.
+
+Time, randomness and I/O are passed in, never read from the environment.
+
+## Testing
+
+| Level       | Tool                          | Needs               | Covers                                     |
+| ----------- | ----------------------------- | ------------------- | ------------------------------------------ |
+| Unit        | Vitest, React Testing Library | Nothing             | Packages, configuration, UI states         |
+| Integration | Vitest, Supertest             | PostgreSQL          | Real Nest application, database, Socket.IO |
+| Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; WebGL not assumed    |
+| No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                       |
+| Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders and animates, on the CPU |
+
+Integration and browser tests use a separate database whose name must end in `_test`.
