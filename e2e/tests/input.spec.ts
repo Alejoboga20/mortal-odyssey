@@ -139,5 +139,8 @@ test('warns when opened over plain HTTP from a hostname', async ({ page, baseURL
   await page.getByText('Advanced').click();
   await expect(page.getByRole('status', { name: 'Secure context' })).toHaveText('no');
   await expect(page.getByRole('alert')).toContainText('is not a secure context');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await page.screenshot({ path: testInfo.outputPath('insecure-origin.png') });
 });
