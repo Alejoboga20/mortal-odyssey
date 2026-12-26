@@ -31,7 +31,8 @@ pnpm db:up      # starts PostgreSQL
 pnpm dev        # starts the frontend and the backend
 ```
 
-Open <http://localhost:5173>.
+Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
+<http://localhost:5173/controllers>.
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
 
@@ -84,6 +85,7 @@ docs                        Documentation
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) and [decision records](docs/adr)
+- [Input system and controllers](docs/INPUT_SYSTEM.md)
 - [Development guide](docs/DEVELOPMENT.md)
 - [Asset pipeline](docs/ASSET_PIPELINE.md)
 - [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (placeholders)
