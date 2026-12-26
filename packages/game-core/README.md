@@ -1,7 +1,8 @@
 # @mortal-odyssey/game-core
 
-Will contain the authoritative game rules, shared by the frontend and the backend.
-Currently empty by design.
+Will contain the authoritative game rules, shared by the frontend and the backend. It has no rules
+yet, only the logical board they will use: see
+[docs/HEX_BOARD_ENGINE.md](../../docs/HEX_BOARD_ENGINE.md).
 
 Rules:
 

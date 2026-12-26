@@ -1,8 +1,8 @@
+/** Public entry point of the authoritative game rules. */
+export * from './board/index.js';
+
 /**
- * Public entry point of the authoritative game rules.
- *
- * Intentionally empty of game logic during the technical foundation phase. The
- * constant below only proves that both applications resolve this package; delete
- * it once there is a real export to use instead.
+ * Only proves that both applications resolve this package. Delete it once they import something
+ * else from here.
  */
 export const GAME_CORE_PACKAGE = '@mortal-odyssey/game-core';
