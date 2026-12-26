@@ -87,11 +87,6 @@ describe('DiagnosticsPage', () => {
     expect(button).toBeDisabled();
   });
 
-  it('explains missing WebGL support instead of failing', () => {
-    render(<DiagnosticsPage />);
-    expect(screen.getByRole('alert')).toHaveTextContent('does not provide WebGL 2');
-  });
-
   it('toggles state held in Zustand', () => {
     render(<DiagnosticsPage />);
     fireEvent.click(screen.getByRole('button', { name: 'Pause rotation' }));

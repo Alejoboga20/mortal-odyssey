@@ -29,6 +29,7 @@ export const DEFAULT_BINDINGS: InputBindings = {
     SECONDARY_ACTION: ['FACE_TOP', 'LEFT_TRIGGER'],
     PREVIOUS_TAB: ['LEFT_BUMPER'],
     NEXT_TAB: ['RIGHT_BUMPER'],
+    TOGGLE_FULLSCREEN: ['RIGHT_STICK_PRESS'],
   },
   keyboard: {
     CONFIRM: ['Enter', 'NumpadEnter'],
@@ -43,6 +44,7 @@ export const DEFAULT_BINDINGS: InputBindings = {
     SECONDARY_ACTION: ['KeyF'],
     PREVIOUS_TAB: ['KeyQ'],
     NEXT_TAB: ['KeyE'],
+    TOGGLE_FULLSCREEN: ['KeyV'],
   },
   mouse: {
     PRIMARY_ACTION: ['LEFT'],

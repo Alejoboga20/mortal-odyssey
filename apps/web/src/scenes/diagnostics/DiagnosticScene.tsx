@@ -1,9 +1,11 @@
 import { OrbitControls } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Mesh } from 'three';
 
+import { useGraphicsSettings } from '../../hooks/use-display.ts';
 import { useDiagnosticsStore } from '../../stores/diagnostics-store.ts';
+import { SceneCanvas } from '../SceneCanvas.tsx';
 
 function RotatingShape() {
   const mesh = useRef<Mesh>(null);
@@ -24,24 +26,25 @@ function RotatingShape() {
 }
 
 /** Verifies the rendering stack. Unrelated to any future game scene. */
-export default function DiagnosticScene({ onContextLost }: { onContextLost: () => void }) {
+export default function DiagnosticScene() {
+  const { shadowsEnabled, shadowMapSize } = useGraphicsSettings();
   return (
-    <Canvas
-      shadows="percentage"
-      dpr={[1, 2]}
-      camera={{ position: [3, 3, 3], fov: 45 }}
-      onCreated={({ gl }) => {
-        gl.domElement.addEventListener('webglcontextlost', onContextLost, { once: true });
-      }}
-    >
+    <SceneCanvas camera={{ position: [3, 3, 3], fov: 45 }}>
       <ambientLight intensity={0.5} />
-      <directionalLight position={[3, 5, 2]} intensity={2} castShadow />
+      <directionalLight
+        // Three.js never resizes an existing shadow map, so a new size needs a new light.
+        key={shadowMapSize}
+        position={[3, 5, 2]}
+        intensity={2}
+        castShadow={shadowsEnabled}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
+      />
       <RotatingShape />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[6, 6]} />
         <meshStandardMaterial color="#dddddd" />
       </mesh>
       <OrbitControls target={[0, 0.75, 0]} />
-    </Canvas>
+    </SceneCanvas>
   );
 }

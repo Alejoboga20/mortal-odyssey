@@ -63,6 +63,8 @@ const lamp = (page: Page, slot: number, action: string) =>
   panel(page, slot).locator(`[data-lamp="${action}"]`);
 
 async function join(page: Page, pad: number, slot: number) {
+  // Input is read from the start, but joining is only possible once the page is there.
+  await expect(slotStatus(page, slot)).toBeVisible();
   await setButton(page, pad, FACE_BOTTOM, 1);
   await expect(slotStatus(page, slot)).toHaveText('Connected');
   await setButton(page, pad, FACE_BOTTOM, 0);
@@ -84,7 +86,9 @@ test('four simulated controllers join and act independently', async ({ page }, t
   await expect(lamp(page, 1, 'CANCEL')).toHaveAttribute('data-active', 'false');
   await expect(lamp(page, 1, 'NAVIGATE_UP')).toHaveAttribute('data-active', 'true');
   await expect(lamp(page, 4, 'PRIMARY_ACTION')).toHaveAttribute('data-active', 'true');
-  await page.screenshot({ path: testInfo.outputPath('four-controllers.png'), fullPage: true });
+  // The page scrolls inside the application shell, so only a tall window shows all of it.
+  await page.setViewportSize({ width: 1280, height: 1950 });
+  await page.screenshot({ path: testInfo.outputPath('four-controllers.png') });
 });
 
 test('a disconnected controller keeps its slot until it joins again', async ({ page }) => {
@@ -139,8 +143,6 @@ test('warns when opened over plain HTTP from a hostname', async ({ page, baseURL
   await page.getByText('Advanced').click();
   await expect(page.getByRole('status', { name: 'Secure context' })).toHaveText('no');
   await expect(page.getByRole('alert')).toContainText('is not a secure context');
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-  });
+  await page.getByRole('heading', { name: 'Mortal Odyssey' }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('insecure-origin.png') });
 });

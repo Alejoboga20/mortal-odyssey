@@ -56,7 +56,7 @@
   --ring: oklch(0.708 0 0);
 }
 
-/* Used by the controllers page. */
+/* Used by the application shell, and so by every screen. */
 .dark {
   --background: oklch(0.205 0 0);
   --foreground: oklch(0.97 0 0);
@@ -79,6 +79,13 @@
 }
 
 @layer base {
+  /*
+   * Everything is sized in rem, so this scales the whole interface. It grows beyond a
+   * 1920 x 1080 viewport, to stay legible on a large screen, and with the user's preference.
+   */
+  html {
+    font-size: calc(var(--ui-scale, 1) * max(100%, min(100vw / 120, 100vh / 67.5)));
+  }
   * {
     @apply border-border outline-ring/50;
   }

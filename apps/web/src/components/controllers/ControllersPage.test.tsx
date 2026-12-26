@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ApplicationShell } from '../../app/shell/ApplicationShell.tsx';
 import { inputSystem, LOCAL_PLAYER_SLOTS } from '../../input/index.ts';
 import { createFakeGamepad, installFakeInput, type FakeGamepad } from '../../test/fake-gamepad.ts';
 import ControllersPage from './ControllersPage.tsx';
@@ -21,7 +22,9 @@ afterEach(() => {
 const show = () => {
   render(
     <StrictMode>
-      <ControllersPage />
+      <ApplicationShell>
+        <ControllersPage />
+      </ApplicationShell>
     </StrictMode>,
   );
   fireEvent.click(screen.getByText('Advanced'));

@@ -78,8 +78,8 @@ Then open <http://localhost:5173>. If the port is taken locally, use `-L 5200:lo
 open port 5200.
 
 Over plain HTTP, only `localhost` is a secure context. APIs such as `crypto.randomUUID()` or the
-asynchronous clipboard are missing when using a hostname or IP, and controllers are not dependable.
-For controllers use the SSH tunnel, or HTTPS through Tailscale Serve:
+asynchronous clipboard are missing when using a hostname or IP, controllers are not dependable, and
+the application cannot be installed. For those use the SSH tunnel, or HTTPS through Tailscale Serve:
 [INPUT_SYSTEM.md](INPUT_SYSTEM.md#remote-access-through-the-homelab).
 
 ## Database
@@ -119,7 +119,7 @@ Tests create and use only the `_test` database. End-to-end tests start their own
 
 Functional tests never assume WebGL. `pnpm test:e2e:graphics` renders the diagnostic scene with
 SwiftShader, on the CPU, so it also works without a GPU. It prints the renderer it used, checks that
-the scene animates and stores `scene.png`. If the browser has no WebGL 2 it fails and says so.
+the scene animates and follows the graphics presets, and stores `scene.png`. If the browser has no WebGL 2 it fails and says so.
 
 SwiftShader proves that the scene renders, not that it looks right or runs fast on real hardware. To
 verify that, open the diagnostics page from a MacBook and check that:
@@ -127,6 +127,8 @@ verify that, open the diagnostics page from a MacBook and check that:
 1. A lit, rotating cube casts a shadow on a plane.
 2. Dragging orbits the camera and scrolling zooms.
 3. "Pause rotation" stops it.
+
+Full screen, installation and TVs have [their own checklist](DISPLAY_SYSTEM.md#manual-verification).
 
 CI does not run graphical tests, because software rendering is slow and its timing varies there.
 
@@ -140,18 +142,21 @@ CI does not run graphical tests, because software rendering is slow and its timi
 
 ## Troubleshooting
 
-| Symptom                                     | Cause and fix                                                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------------- |
-| `Invalid environment variables`             | The message lists them. Compare `.env` with `.env.example`                        |
-| "Blocked request. This host is not allowed" | Add the hostname to `WEB_ALLOWED_HOSTS` and restart                               |
-| `ECONNREFUSED` once when `pnpm dev` starts  | Vite is ready before the backend. It recovers by itself                           |
-| Backend down, frontend up                   | Look for a backend error in the `pnpm dev` output                                 |
-| Database down                               | `pnpm db:up`, and check that `DATABASE_URL` matches `POSTGRES_*`                  |
-| Port already in use                         | Change `WEB_PORT`, `SERVER_PORT`, or `POSTGRES_PORT` together with `DATABASE_URL` |
-| Changed credentials are rejected            | They only apply to a new volume. Restore the old values or alter the user         |
-| "3D rendering is unavailable"               | Enable hardware acceleration in the browser and check `chrome://gpu`              |
-| Controller not found                        | Click the page and press a button on it. Then see `/controllers`                  |
-| `THREE.Clock` deprecation warning           | Comes from React Three Fiber. Harmless                                            |
+| Symptom                                     | Cause and fix                                                                        |
+| ------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `Invalid environment variables`             | The message lists them. Compare `.env` with `.env.example`                           |
+| "Blocked request. This host is not allowed" | Add the hostname to `WEB_ALLOWED_HOSTS` and restart                                  |
+| `ECONNREFUSED` once when `pnpm dev` starts  | Vite is ready before the backend. It recovers by itself                              |
+| Backend down, frontend up                   | Look for a backend error in the `pnpm dev` output                                    |
+| Database down                               | `pnpm db:up`, and check that `DATABASE_URL` matches `POSTGRES_*`                     |
+| Port already in use                         | Change `WEB_PORT`, `SERVER_PORT`, or `POSTGRES_PORT` together with `DATABASE_URL`    |
+| Changed credentials are rejected            | They only apply to a new volume. Restore the old values or alter the user            |
+| "3D rendering is unavailable"               | Enable hardware acceleration in the browser and check `chrome://gpu`                 |
+| Controller not found                        | Click the page and press a button on it. Then see `/controllers`                     |
+| Full screen refused or unavailable          | The notice says why. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md#browser-restrictions) |
+| Old version or another application appears  | [Clear stale state](DISPLAY_SYSTEM.md#clearing-stale-state) of that origin           |
+| "Install application" is disabled           | Needs HTTPS or `localhost`, a click and 30 seconds. Or use the browser's menu        |
+| `THREE.Clock` deprecation warning           | Comes from React Three Fiber. Harmless                                               |
 
 ## Version constraints
 
