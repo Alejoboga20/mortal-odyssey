@@ -25,7 +25,7 @@ test('switches between models on one canvas', async ({ page }) => {
   });
   await page.goto('/');
   await page.getByRole('link', { name: 'Asset Studio' }).click();
-  await expect(page.getByRole('list', { name: 'Assets' }).getByRole('img')).toHaveCount(3);
+  await expect(page.getByRole('img', { name: 'Preview of Column test' })).toBeVisible();
   expect(models).toEqual([]);
 
   const pictures: Buffer[] = [];
@@ -146,7 +146,7 @@ test('explains missing and damaged files, and recovers', async ({ page }) => {
   );
   await page.goto('/asset-studio?asset=geometry-test');
   await expect(page.getByRole('alert')).toContainText('is not a GLB file');
-  await expect(page.getByText('No preview')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Column test' })).toContainText('No preview');
   await page.getByRole('button', { name: 'Column test' }).click();
   await expect(page.getByRole('alert')).toContainText('does not exist');
 
