@@ -1,7 +1,8 @@
 # @mortal-odyssey/game-core
 
 Will contain the authoritative game rules, shared by the frontend and the backend.
-Currently empty by design.
+There are no rules yet, only their foundations:
+[deterministic randomness and dice](../../docs/RANDOMNESS_AND_DICE.md).
 
 Rules:
 

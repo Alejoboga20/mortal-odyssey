@@ -1,8 +1,9 @@
 /**
- * Public entry point of the authoritative game rules.
- *
- * Intentionally empty of game logic during the technical foundation phase. The
- * constant below only proves that both applications resolve this package; delete
- * it once there is a real export to use instead.
+ * Public entry point of the authoritative game rules. It holds no game rules yet, only the
+ * foundations they will use: see docs/RANDOMNESS_AND_DICE.md.
  */
+export * from './dice/index.js';
+export * from './random/index.js';
+
+/** Proves that both applications resolve this package. Delete it once they use a real export. */
 export const GAME_CORE_PACKAGE = '@mortal-odyssey/game-core';
