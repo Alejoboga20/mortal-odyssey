@@ -11,6 +11,7 @@ server, PostgreSQL + Prisma, Zod contracts.
 
 | Path                    | Contents                                                               |
 | ----------------------- | ---------------------------------------------------------------------- |
+| `apps/web/src/input`    | Keyboard, mouse and controllers as actions per local player            |
 | `apps/web/src`          | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks` |
 | `apps/server/src`       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`         |
 | `packages/game-core`    | Future rules. Pure TypeScript                                          |
@@ -20,7 +21,8 @@ server, PostgreSQL + Prisma, Zod contracts.
 | `e2e`                   | Playwright tests                                                       |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting.
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
+[docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls.
 
 ## Commands
 
@@ -64,6 +66,10 @@ pnpm --filter @mortal-odyssey/web test   # one package
   `globalPassThroughEnv` in `turbo.json`.
 - The frontend is opened over plain HTTP from other devices, so secure-context APIs such as
   `crypto.randomUUID()` are unavailable there.
+- Consume semantic input (`inputSystem.player(slot)`, `.application`, `.onAction`) from
+  `src/input/index.ts`. Never read gamepads, `KeyboardEvent`s or button indexes elsewhere. Physical
+  controls belong in `src/input/bindings.ts` only. Local player slots are not game entities.
+- Simulated controllers prove logic only. Never report physical controllers as tested unless they were.
 - Do not cause React renders per frame: mutate refs in `useFrame`, read stores with `getState()`.
 - `apps/web/src/components/ui` is generated. Add components from `apps/web` with
   `pnpm exec shadcn add <name>`.

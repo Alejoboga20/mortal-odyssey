@@ -78,7 +78,9 @@ Then open <http://localhost:5173>. If the port is taken locally, use `-L 5200:lo
 open port 5200.
 
 Over plain HTTP, only `localhost` is a secure context. APIs such as `crypto.randomUUID()` or the
-asynchronous clipboard are missing when using a hostname or IP.
+asynchronous clipboard are missing when using a hostname or IP, and controllers are not dependable.
+For controllers use the SSH tunnel, or HTTPS through Tailscale Serve:
+[INPUT_SYSTEM.md](INPUT_SYSTEM.md#remote-access-through-the-homelab).
 
 ## Database
 
@@ -148,6 +150,7 @@ CI does not run graphical tests, because software rendering is slow and its timi
 | Port already in use                         | Change `WEB_PORT`, `SERVER_PORT`, or `POSTGRES_PORT` together with `DATABASE_URL` |
 | Changed credentials are rejected            | They only apply to a new volume. Restore the old values or alter the user         |
 | "3D rendering is unavailable"               | Enable hardware acceleration in the browser and check `chrome://gpu`              |
+| Controller not found                        | Click the page and press a button on it. Then see `/diagnostics/input`            |
 | `THREE.Clock` deprecation warning           | Comes from React Three Fiber. Harmless                                            |
 
 ## Version constraints

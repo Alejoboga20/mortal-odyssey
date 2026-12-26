@@ -11,6 +11,8 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 // Not the development ports, so tests can run next to `pnpm dev`.
 const SERVER_PORT = '3100';
 const WEB_PORT = '5273';
+/** Resolves to this machine, but is no secure context, like a homelab hostname over HTTP. */
+const INSECURE_HOST = 'homelab.test';
 const baseURL = `http://localhost:${WEB_PORT}`;
 
 const env = {
@@ -18,6 +20,7 @@ const env = {
   SERVER_PORT,
   WEB_HOST: 'localhost',
   WEB_PORT,
+  WEB_ALLOWED_HOSTS: INSECURE_HOST,
   CORS_ORIGINS: baseURL,
   DATABASE_URL: resolveTestDatabaseUrl(process.env),
 };
@@ -32,7 +35,14 @@ export default defineConfig({
   use: { baseURL, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [
     // Makes no assumption about WebGL.
-    { name: 'functional', testMatch: 'functional.spec.ts', use: chrome },
+    {
+      name: 'functional',
+      testMatch: ['functional.spec.ts', 'input.spec.ts'],
+      use: {
+        ...chrome,
+        launchOptions: { args: [`--host-resolver-rules=MAP ${INSECURE_HOST} localhost`] },
+      },
+    },
     {
       name: 'no-webgl',
       testMatch: 'no-webgl.spec.ts',
