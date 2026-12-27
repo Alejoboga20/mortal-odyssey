@@ -2,7 +2,8 @@
 
 Deterministic random numbers and dice for future game rules, in `packages/game-core/src/random` and
 `packages/game-core/src/dice`. They produce numbers and never decide what a number means: there are no
-critical results, difficulty classes, skill checks or tables here.
+critical results, difficulty classes, skill checks or tables here. Checks are in
+[SKILL_CHECK_AND_OUTCOME_SYSTEM.md](SKILL_CHECK_AND_OUTCOME_SYSTEM.md).
 
 ```ts
 import { createRandom, parseDiceNotation, rollDice, rollDie } from '@mortal-odyssey/game-core';

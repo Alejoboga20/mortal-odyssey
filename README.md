@@ -99,6 +99,7 @@ docs                        Documentation
 - [Asset pipeline](docs/ASSET_PIPELINE.md) and [Asset Studio](docs/ASSET_STUDIO.md)
 - [Board engine](docs/HEX_BOARD_ENGINE.md), [board rendering](docs/BOARD_RENDERING.md) and
   [randomness and dice](docs/RANDOMNESS_AND_DICE.md)
+- [Skill checks and outcomes](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
 - [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction](docs/ART_DIRECTION.md) (placeholder)
