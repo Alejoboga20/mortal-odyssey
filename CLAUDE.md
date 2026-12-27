@@ -9,26 +9,30 @@ server, PostgreSQL + Prisma, Zod contracts.
 
 ## Where things are
 
-| Path                     | Contents                                                               |
-| ------------------------ | ---------------------------------------------------------------------- |
-| `apps/web/src/app/shell` | Application shell: layers, full-screen button, notices                 |
-| `apps/web/src/display`   | Full screen, display preferences, graphics presets                     |
-| `apps/web/src/input`     | Keyboard, mouse and controllers as actions per local player            |
-| `apps/web/src`           | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks` |
-| `apps/server/src`        | `modules` (REST), `realtime` (Socket.IO), `database`, `config`         |
-| `packages/game-core`     | Future rules. Pure TypeScript                                          |
-| `packages/game-content`  | Future definitions. Data only                                          |
-| `packages/contracts`     | Every payload that crosses the network                                 |
-| `packages/database`      | Prisma schema, migrations, client                                      |
-| `tools/assets`           | Offline asset pipeline: TypeScript, and Python for Blender             |
-| `assets/source`          | Asset definitions and editable sources                                 |
-| `e2e`                    | Playwright tests                                                       |
+| Path                                    | Contents                                                                        |
+| --------------------------------------- | ------------------------------------------------------------------------------- |
+| `apps/web/src/app/shell`                | Application shell: layers, full-screen button, notices                          |
+| `apps/web/src/display`                  | Full screen, display preferences, graphics presets                              |
+| `apps/web/src/input`                    | Keyboard, mouse and controllers as actions per local player                     |
+| `apps/web/src`                          | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks`          |
+| `apps/server/src`                       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`                  |
+| `apps/web/src/features/board-rendering` | Draws board views of `game-core`. No rules                                      |
+| `apps/web/src/diagnostics/board`        | Board Sandbox: engine, dice, players and models together. Diagnostic rules only |
+| `packages/game-core`                    | Board engine, randomness, dice, future rules. Pure TypeScript                   |
+| `packages/game-content`                 | Future definitions. Data only                                                   |
+| `packages/contracts`                    | Every payload that crosses the network                                          |
+| `packages/database`                     | Prisma schema, migrations, client                                               |
+| `tools/assets`                          | Offline asset pipeline: TypeScript, and Python for Blender                      |
+| `assets/source`                         | Asset definitions and editable sources                                          |
+| `e2e`                                   | Playwright tests                                                                |
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
 [docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
-[docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset.
+[docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset. Read
+[docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters,
+and [docs/GDD.md](docs/GDD.md#confirmed-decisions) for the few confirmed game decisions.
 
 ## Commands
 
@@ -39,6 +43,7 @@ pnpm test:integration   # backend and database
 pnpm test:e2e           # browser
 pnpm test:e2e:graphics  # when changing 3D rendering
 pnpm test:e2e:assets    # when changing the Asset Studio or models. No database needed
+pnpm --filter @mortal-odyssey/e2e test:e2e:board   # when changing the board or its sandbox. After pnpm build
 pnpm assets:generate <id>   # also :doctor, :preview, :screenshot, :validate, :check
 pnpm test:blender       # when changing tools/assets/blender. Needs Blender
 pnpm --filter @mortal-odyssey/web test   # one package
@@ -83,6 +88,10 @@ pnpm --filter @mortal-odyssey/web test   # one package
 - Full screen goes through `displaySystem`, never through the browser API or a scene. Take rendering
   settings from `useGraphicsSettings()`; presets are defined only in `src/display/graphics.ts`.
 - Size interfaces in `rem`, so they scale on a TV. Do not add a service worker: see ADR 8.
+- A party begins with exactly four characters, whatever the number of human players (1 to 4). Players and
+  characters are separate: never derive a character from a slot or a controller.
+- Hexagon mathematics, paths, reachability, exploration and dice come from `game-core`. Never write them again
+  in the client. The sandbox's rules are diagnostic: do not move them into `game-core` or treat them as decided.
 - Browser APIs stay in `apps/web`, never in `game-core`.
 - Simulated controllers prove logic only. Never report physical controllers as tested unless they were.
 - Do not cause React renders per frame: mutate refs in `useFrame`, read stores with `getState()`.

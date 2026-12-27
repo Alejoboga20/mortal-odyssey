@@ -13,9 +13,13 @@ async function picture(page: Page) {
 }
 const isSame = (a: Buffer, b: Buffer) => a.equals(b);
 
-async function open(page: Page) {
+const choose = (page: Page, name: string, value: string) =>
+  page.getByRole('combobox', { name, exact: true }).selectOption({ value });
+
+async function open(page: Page, fixture = 'mixed') {
   await page.goto('/board-sandbox');
   await expect(status(page, 'Draw calls')).not.toHaveText('none', { timeout: 15_000 });
+  if (fixture !== 'integration') await choose(page, 'Fixture', fixture);
 }
 
 async function center(page: Page) {
@@ -38,17 +42,19 @@ const capture = (page: Page, testInfo: TestInfo, name: string) =>
 
 test('draws every fixture on one canvas', async ({ page }, testInfo) => {
   await open(page);
+  await toggle(page, 'Whole board, without fog (debug)').click();
   await canvas(page).evaluate((element) => {
     element.dataset['original'] = 'yes';
   });
   const pictures: Buffer[] = [];
   for (const [id, tiles] of [
+    ['integration', '86'],
     ['mixed', '61'],
     ['irregular', '213'],
     ['terraces', '41'],
     ['stress', '1,027'],
   ] as const) {
-    await page.getByRole('combobox', { name: 'Fixture' }).selectOption({ value: id });
+    await choose(page, 'Fixture', id);
     await expect(status(page, 'Tiles')).toHaveText(tiles, { timeout: 15_000 });
     const next = await picture(page);
     expect(pictures.some((each) => isSame(each, next))).toBe(false);
@@ -121,18 +127,20 @@ test('pans, zooms, rotates and resets with the mouse', async ({ page }) => {
 test('every toggle changes the picture', async ({ page }, testInfo) => {
   await open(page);
   const { x, y } = await center(page);
-  await page.mouse.click(x, y);
+  // A destination that is not the active character's own tile, so that there is a path.
+  await page.mouse.click(x - 90, y);
   await page.mouse.move(5, 5);
   let previous = await picture(page);
   for (const name of [
     'Coordinate labels',
     'Selection, hover and cursor',
-    'Reachable and blocked tiles',
     'Movement costs',
+    'Reachable tiles',
+    'Known tiles without a way',
     'Path',
-    'Markers',
+    'Boundary tiles',
     'Terrain decorations',
-    'Exploration',
+    'Whole board, without fog (debug)',
   ]) {
     await toggle(page, name).click();
     const next = await picture(page);
@@ -140,9 +148,6 @@ test('every toggle changes the picture', async ({ page }, testInfo) => {
     previous = next;
     if (name === 'Coordinate labels') await capture(page, testInfo, 'coordinates');
   }
-  await toggle(page, 'Terrain decorations').click();
-  await picture(page);
-  await capture(page, testInfo, 'exploration');
 });
 
 test('keyboard joins, moves the cursor and controls the camera', async ({ page }) => {
@@ -158,6 +163,12 @@ test('keyboard joins, moves the cursor and controls the camera', async ({ page }
   await expect(status(page, 'Cursor')).toHaveText('q 1, r 0');
   await tap(page, 'Enter');
   await expect(status(page, 'Coordinates')).toHaveText('q 1, r 0');
+  await tap(page, 'KeyP');
+  await expect(status(page, 'Active character')).toContainText('Character 2');
+  await tap(page, 'KeyP');
+  await tap(page, 'KeyP');
+  await tap(page, 'KeyP');
+  await expect(status(page, 'Active character')).toContainText('Character 1');
   await tap(page, 'KeyE');
   await expect(status(page, 'Rotation')).toHaveText('60°');
   await tap(page, 'KeyM');

@@ -3,37 +3,40 @@ import { Choice } from '../../components/Choice.tsx';
 import { PageLink } from '../../components/PageLink.tsx';
 import { StatusRow } from '../../components/StatusRow.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import {
-  findTile,
-  type BoardModel,
-  type HexCoordinate,
-} from '../../features/board-rendering/index.ts';
-import { useDisplayState, useGraphicsSettings } from '../../hooks/use-display.ts';
 import { useInputState } from '../../hooks/use-input.ts';
-import { LOCAL_PLAYER_SLOTS } from '../../input/index.ts';
-import { focusTile } from './board-controls.ts';
-import { DIRECTION_MODES, useBoardSandboxStore, type SandboxView } from './board-sandbox-store.ts';
+import {
+  activeSlot,
+  DIRECTION_MODES,
+  useBoardSandboxStore,
+  type SandboxView,
+} from './board-sandbox-store.ts';
 import { BOARD_FIXTURES } from './fixtures.ts';
-import { sandboxCamera, useSandboxBoard } from './sandbox-board.ts';
+import { DiceSection } from './panels/DiceSection.tsx';
+import { range } from './panels/format.ts';
+import { CameraSection, RenderingSection, TileSection } from './panels/InspectionSections.tsx';
+import { MovementSection } from './panels/MovementSection.tsx';
+import { PartySection, PlayerDevice } from './panels/PartySection.tsx';
+import { mouseSlot, sandboxCamera, useSandboxBoard } from './sandbox-board.ts';
 import { useBoardControls } from './use-board-controls.ts';
 
 const PANEL =
   'absolute inset-y-0 flex w-80 flex-col gap-5 overflow-auto overscroll-none bg-background p-4';
-const NONE = 'none';
-const ZOOM_STEP = 1.4;
+const SIGHT_RADII = range(0, 5);
 
 const TOGGLES: [Exclude<keyof SandboxView, 'arePanelsOpen'>, string][] = [
   ['coordinates', 'Coordinate labels'],
   ['selection', 'Selection, hover and cursor'],
-  ['reachability', 'Reachable and blocked tiles'],
+  ['reachability', 'Reachable tiles'],
+  ['unreachable', 'Known tiles without a way'],
   ['path', 'Path'],
   ['costs', 'Movement costs'],
-  ['exploration', 'Exploration'],
   ['decorations', 'Terrain decorations'],
-  ['markers', 'Markers'],
+  ['models', '3D models'],
+  ['boundary', 'Boundary tiles'],
+  ['wholeBoard', 'Whole board, without fog (debug)'],
 ];
 
-/** Development-only page that demonstrates the board renderer. Not part of the game's UI. */
+/** Development-only page where the technical systems work together. Not part of the game's UI. */
 export default function BoardSandboxPage() {
   const model = useSandboxBoard();
   useBoardControls(model);
@@ -45,36 +48,44 @@ export default function BoardSandboxPage() {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-medium">Board Sandbox</h1>
           <p className="text-sm text-muted-foreground">
-            Board rendering with fixed data (development only)
+            Technical integration (development only). Terrain, costs, budgets and sight are
+            diagnostic values, not game rules.
           </p>
           <PageLink to="/">Diagnostics and display settings</PageLink>
           <PageLink to="/controllers">Controllers</PageLink>
+          <PageLink to="/asset-studio">Asset Studio</PageLink>
         </header>
-        <BoardSection />
+        <PartySection model={model} />
         <ControlSection />
+        <BoardSection />
+        <DiceSection />
         <HelpSection />
       </main>
-      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-2">
-        <Button
-          variant="outline"
-          onClick={() => {
-            sandboxCamera.reset();
-          }}
-        >
-          Reset camera
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            updateView({ arePanelsOpen: !arePanelsOpen });
-          }}
-        >
-          {arePanelsOpen ? 'Hide panels' : 'Show panels'}
-        </Button>
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
+        <ActiveCharacter />
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            onClick={() => {
+              sandboxCamera.reset();
+            }}
+          >
+            Reset camera
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              updateView({ arePanelsOpen: !arePanelsOpen });
+            }}
+          >
+            {arePanelsOpen ? 'Hide panels' : 'Show panels'}
+          </Button>
+        </div>
       </div>
       {arePanelsOpen && (
         <aside aria-label="Inspection" className={`${PANEL} right-0 border-l`}>
-          <TileSection model={model} />
+          <MovementSection model={model} />
+          <TileSection />
           <CameraSection model={model} />
           <RenderingSection />
         </aside>
@@ -83,10 +94,29 @@ export default function BoardSandboxPage() {
   );
 }
 
+/** Also visible without the panels. */
+function ActiveCharacter() {
+  const name = useBoardSandboxStore(
+    ({ simulation, activeCharacter }) => simulation.characters[activeCharacter].name,
+  );
+  const slot = useBoardSandboxStore(activeSlot);
+  return (
+    <p
+      role="status"
+      aria-label="Active character"
+      className="rounded-lg bg-background/90 px-3 py-1 text-sm whitespace-nowrap"
+    >
+      {name}, controlled by Player {slot}
+    </p>
+  );
+}
+
 function BoardSection() {
   const fixture = useBoardSandboxStore((state) => state.fixture);
+  const sightRadius = useBoardSandboxStore((state) => state.simulation.sightRadius);
   const view = useBoardSandboxStore((state) => state.view);
-  const { chooseFixture, updateView } = useBoardSandboxStore.getState();
+  const { chooseFixture, setSightRadius, resetBoard, resetExploration, updateView } =
+    useBoardSandboxStore.getState();
   return (
     <section aria-label="Board">
       <h2 className="font-medium">Board</h2>
@@ -100,6 +130,12 @@ function BoardSection() {
           if (chosen) chooseFixture(chosen);
         }}
       />
+      <Choice
+        label="Sight radius"
+        options={SIGHT_RADII}
+        value={sightRadius}
+        onChange={setSightRadius}
+      />
       {TOGGLES.map(([name, label]) => (
         <Toggle
           key={name}
@@ -110,38 +146,31 @@ function BoardSection() {
           }}
         />
       ))}
-      {view.exploration && !fixture.exploration && (
-        <p className="pt-3 text-sm text-muted-foreground">
-          This fixture has no exploration data, so every tile is visible.
-        </p>
-      )}
+      <div className="grid grid-cols-2 gap-2 pt-3">
+        <Button variant="outline" onClick={resetBoard}>
+          Reset board
+        </Button>
+        <Button variant="outline" onClick={resetExploration}>
+          Reset exploration
+        </Button>
+      </div>
     </section>
   );
 }
 
 function ControlSection() {
-  const activeSlot = useBoardSandboxStore((state) => state.activeSlot);
+  const slot = useBoardSandboxStore(activeSlot);
   const directionMode = useBoardSandboxStore((state) => state.directionMode);
-  const { setActiveSlot, setDirectionMode } = useBoardSandboxStore.getState();
-  const assignment = useInputState((state) => state.assignments[activeSlot]);
-  const isConnected = useInputState((state) =>
-    state.devices.some(({ id }) => id === assignment?.deviceId),
+  const { setDirectionMode } = useBoardSandboxStore.getState();
+  const isConnected = useInputState(({ assignments, devices }) =>
+    devices.some(({ id }) => id === assignments[slot]?.deviceId),
   );
-  const device = assignment
-    ? `${assignment.deviceName}${isConnected ? '' : ' (disconnected)'}`
-    : NONE;
+  const mousePlayer = useInputState(mouseSlot);
   return (
     <section aria-label="Control">
       <h2 className="font-medium">Control</h2>
-      <Choice
-        label="Board controlled by"
-        options={LOCAL_PLAYER_SLOTS}
-        value={activeSlot}
-        format={(slot) => `Player ${slot}`}
-        onChange={setActiveSlot}
-      />
-      <StatusRow label="Active input slot" value={`Player ${activeSlot}`} />
-      <StatusRow label="Active device" value={device} />
+      <StatusRow label="Active input slot" value={`Player ${slot}`} />
+      <PlayerDevice label="Active device" slot={slot} />
       <Choice
         label="Directions move"
         options={DIRECTION_MODES}
@@ -153,6 +182,12 @@ function ControlSection() {
           Press Enter, or A / Cross on a controller, to join. The mouse works without joining.
         </p>
       )}
+      {mousePlayer !== undefined && mousePlayer !== slot && (
+        <p className="pt-3 text-sm">
+          The mouse belongs to Player {mousePlayer}, so clicks on the board are ignored while Player{' '}
+          {slot} has the active character.
+        </p>
+      )}
     </section>
   );
 }
@@ -161,122 +196,20 @@ function HelpSection() {
   return (
     <section aria-label="Help" className="flex flex-col gap-2 text-sm text-muted-foreground">
       <p>
-        Mouse: click selects, drag pans, wheel zooms, right or Shift drag rotates. Click the board
-        after using a panel, to give it the keyboard back.
+        Mouse: click chooses a destination, &quot;Confirm movement&quot; goes there, drag pans,
+        wheel zooms, right or Shift drag rotates. Click the board after using a panel, to give it
+        the keyboard back.
       </p>
       <p>
-        Keyboard: arrows or WASD move, Enter selects, Escape deselects, Space and F zoom, Q and E
-        rotate, P focuses, M resets.
+        Keyboard: arrows or WASD move the cursor, Enter chooses and Enter again confirms, Escape
+        cancels, P changes to the player&apos;s next character, Space and F zoom, Q and E rotate, M
+        resets the camera.
       </p>
       <p>
-        Controller: directional pad or left stick moves, right stick pans, triggers zoom, bumpers
-        rotate, A / Cross selects, B / Circle deselects, View / Create focuses, Menu / Options
-        resets.
+        Controller: directional pad or left stick moves the cursor, A / Cross chooses and confirms,
+        B / Circle cancels, View / Create changes the character, right stick pans, triggers zoom,
+        bumpers rotate, Menu / Options resets the camera.
       </p>
-    </section>
-  );
-}
-
-const describe = (coordinate: HexCoordinate | null) =>
-  coordinate ? `q ${coordinate.q}, r ${coordinate.r}` : NONE;
-
-function TileSection({ model }: { model: BoardModel }) {
-  const hovered = useBoardSandboxStore((state) => state.hovered);
-  const cursor = useBoardSandboxStore((state) => state.cursor);
-  const selected = useBoardSandboxStore((state) => state.selected);
-  const tile = selected && findTile(model, selected);
-  return (
-    <section aria-label="Tile">
-      {/* Leaves room for the full-screen button. */}
-      <h2 className="pr-10 font-medium">Selected tile</h2>
-      <StatusRow label="Coordinates" value={describe(selected)} />
-      <StatusRow label="Terrain" value={tile ? tile.view.terrainId : NONE} />
-      <StatusRow label="Elevation" value={tile ? String(tile.view.elevation) : NONE} />
-      <StatusRow label="Traversable" value={tile ? (tile.view.traversable ? 'yes' : 'no') : NONE} />
-      <StatusRow label="Movement cost" value={tile ? String(tile.view.movementCost) : NONE} />
-      <StatusRow label="Exploration status" value={tile ? tile.status : NONE} />
-      <StatusRow label="Cursor" value={describe(cursor)} />
-      <StatusRow label="Hovered" value={describe(hovered)} />
-    </section>
-  );
-}
-
-function CameraSection({ model }: { model: BoardModel }) {
-  const sample = useBoardSandboxStore((state) => state.sample);
-  const selected = useBoardSandboxStore((state) => state.selected);
-  const actions: [string, () => void][] = [
-    [
-      'Rotate left',
-      () => {
-        sandboxCamera.rotateStep(-1);
-      },
-    ],
-    [
-      'Rotate right',
-      () => {
-        sandboxCamera.rotateStep(1);
-      },
-    ],
-    [
-      'Zoom in',
-      () => {
-        sandboxCamera.zoomBy(ZOOM_STEP);
-      },
-    ],
-    [
-      'Zoom out',
-      () => {
-        sandboxCamera.zoomBy(1 / ZOOM_STEP);
-      },
-    ],
-  ];
-  return (
-    <section aria-label="Camera">
-      <h2 className="font-medium">Camera</h2>
-      <StatusRow label="Zoom" value={sample ? `${sample.zoom.toFixed(2)}×` : NONE} />
-      <StatusRow label="Rotation" value={sample ? `${sample.azimuthDegrees}°` : NONE} />
-      <StatusRow label="Tilt" value={sample ? `${sample.elevationDegrees}°` : NONE} />
-      <div className="grid grid-cols-2 gap-2 pt-3">
-        {actions.map(([label, onClick]) => (
-          <Button key={label} variant="outline" onClick={onClick}>
-            {label}
-          </Button>
-        ))}
-        <Button
-          variant="outline"
-          className="col-span-2"
-          disabled={!selected}
-          onClick={() => {
-            focusTile({ model, camera: sandboxCamera }, selected);
-          }}
-        >
-          Focus selected tile
-        </Button>
-      </div>
-    </section>
-  );
-}
-
-function RenderingSection() {
-  const sample = useBoardSandboxStore((state) => state.sample);
-  const viewport = useDisplayState((state) => state.viewport);
-  const resolution = useDisplayState((state) => state.renderResolution);
-  const { quality } = useGraphicsSettings();
-  const show = (value: number | undefined) =>
-    value === undefined ? NONE : value.toLocaleString('en');
-  return (
-    <section aria-label="Rendering">
-      <h2 className="font-medium">Rendering</h2>
-      <StatusRow label="Viewport" value={`${viewport.width} × ${viewport.height}`} />
-      <StatusRow
-        label="Rendering resolution"
-        value={resolution ? `${resolution.width} × ${resolution.height}` : NONE}
-      />
-      <StatusRow label="Graphics quality" value={quality} />
-      <StatusRow label="Tiles" value={show(sample?.tileCount)} />
-      <StatusRow label="Draw calls" value={show(sample?.drawCalls)} />
-      <StatusRow label="Triangles" value={show(sample?.triangles)} />
-      <StatusRow label="Frames per second" value={show(sample?.framesPerSecond)} />
     </section>
   );
 }

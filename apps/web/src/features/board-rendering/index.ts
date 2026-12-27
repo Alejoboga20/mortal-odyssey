@@ -3,13 +3,7 @@
  * contains no rules. See docs/BOARD_RENDERING.md.
  */
 export type * from './types.ts';
-export {
-  DEFAULT_BOARD_LAYOUT,
-  hexKey,
-  hexToWorld,
-  isSameHex,
-  type BoardLayout,
-} from './adapters/hex-layout.ts';
+export { DEFAULT_BOARD_LAYOUT, isSameHex, type BoardLayout } from './adapters/hex-layout.ts';
 export {
   createBoardModel,
   findTile,

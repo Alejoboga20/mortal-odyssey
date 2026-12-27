@@ -1,4 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber';
+import { hexKey, type HexKey } from '@mortal-odyssey/game-core';
 import { useEffect, useMemo, useRef } from 'react';
 
 import {
@@ -18,30 +19,41 @@ import {
   TileLabels,
   useBoard,
 } from '../../features/board-rendering/scene.ts';
-import { hexKey } from '../../features/board-rendering/index.ts';
 import { SceneCanvas } from '../../scenes/SceneCanvas.tsx';
 import { useBoardSandboxStore } from './board-sandbox-store.ts';
-import type { BoardFixture } from './fixtures.ts';
-import { sandboxCamera, useSandboxBoard } from './sandbox-board.ts';
+import { CharacterTokens } from './CharacterTokens.tsx';
+import {
+  boundaryOf,
+  sandboxCamera,
+  selectWithMouse,
+  unreachableTiles,
+  useMovement,
+  useSandboxBoard,
+} from './sandbox-board.ts';
+import { SandboxModels } from './SandboxModels.tsx';
 
-/** Demonstrates the board renderer. Not a game scene, and not the game's look. */
+/** Shows the simulation with the board renderer. Not a game scene, and not the game's look. */
 export default function BoardSandboxScene() {
   const model = useSandboxBoard();
   const showDecorations = useBoardSandboxStore((state) => state.view.decorations);
-  const { hover, select } = useBoardSandboxStore.getState();
+  const showModels = useBoardSandboxStore((state) => state.view.models);
+  const { hover } = useBoardSandboxStore.getState();
+  const decorations = useMemo(
+    () => ({
+      ...(showDecorations ? PLACEHOLDER_DECORATIONS : NO_DECORATIONS),
+      ...(showModels && { grass: SandboxModels }),
+    }),
+    [showDecorations, showModels],
+  );
   return (
     <SceneCanvas>
       <color attach="background" args={[model.theme.background]} />
       <BoardCamera rig={sandboxCamera} bounds={model.bounds} />
       <BoardPointerControls rig={sandboxCamera} />
       <BoardLights bounds={model.bounds} />
-      <HexBoard
-        model={model}
-        decorations={showDecorations ? PLACEHOLDER_DECORATIONS : NO_DECORATIONS}
-        onHover={hover}
-        onSelect={select}
-      >
-        <FixtureOverlays />
+      <HexBoard model={model} decorations={decorations} onHover={hover} onSelect={selectWithMouse}>
+        <SimulationOverlays />
+        <CharacterTokens />
         <PointedTiles />
         <SceneSampler />
       </HexBoard>
@@ -49,50 +61,53 @@ export default function BoardSandboxScene() {
   );
 }
 
-function FixtureOverlays() {
-  const fixture = useBoardSandboxStore((state) => state.fixture);
+function SimulationOverlays() {
+  const { model } = useBoard();
+  const simulation = useBoardSandboxStore((state) => state.simulation);
+  const activeCharacter = useBoardSandboxStore((state) => state.activeCharacter);
   const view = useBoardSandboxStore((state) => state.view);
-  const { reachable, blocked, path, markers, board } = fixture;
-  const reachableCoordinates = useMemo(
-    () => reachable.map(({ coordinate }) => coordinate),
-    [reachable],
+  const { reachable, plan, pathCosts } = useMovement();
+  const { reachability: showReach, path: showPath } = view;
+
+  // The start is reachable too, but the token stands there.
+  const ahead = useMemo(() => reachable.filter(({ previous }) => previous !== null), [reachable]);
+  const reachableCoordinates = useMemo(() => ahead.map(({ coordinate }) => coordinate), [ahead]);
+  const unreachable = useMemo(
+    () => (view.unreachable ? unreachableTiles(simulation, activeCharacter) : []),
+    [view.unreachable, simulation, activeCharacter],
+  );
+  const boundary = useMemo(
+    () => (view.boundary ? boundaryOf(simulation) : []),
+    [view.boundary, simulation],
   );
   const coordinateLabels = useMemo(
-    () => board.tiles.map(({ coordinate }) => ({ coordinate, text: hexKey(coordinate) })),
-    [board],
+    () => model.tiles.map(({ view: { coordinate } }) => ({ coordinate, text: hexKey(coordinate) })),
+    [model],
   );
-  const { reachability: showReach, path: showPath } = view;
-  const costLabels = useMemo(
-    () => labelCosts(fixture, showReach, showPath),
-    [fixture, showReach, showPath],
-  );
+  const costLabels = useMemo(() => {
+    // One number per tile. Where a tile is both reachable and on the path, they are equal.
+    const costs = new Map<HexKey, number>(showPath ? pathCosts : []);
+    if (showReach) for (const { coordinate, cost } of ahead) costs.set(hexKey(coordinate), cost);
+    // Labels are drawn over everything, and would hide the tokens.
+    for (const { position } of Object.values(simulation.characters)) {
+      costs.delete(hexKey(position));
+    }
+    return model.tiles.flatMap(({ view: { coordinate } }) => {
+      const cost = costs.get(hexKey(coordinate));
+      return cost === undefined ? [] : [{ coordinate, text: String(cost) }];
+    });
+  }, [model, simulation, ahead, pathCosts, showReach, showPath]);
+
   return (
     <>
       {showReach && <ReachableOverlay coordinates={reachableCoordinates} />}
-      {showReach && <BlockedOverlay coordinates={blocked} />}
-      {showPath && <PathOverlay path={path} />}
-      {view.markers && <MarkerOverlay coordinates={markers} />}
+      <BlockedOverlay coordinates={unreachable} />
+      {showPath && plan && 'path' in plan && <PathOverlay path={plan.path} />}
+      <MarkerOverlay coordinates={boundary} />
       {view.coordinates && <TileLabels labels={coordinateLabels} offset={-0.24} />}
       {view.costs && <TileLabels labels={costLabels} offset={0.24} />}
     </>
   );
-}
-
-/** One number per tile: that of the path, where both exist. */
-function labelCosts(fixture: BoardFixture, showReach: boolean, showPath: boolean) {
-  const labels = new Map<string, { coordinate: { q: number; r: number }; text: string }>();
-  const add = (coordinate: { q: number; r: number }, cost: number | undefined) => {
-    if (cost !== undefined) {
-      labels.set(hexKey(coordinate), { coordinate, text: String(cost) });
-    }
-  };
-  if (showReach) for (const { coordinate, cost } of fixture.reachable) add(coordinate, cost);
-  if (showPath) {
-    for (const [index, coordinate] of fixture.path.entries()) {
-      add(coordinate, fixture.pathCosts[index]);
-    }
-  }
-  return [...labels.values()];
 }
 
 /** Apart from the rest, because these change often. */

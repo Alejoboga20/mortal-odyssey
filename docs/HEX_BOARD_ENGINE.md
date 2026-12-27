@@ -189,7 +189,7 @@ discovered. To plan with what is known, build a board from the filtered view:
 
 ## Rendering integration contract
 
-Provisional. A renderer needs only this data, and none of the engine:
+The [board renderer](BOARD_RENDERING.md) uses these types. It needs only this data, and none of the engine:
 
 ```ts
 interface HexBoardView {
@@ -208,6 +208,8 @@ interface HexTileView {
   what is not unknown and adds `explorationStatus` (`discovered` or `visible`) to each tile. Its result is
   assignable to `HexBoardView`.
 - Unknown tiles are **absent**, not marked, so that a client cannot learn that they exist.
+  To draw fog, add their coordinates without data, as `projectBoard` does in the
+  [sandbox](INTERACTIVE_BOARD_SANDBOX.md#board-and-renderer).
 - `tiles` has no duplicates and is in canonical order. Index it by `hexKey(coordinate)`, not by position:
   positions change when tiles are discovered.
 - `terrainId` is an open set. Draw a fallback for identifiers that are not recognized.

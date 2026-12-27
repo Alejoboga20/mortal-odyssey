@@ -1,11 +1,13 @@
+import type { HexCoordinate } from '@mortal-odyssey/game-core';
+
 import {
   closestTile,
   findTile,
   hasTile,
+  isSameHex,
   stepCursor,
   type BoardCameraRig,
   type BoardModel,
-  type HexCoordinate,
   type ScreenVector,
 } from '../../features/board-rendering/index.ts';
 import type { AnalogInput, InputAction, InputReader } from '../../input/index.ts';
@@ -13,6 +15,7 @@ import type { DirectionMode } from './board-sandbox-store.ts';
 
 /**
  * What the sandbox does with semantic actions. For this page only, not gameplay bindings.
+ * `select` on the selected tile confirms the movement there.
  * `PRIMARY_ACTION` and `SECONDARY_ACTION` are triggers on a controller, so they are analog.
  */
 export const SANDBOX_BINDINGS = {
@@ -23,7 +26,7 @@ export const SANDBOX_BINDINGS = {
   rotateLeft: 'PREVIOUS_TAB',
   rotateRight: 'NEXT_TAB',
   resetCamera: 'MENU',
-  focus: 'PAUSE',
+  nextCharacter: 'PAUSE',
 } as const satisfies Record<string, InputAction>;
 const DIRECTIONS: AnalogInput = 'NAVIGATION';
 const PAN: AnalogInput = 'SECONDARY';
@@ -45,6 +48,10 @@ export interface ControlledBoard {
   readonly selected: HexCoordinate | null;
   readonly moveCursor: (coordinate: HexCoordinate) => void;
   readonly select: (coordinate: HexCoordinate | null) => void;
+  /** Moves the active character to the selected tile, if that is possible. */
+  readonly confirmMove: () => void;
+  /** Changes to another character of the same player. */
+  readonly nextCharacter: () => void;
 }
 
 export class BoardControls {
@@ -57,9 +64,11 @@ export class BoardControls {
     if (board.directionMode === 'cursor') this.#updateCursor(input, board);
 
     if (input.phase(SANDBOX_BINDINGS.select) === 'pressed' && board.cursor) {
-      board.select(board.cursor);
+      if (isSameHex(board.cursor, board.selected)) board.confirmMove();
+      else board.select(board.cursor);
     }
     if (input.phase(SANDBOX_BINDINGS.deselect) === 'pressed') board.select(null);
+    if (input.phase(SANDBOX_BINDINGS.nextCharacter) === 'pressed') board.nextCharacter();
   }
 
   #updateCamera(input: InputReader, board: ControlledBoard, seconds: number): void {
@@ -78,9 +87,6 @@ export class BoardControls {
     if (input.phase(SANDBOX_BINDINGS.rotateLeft) === 'pressed') camera.rotateStep(-1);
     if (input.phase(SANDBOX_BINDINGS.rotateRight) === 'pressed') camera.rotateStep(1);
     if (input.phase(SANDBOX_BINDINGS.resetCamera) === 'pressed') camera.reset();
-    if (input.phase(SANDBOX_BINDINGS.focus) === 'pressed') {
-      focusTile(board, board.selected ?? board.cursor);
-    }
   }
 
   #updateCursor(input: InputReader, board: ControlledBoard): void {

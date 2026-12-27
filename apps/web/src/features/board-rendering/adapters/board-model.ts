@@ -1,3 +1,5 @@
+import { elevationToWorldY, hexKey, hexToWorld } from '@mortal-odyssey/game-core';
+
 import { DIAGNOSTIC_BOARD_THEME, type BoardTheme } from '../theme.ts';
 import type {
   ExplorationStatus,
@@ -7,7 +9,7 @@ import type {
   TileExplorationView,
   WorldPoint,
 } from '../types.ts';
-import { DEFAULT_BOARD_LAYOUT, hexKey, hexToWorld, type BoardLayout } from './hex-layout.ts';
+import { DEFAULT_BOARD_LAYOUT, type BoardLayout } from './hex-layout.ts';
 
 export interface BoardTile {
   readonly view: HexTileView;
@@ -40,6 +42,11 @@ export interface BoardModel {
 export interface BoardModelOptions {
   /** Without it every tile is visible. With it, tiles that it does not mention are unknown. */
   readonly exploration?: readonly TileExplorationView[] | undefined;
+  /**
+   * The extent of the whole board, for a view whose unknown tiles say nothing about themselves.
+   * Without it the extent is measured, and changes when a higher tile is discovered.
+   */
+  readonly bounds?: BoardBounds | undefined;
   readonly layout?: BoardLayout;
   readonly theme?: BoardTheme;
 }
@@ -48,6 +55,7 @@ export function createBoardModel(
   board: HexBoardView,
   {
     exploration,
+    bounds,
     layout = DEFAULT_BOARD_LAYOUT,
     theme = DIAGNOSTIC_BOARD_THEME,
   }: BoardModelOptions = {},
@@ -67,7 +75,13 @@ export function createBoardModel(
     tilesByKey.set(key, { view, status, surface: { x, y, z } });
   }
   const tiles = [...tilesByKey.values()];
-  return { tiles, tilesByKey, bounds: measureBounds(tiles, layout, theme), layout, theme };
+  return {
+    tiles,
+    tilesByKey,
+    bounds: bounds ?? measureBounds(tiles, layout, theme),
+    layout,
+    theme,
+  };
 }
 
 export const findTile = (model: BoardModel, coordinate: HexCoordinate): BoardTile | undefined =>
@@ -83,7 +97,7 @@ export function findTiles(
 
 function surfaceHeight(view: HexTileView, layout: BoardLayout, theme: BoardTheme): number {
   const { surfaceOffset = 0 } = theme.terrain[view.terrainId] ?? theme.fallbackTerrain;
-  return (view.elevation + surfaceOffset) * layout.elevationStep;
+  return elevationToWorldY(view.elevation + surfaceOffset, layout.elevationStep);
 }
 
 /** Independent of exploration, so that discovering a tile does not move the camera. */

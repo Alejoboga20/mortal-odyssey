@@ -1,6 +1,4 @@
-import type { HexCoordinate } from '../types.ts';
-
-const SQRT_3 = Math.sqrt(3);
+import { hexEquals, type HexCoordinate } from '@mortal-odyssey/game-core';
 
 /** Sizes in world units. */
 export interface BoardLayout {
@@ -21,22 +19,6 @@ export const DEFAULT_BOARD_LAYOUT: BoardLayout = {
   elevationStep: 0.35,
 };
 
-/** Counter-clockwise seen from above, starting at the east. */
-export const HEX_NEIGHBORS: readonly HexCoordinate[] = [
-  { q: 1, r: 0 },
-  { q: 1, r: -1 },
-  { q: 0, r: -1 },
-  { q: -1, r: 0 },
-  { q: -1, r: 1 },
-  { q: 0, r: 1 },
-];
-
-export const hexKey = ({ q, r }: HexCoordinate): string => `${q},${r}`;
-
+/** Like `hexEquals`, for tiles that may be missing, such as a selection. */
 export const isSameHex = (a: HexCoordinate | null, b: HexCoordinate | null): boolean =>
-  a === b || (a !== null && b !== null && a.q === b.q && a.r === b.r);
-
-/** The centre of a tile on the ground plane. */
-export function hexToWorld({ q, r }: HexCoordinate, tileRadius: number): { x: number; z: number } {
-  return { x: tileRadius * SQRT_3 * (q + r / 2), z: tileRadius * 1.5 * r };
-}
+  a === b || (a !== null && b !== null && hexEquals(a, b));

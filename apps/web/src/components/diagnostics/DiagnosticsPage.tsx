@@ -45,6 +45,7 @@ export default function DiagnosticsPage() {
         <p className="text-sm text-muted-foreground">Technical diagnostics (development only)</p>
         <PageLink to="/controllers">Controllers</PageLink>
         <PageLink to="/asset-studio">Asset Studio</PageLink>
+        <PageLink to="/board-sandbox">Board Sandbox</PageLink>
       </header>
 
       <div className="flex gap-2">

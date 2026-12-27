@@ -35,7 +35,8 @@ pnpm dev        # starts the frontend and the backend
 Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
 <http://localhost:5173/controllers>. The button in the corner enters full screen, and Chrome, Edge and
 Safari can [install the application](docs/DISPLAY_SYSTEM.md#installation-pwa). 3D models can be inspected at
-<http://localhost:5173/asset-studio>.
+<http://localhost:5173/asset-studio>, and the board, dice and local players can be tried together at
+<http://localhost:5173/board-sandbox>.
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
 
@@ -76,7 +77,7 @@ Tailscale, open `http://<homelab-hostname>:5173` after adding the hostname to
 ```text
 apps/web                    React client; all rendering happens here
 apps/server                 NestJS API and Socket.IO gateway
-packages/game-core          Game rules, framework-independent (empty)
+packages/game-core          Board, dice and future rules, framework-independent
 packages/game-content       Declarative game definitions (empty)
 packages/contracts          Zod schemas shared by client and server
 packages/database           Prisma schema, migrations and client; server only
@@ -96,5 +97,8 @@ docs                        Documentation
 - [Application shell, full screen, graphics and installation](docs/DISPLAY_SYSTEM.md)
 - [Development guide](docs/DEVELOPMENT.md)
 - [Asset pipeline](docs/ASSET_PIPELINE.md) and [Asset Studio](docs/ASSET_STUDIO.md)
-- [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (placeholders)
+- [Board engine](docs/HEX_BOARD_ENGINE.md), [board rendering](docs/BOARD_RENDERING.md) and
+  [randomness and dice](docs/RANDOMNESS_AND_DICE.md)
+- [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
+- [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (mostly placeholders)
 - [Instructions for AI agents](CLAUDE.md)

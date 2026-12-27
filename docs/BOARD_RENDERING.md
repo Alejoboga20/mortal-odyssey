@@ -5,31 +5,25 @@ contains no rules: whether a tile can be reached, entered or seen is decided els
 
 **Rule:** the renderer never calculates paths, reachability, movement or vision.
 
-![Board Sandbox](images/board-sandbox.png)
+![Board Sandbox](images/board-integration-start.png)
 
 Everything visible is a technical placeholder, not the game's look: see [ART_DIRECTION.md](ART_DIRECTION.md).
 
 ## Board Sandbox
 
-A development-only page that shows the renderer with fixed data. Production builds do not contain it.
+The renderer is demonstrated by the [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md), a development-only
+page at `/board-sandbox`. Its boards, paths, reachable tiles and exploration come from `game-core`. The left panel chooses
+the board and the overlays. The right one describes the selected tile, the camera and the renderer.
 
-1. Run `pnpm dev` and open `/board-sandbox`, locally <http://localhost:5173/board-sandbox>. No database is
-   needed.
-2. Click tiles, drag, scroll and right-drag. The mouse works at once.
-3. To use the keyboard, press Enter; to use a controller, press A / Cross. The device takes a free player
-   slot, as on the controllers page. It controls the board if its slot is the one under "Board controlled by".
+| Fixture                 | Contents                                                      |
+| ----------------------- | ------------------------------------------------------------- |
+| Integration, two banks  | 86 tiles, every terrain, a river to cross, 3D models. Default |
+| Radius 4, mixed terrain | 61 tiles, every terrain                                       |
+| Large, irregular        | 213 tiles, holes and an island                                |
+| Elevation steps         | 41 tiles at heights from -1 to 4                              |
+| Stress test, radius 18  | 1027 tiles in a repeating pattern                             |
 
-The left panel chooses the fixture, the overlays and the controlling slot. The right one describes the selected
-tile, the camera and the renderer.
-
-| Fixture                 | Contents                                                                         |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| Radius 4, mixed terrain | 61 tiles, every terrain, path, reachable and blocked tiles, exploration, markers |
-| Large, irregular        | 213 tiles, holes and an island                                                   |
-| Elevation steps         | 41 tiles at heights from -1 to 4, with a path across them                        |
-| Stress test, radius 18  | 1027 tiles in a repeating pattern                                                |
-
-They are drawings in `diagnostics/board/fixtures.ts`. Their paths and costs were written by hand.
+They are drawings in `diagnostics/board/fixtures.ts`.
 
 ## Architecture
 
@@ -76,8 +70,9 @@ const model = useMemo(() => createBoardModel(board, { exploration }), [board, ex
 
 ## Board integration contract
 
-`HexCoordinate`, `HexTileView`, `HexBoardView` and `ExplorationStatus` in `types.ts` are the provisional
-contract. The renderer adds two views:
+`HexCoordinate`, `HexTileView`, `HexBoardView`, `TerrainId` and `ExplorationStatus` are types of
+[`game-core`](HEX_BOARD_ENGINE.md#rendering-integration-contract), and so are `hexKey`, `HEX_DIRECTIONS` and `hexToWorld`.
+The renderer adds two views:
 
 - `TileExplorationView`: `{ coordinate, status }`. Exploration is a separate list, so that it can change
   without the board.
@@ -89,17 +84,18 @@ What the renderer assumes:
   tile counts.
 - Without exploration, every tile is visible. With it, tiles that it does not mention are unknown. Tiles absent
   from the board are not drawn.
+- `bounds` is the extent of the whole board. Supply it when the view hides the height of unknown tiles, or the camera
+  is framed again when a higher tile is discovered.
 - Terrain without a style in the theme gets a noticeable fallback color.
 - Data is immutable: a change is a new object. Keep the identity of what did not change, because it decides what
   is rebuilt.
 
-### Connecting game-core
+### With game-core
 
-1. Replace the four contract types in `types.ts` with the exports of `game-core`, if they are still equal.
-2. Pass the engine's board view to `createBoardModel`. If hexagon mathematics is exported too, `hexToWorld`,
-   `hexKey` and `HEX_NEIGHBORS` in `adapters/hex-layout.ts` can use it. Nothing else knows the formula.
-3. Give the engine's path to `PathOverlay` and its reachable tiles to `ReachableOverlay`, as coordinates.
-4. Replace the content of `diagnostics/board/fixtures.ts` with results of the engine.
+`toHexBoardView(board)` can be passed to `createBoardModel` as it is. `toExploredHexBoardView` leaves out unknown tiles, so
+they would not be drawn at all. `projectBoard` in `diagnostics/board/sandbox-board.ts` shows how to draw them as fog
+without their data. Paths of `findPath` go to `PathOverlay`, and coordinates of `findReachableTiles` to
+`ReachableOverlay`.
 
 ## Coordinates
 
@@ -148,16 +144,17 @@ The camera's mouse navigation belongs to the renderer:
 Keys and controllers are bound by the sandbox only, in `diagnostics/board/board-controls.ts`, to existing semantic
 actions. They are not gameplay bindings, and `input/bindings.ts` did not change.
 
-| Effect                    | Action                     | Keyboard         | Controller (Xbox / PlayStation) |
-| ------------------------- | -------------------------- | ---------------- | ------------------------------- |
-| Move the cursor           | `NAVIGATE_*`, `NAVIGATION` | Arrow keys, WASD | Directional pad, left stick     |
-| Pan                       | `SECONDARY` (analog)       | See below        | Right stick                     |
-| Select, deselect          | `CONFIRM`, `CANCEL`        | Enter, Escape    | A / Cross, B / Circle           |
-| Zoom in                   | `PRIMARY_ACTION`           | Space            | Right trigger, X / Square       |
-| Zoom out                  | `SECONDARY_ACTION`         | F                | Left trigger, Y / Triangle      |
-| Rotate by 60°             | `PREVIOUS_TAB`, `NEXT_TAB` | Q, E             | Bumpers                         |
-| Focus selection or cursor | `PAUSE`                    | P                | View / Create                   |
-| Reset the camera          | `MENU`                     | M                | Menu / Options                  |
+| Effect               | Action                     | Keyboard         | Controller (Xbox / PlayStation) |
+| -------------------- | -------------------------- | ---------------- | ------------------------------- |
+| Move the cursor      | `NAVIGATE_*`, `NAVIGATION` | Arrow keys, WASD | Directional pad, left stick     |
+| Pan                  | `SECONDARY` (analog)       | See below        | Right stick                     |
+| Select, deselect     | `CONFIRM`, `CANCEL`        | Enter, Escape    | A / Cross, B / Circle           |
+| Confirm the movement | `CONFIRM` when selected    | Enter            | A / Cross                       |
+| Zoom in              | `PRIMARY_ACTION`           | Space            | Right trigger, X / Square       |
+| Zoom out             | `SECONDARY_ACTION`         | F                | Left trigger, Y / Triangle      |
+| Rotate by 60°        | `PREVIOUS_TAB`, `NEXT_TAB` | Q, E             | Bumpers                         |
+| Next own character   | `PAUSE`                    | P                | View / Create                   |
+| Reset the camera     | `MENU`                     | M                | Menu / Options                  |
 
 - "Directions move: camera" makes the keyboard, directional pad and left stick pan instead of moving the cursor.
 - Clicks on the board are claimed with `preventDefault`, so that they are not also `PRIMARY_ACTION`.
@@ -165,8 +162,8 @@ actions. They are not gameplay bindings, and `input/bindings.ts` did not change.
 
 ### One player at a time
 
-Only the device of the chosen slot controls the board; those of other slots are ignored. Changing the slot
-changes no assignment. This is a diagnostic choice, not a turn. The mouse always works, whoever has the slot.
+Only the device of the player who owns the active character controls the board. This is a diagnostic choice, not a
+turn. See [whose input counts](INTERACTIVE_BOARD_SANDBOX.md#whose-input-counts), also for the mouse.
 
 ### Cursor steps
 
@@ -219,7 +216,7 @@ and a polygon offset, so none of them flickers. `useBoard()` gives new overlays 
 | `visible`    | Normal                                                               |
 
 This only hides things from view. Whatever the browser receives can be read there, so a player's view must not
-contain hidden tiles, or must not say what they are. The sandbox deliberately shows the data of unknown tiles.
+contain hidden tiles, or must not say what they are. The sandbox does the latter, except in its debug view.
 
 ## Asset integration
 
@@ -231,7 +228,7 @@ primitive shapes. To use a GLB from the [asset pipeline](ASSET_PIPELINE.md):
    `terrain/PlaceholderDecorations.tsx`. Passing `tiles` makes it selectable.
 3. Dispose the model in the effect that loaded it, and pass `{ ...PLACEHOLDER_DECORATIONS, forest: YourForest }`.
 
-No asset is used today, and nothing here changes the pipeline.
+`diagnostics/board/SandboxModels.tsx` does this for single tiles, with assets of the registry.
 
 ## Resources and performance
 
@@ -247,15 +244,8 @@ No asset is used today, and nothing here changes the pipeline.
 The panel shows real values: `renderer.info` of the previous frame, which includes shadows, and frames counted over
 half a second. They are no budget.
 
-Measured on 2026-12-26 in headless Chromium with SwiftShader, on the CPU of the homelab (16 cores, no GPU used), with
-a canvas of 640 × 720 pixels, quality `medium` and default overlays. This says nothing about real graphics hardware:
-
-| Fixture                 | Tiles | Draw calls | Triangles | Frames per second |
-| ----------------------- | ----- | ---------- | --------- | ----------------- |
-| Radius 4, mixed terrain | 61    | 22         | 5,688     | 56                |
-| Large, irregular        | 213   | 17         | 16,776    | 58                |
-| Elevation steps         | 41    | 6          | 2,292     | 60                |
-| Stress test, radius 18  | 1027  | 17         | 81,744    | 23                |
+Measurements are in
+[INTERACTIVE_BOARD_SANDBOX.md](INTERACTIVE_BOARD_SANDBOX.md#performance).
 
 ## Testing
 
@@ -265,7 +255,7 @@ a canvas of 640 × 720 pixels, quality `medium` and default overlays. This says 
 | `pnpm --filter @mortal-odyssey/e2e test:e2e:board` | The sandbox in Chromium with software rendering, and without WebGL                    |
 
 The second one starts only the frontend, on port 5275, and stores pictures in `e2e/test-results/board`. It needs the
-contracts to be built, which `pnpm build` or `pnpm check` does. CI does not run it, like the other graphical tests.
+contracts and `game-core` to be built, which `pnpm build` or `pnpm check` does. CI does not run it, like the other graphical tests.
 
 ### With a physical controller
 
@@ -276,9 +266,8 @@ Not done yet. On the computer with the controllers, in Chrome or Edge, over `loc
 2. Move the cursor with the directional pad and the left stick, in all six directions, also after rotating.
 3. Hold a direction. The cursor repeats at a steady pace, and the camera follows it near the edge.
 4. Pan with the right stick, zoom with the triggers, rotate with the bumpers. Let go: everything stops at once.
-5. Select, focus, deselect and reset.
-6. Join with a second controller. It does nothing until "Board controlled by" names its slot; then the first one
-   does nothing. The controllers page still shows both assignments.
+5. Select, deselect, change the character and reset.
+6. Continue with several players: [manual verification](INTERACTIVE_BOARD_SANDBOX.md#manual-verification).
 7. Press the right stick for full screen, and repeat some steps there and on the TV.
 
 ## Known limitations
@@ -289,4 +278,3 @@ Not done yet. On the computer with the controllers, in Chrome or Edge, over `loc
 - Overlays can be partly hidden behind mountains and trees.
 - Boards are drawn whole, without levels of detail. Shadows get coarser as the board grows.
 - The panels cannot be operated with a controller.
-- The page is not linked from the diagnostics page yet.

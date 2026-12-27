@@ -4,13 +4,13 @@ import { useInputFrame } from '../../components/controllers/use-input-frame.ts';
 import type { BoardModel } from '../../features/board-rendering/index.ts';
 import { inputSystem } from '../../input/index.ts';
 import { BoardControls } from './board-controls.ts';
-import { useBoardSandboxStore } from './board-sandbox-store.ts';
-import { sandboxCamera } from './sandbox-board.ts';
+import { activeSlot, useBoardSandboxStore } from './board-sandbox-store.ts';
+import { confirmMove, focusActiveCharacter, sandboxCamera } from './sandbox-board.ts';
 
 /** After a stall, held input must not make the camera jump. */
 const MAX_UPDATE_SECONDS = 0.1;
 
-/** Lets the active player's device control the board, and only that one. */
+/** Lets the device of the active character's player control the board, and only that one. */
 export function useBoardControls(model: BoardModel): void {
   const controls = useRef<BoardControls>(null);
   const lastUpdate = useRef(0);
@@ -22,8 +22,19 @@ export function useBoardControls(model: BoardModel): void {
     lastUpdate.current = now;
     const state = useBoardSandboxStore.getState();
     controls.current.update(
-      inputSystem.player(state.activeSlot),
-      { ...state, model, camera: sandboxCamera },
+      inputSystem.player(activeSlot(state)),
+      {
+        ...state,
+        model,
+        camera: sandboxCamera,
+        confirmMove: () => {
+          confirmMove(model);
+        },
+        nextCharacter: () => {
+          state.activateNextCharacter();
+          focusActiveCharacter(model);
+        },
+      },
       seconds,
     );
   });
