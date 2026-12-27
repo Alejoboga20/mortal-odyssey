@@ -19,7 +19,7 @@ precedent for rules, balance, interface or art.
 
 ## Confirmed decisions and diagnostic assumptions
 
-The confirmed product decisions are in [GDD.md](GDD.md#confirmed-decisions). The sandbox follows these:
+The confirmed product decisions are in the [Game Design Document](game-design/GAME_DESIGN_DOCUMENT.md). The sandbox follows these:
 exactly four characters, one to four human players, one controller per character, and players apart from
 characters.
 

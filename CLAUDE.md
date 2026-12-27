@@ -7,6 +7,27 @@ product requirement.
 TypeScript monorepo (pnpm, Turborepo): React + React Three Fiber client, NestJS + Socket.IO
 server, PostgreSQL + Prisma, Zod contracts.
 
+## Game Design — Source of Truth
+
+The official Game Design Document is located at:
+
+`docs/game-design/GAME_DESIGN_DOCUMENT.md`
+
+All agents working on gameplay, game systems, content, UI, assets, or game-related architecture must consult the GDD before planning or implementing changes.
+
+Rules:
+
+- Treat CONFIRMED decisions as product requirements.
+- Treat PROVISIONAL values as configurable and subject to playtesting.
+- Do not implement FUTURE features unless explicitly requested.
+- Do not invent permanent gameplay rules for OPEN decisions.
+- Respect all NON-GOALS.
+- Do not promote diagnostic sandbox behavior into production gameplay.
+- Report any conflicts between existing implementations and the GDD.
+- Do not modify confirmed game design decisions without explicit product-owner approval.
+
+The GDD defines the intended game, not the implementation scope of every individual milestone. Follow the relevant MVP scope and implementation plan when selecting which features to develop.
+
 ## Where things are
 
 | Path                                    | Contents                                                                        |
@@ -31,8 +52,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
 [docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
 [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset. Read
-[docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters,
-and [docs/GDD.md](docs/GDD.md#confirmed-decisions) for the few confirmed game decisions.
+[docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters.
 
 ## Commands
 
