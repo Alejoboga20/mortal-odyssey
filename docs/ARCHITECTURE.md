@@ -42,8 +42,8 @@ flowchart TD
 | -------------- | ------------------------------------------------------ | ---------------------------------------- |
 | `web`          | Rendering, input, presentation state                   | Game rules, secrets, database access     |
 | `server`       | REST, WebSockets, persistence orchestration            | Game rules, rendering                    |
-| `game-core`    | Authoritative rules. So far: board, randomness, dice   | Frameworks, I/O, browser or Node.js APIs |
-| `game-content` | Declarative definitions (empty)                        | Behaviour                                |
+| `game-core`    | Authoritative rules, listed in its README              | Frameworks, I/O, browser or Node.js APIs |
+| `game-content` | Declarative definitions                                | Behaviour                                |
 | `contracts`    | Network payload schemas and types                      | Database entities, application code      |
 | `database`     | Prisma schema, migrations, client, test database tools | API contracts                            |
 | `asset-tools`  | Offline asset pipeline. Nothing depends on it          | Anything the game needs at runtime       |

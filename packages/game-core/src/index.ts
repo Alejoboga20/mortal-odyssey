@@ -1,8 +1,8 @@
 /**
- * Public entry point of the authoritative game rules. So far it holds foundations:
- * see docs/HEX_BOARD_ENGINE.md, docs/RANDOMNESS_AND_DICE.md and docs/TURN_AND_ACTION_SYSTEM.md.
+ * Public entry point of the authoritative game rules. README.md lists the document of each module.
  */
 export * from './board/index.js';
+export * from './characters/index.js';
 export * from './dice/index.js';
 export * from './random/index.js';
 export * from './turns/index.js';
