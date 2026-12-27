@@ -8,6 +8,7 @@ So far:
 - [characters and professions](../../docs/CHARACTER_AND_PROFESSION_SYSTEM.md)
 - [turns, action budgets and logical time](../../docs/TURN_AND_ACTION_SYSTEM.md)
 - [inventory and resources](../../docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
+- [skill checks and outcomes](../../docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
 
 Rules:
 

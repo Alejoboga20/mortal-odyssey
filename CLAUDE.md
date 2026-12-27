@@ -52,7 +52,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
 [docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
 [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset. Read
-[docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters.
+[docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters. Read
+[docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md) before resolving any check.
 
 ## Commands
 
