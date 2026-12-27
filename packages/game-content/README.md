@@ -1,7 +1,9 @@
 # @mortal-odyssey/game-content
 
-Will contain declarative game definitions: professions, creatures, items, campaigns,
-abilities and encounters. Currently empty by design.
+Contains declarative game definitions. So far:
+
+- [professions, skills and character rules](../../docs/CHARACTER_AND_PROFESSION_SYSTEM.md). All
+  numbers are provisional.
 
 Rules:
 
