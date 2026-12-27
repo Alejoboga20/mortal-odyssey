@@ -100,5 +100,6 @@ docs                        Documentation
 - [Board engine](docs/HEX_BOARD_ENGINE.md), [board rendering](docs/BOARD_RENDERING.md) and
   [randomness and dice](docs/RANDOMNESS_AND_DICE.md)
 - [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
-- [Game design](docs/GDD.md) and [art direction](docs/ART_DIRECTION.md) (mostly placeholders)
+- [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
+- [Art direction](docs/ART_DIRECTION.md) (placeholder)
 - [Instructions for AI agents](CLAUDE.md)
