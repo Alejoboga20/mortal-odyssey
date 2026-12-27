@@ -1,10 +1,13 @@
 # @mortal-odyssey/game-core
 
-Will contain the authoritative game rules, shared by the frontend and the backend.
-So far it has their foundations and the resolution of checks:
+Contains the authoritative game rules, shared by the frontend and the backend.
+So far:
 
 - [hexagonal board](../../docs/HEX_BOARD_ENGINE.md)
 - [deterministic randomness and dice](../../docs/RANDOMNESS_AND_DICE.md)
+- [characters and professions](../../docs/CHARACTER_AND_PROFESSION_SYSTEM.md)
+- [turns, action budgets and logical time](../../docs/TURN_AND_ACTION_SYSTEM.md)
+- [inventory and resources](../../docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
 - [skill checks and outcomes](../../docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
 
 Rules:

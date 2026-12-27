@@ -1,8 +1,5 @@
-/**
- * Public entry point of the declarative game definitions.
- *
- * Intentionally empty of content during the technical foundation phase. The
- * constant below only proves that both applications resolve this package; delete
- * it once there is a real export to use instead.
- */
+/** Public entry point of the declarative game definitions. */
+export * from './characters/index.js';
+
+/** Proves that both applications resolve this package. Delete it once they use a real export. */
 export const GAME_CONTENT_PACKAGE = '@mortal-odyssey/game-content';

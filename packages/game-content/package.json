@@ -22,6 +22,9 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
+  "dependencies": {
+    "@mortal-odyssey/game-core": "workspace:*"
+  },
   "devDependencies": {
     "@mortal-odyssey/eslint-config": "workspace:*",
     "@mortal-odyssey/typescript-config": "workspace:*",

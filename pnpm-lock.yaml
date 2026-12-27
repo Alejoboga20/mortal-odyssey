@@ -527,6 +527,10 @@ importers:
         version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
 
   packages/game-content:
+    dependencies:
+      '@mortal-odyssey/game-core':
+        specifier: workspace:*
+        version: link:../game-core
     devDependencies:
       '@mortal-odyssey/eslint-config':
         specifier: workspace:*
