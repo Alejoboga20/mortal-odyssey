@@ -101,6 +101,7 @@ docs                        Documentation
   [randomness and dice](docs/RANDOMNESS_AND_DICE.md)
 - [Characters and professions](docs/CHARACTER_AND_PROFESSION_SYSTEM.md)
 - [Turns, action budgets and logical time](docs/TURN_AND_ACTION_SYSTEM.md)
+- [Inventory and resources](docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
 - [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction](docs/ART_DIRECTION.md) (placeholder)

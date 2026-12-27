@@ -4,6 +4,7 @@
 export * from './board/index.js';
 export * from './characters/index.js';
 export * from './dice/index.js';
+export * from './inventory/index.js';
 export * from './random/index.js';
 export * from './turns/index.js';
 

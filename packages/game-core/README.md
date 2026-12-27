@@ -7,6 +7,7 @@ So far:
 - [deterministic randomness and dice](../../docs/RANDOMNESS_AND_DICE.md)
 - [characters and professions](../../docs/CHARACTER_AND_PROFESSION_SYSTEM.md)
 - [turns, action budgets and logical time](../../docs/TURN_AND_ACTION_SYSTEM.md)
+- [inventory and resources](../../docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
 
 Rules:
 
