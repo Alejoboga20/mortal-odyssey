@@ -17,6 +17,8 @@ export {
   ReachableOverlay,
   SelectionOverlay,
 } from './overlays/TileOverlays.tsx';
+export { Instances } from './terrain/Instances.tsx';
+export { explorationTints } from './terrain/tile-instances.ts';
 export {
   NO_DECORATIONS,
   PLACEHOLDER_DECORATIONS,

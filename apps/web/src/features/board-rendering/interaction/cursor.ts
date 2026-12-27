@@ -1,4 +1,5 @@
-import { HEX_NEIGHBORS, hexKey, hexToWorld } from '../adapters/hex-layout.ts';
+import { addHexes, HEX_DIRECTIONS, hexKey, hexToWorld } from '@mortal-odyssey/game-core';
+
 import type { BoardModel } from '../adapters/board-model.ts';
 import type { HexCoordinate, ScreenVector } from '../types.ts';
 
@@ -8,7 +9,7 @@ const TIE_TOLERANCE = 20 * DEGREES;
 /** Neighbours further away from the direction are never chosen. */
 const MAX_DEVIATION = 45 * DEGREES;
 
-const DIRECTIONS = HEX_NEIGHBORS.map((offset) => {
+const DIRECTIONS = HEX_DIRECTIONS.map((offset) => {
   const { x, z } = hexToWorld(offset, 1);
   const length = Math.hypot(x, z);
   return { offset, x: x / length, z: z / length };
@@ -60,7 +61,7 @@ export function stepCursor(
   }
 
   for (const { offset } of candidates) {
-    const next = { q: from.q + offset.q, r: from.r + offset.r };
+    const next = addHexes(from, offset);
     if (hasTile(next)) return next;
   }
   return from;

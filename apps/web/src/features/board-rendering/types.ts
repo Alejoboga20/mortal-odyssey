@@ -1,30 +1,17 @@
 /*
  * The contract with whoever knows the board: plain, serializable data. The renderer shows it
- * and decides nothing. Provisional until game-core provides these types: see
+ * and decides nothing. The board's own types come from game-core: see
  * docs/BOARD_RENDERING.md#board-integration-contract.
  */
+import type { ExplorationStatus, HexCoordinate } from '@mortal-odyssey/game-core';
 
-/** Axial coordinate of a pointy-top hexagon: `q` grows to the east, `r` to the south-east. */
-export interface HexCoordinate {
-  readonly q: number;
-  readonly r: number;
-}
-
-export type TerrainId = string;
-
-export interface HexTileView {
-  readonly coordinate: HexCoordinate;
-  readonly terrainId: TerrainId;
-  readonly elevation: number;
-  readonly traversable: boolean;
-  readonly movementCost: number;
-}
-
-export interface HexBoardView {
-  readonly tiles: readonly HexTileView[];
-}
-
-export type ExplorationStatus = 'unknown' | 'discovered' | 'visible';
+export type {
+  ExplorationStatus,
+  HexBoardView,
+  HexCoordinate,
+  HexTileView,
+  TerrainId,
+} from '@mortal-odyssey/game-core';
 
 export interface TileExplorationView {
   readonly coordinate: HexCoordinate;

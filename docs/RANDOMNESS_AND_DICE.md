@@ -24,7 +24,7 @@ described in [Scrambled Linear Pseudorandom Number Generators](https://arxiv.org
 - **Limitations:** not cryptographic. A few outputs reveal the state and every future result. A shuffle
   can only reach as many orders as there are states, fewer than the orders of 35 or more elements.
 
-The decision is recorded in [ADR 11](adr/0011-deterministic-randomness.md).
+Try it in the [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md#dice). The decision is recorded in [ADR 11](adr/0011-deterministic-randomness.md).
 
 ## Seeds
 

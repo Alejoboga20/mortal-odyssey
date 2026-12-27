@@ -42,7 +42,7 @@ flowchart TD
 | -------------- | ------------------------------------------------------ | ---------------------------------------- |
 | `web`          | Rendering, input, presentation state                   | Game rules, secrets, database access     |
 | `server`       | REST, WebSockets, persistence orchestration            | Game rules, rendering                    |
-| `game-core`    | Authoritative rules (empty)                            | Frameworks, I/O, browser or Node.js APIs |
+| `game-core`    | Authoritative rules. So far: board, randomness, dice   | Frameworks, I/O, browser or Node.js APIs |
 | `game-content` | Declarative definitions (empty)                        | Behaviour                                |
 | `contracts`    | Network payload schemas and types                      | Database entities, application code      |
 | `database`     | Prisma schema, migrations, client, test database tools | API contracts                            |
@@ -64,7 +64,8 @@ applications resolve them. Delete it when a real export exists.
 - `ApplicationShell` hosts every page: a rendering surface, the interface over it, and an overlay with
   the full-screen control and notices. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md).
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
-  page (`/`) and the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`) and the
+  [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
@@ -72,6 +73,9 @@ applications resolve them. Delete it when a real export exists.
 - `scenes/` holds React Three Fiber scenes, loaded lazily because Three.js is large.
   `SceneCanvas` creates the renderer for all of them. `scenes/diagnostics` is isolated and not a base
   for game scenes.
+- `features/board-rendering` draws board views of `game-core`. `diagnostics/board` connects it with the engine, the
+  dice, local players and 3D models. Its rules are diagnostic and stay there. See
+  [BOARD_RENDERING.md](BOARD_RENDERING.md) and [ADR 12](adr/0012-integration-sandbox.md).
 - Without WebGL 2, after losing the context, or if the scene throws, a message replaces the
   canvas and the rest of the page keeps working.
 - `input/` turns keyboard, mouse and up to four controllers into semantic actions per local
@@ -162,6 +166,7 @@ Time, randomness and I/O are passed in, never read from the environment.
 | Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; simulated controllers; full screen and preferences; WebGL not assumed |
 | No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                                                                        |
 | Assets      | Playwright, SwiftShader       | Browser             | Asset Studio; every registered asset loads in Three.js                                      |
+| Board       | Playwright, SwiftShader       | Browser             | Board Sandbox: movement, fog, dice, 3D models, full screen                                  |
 | Blender     | Vitest                        | Blender             | Generation, export and previews                                                             |
 | Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders, animates and follows the presets, on the CPU                             |
 

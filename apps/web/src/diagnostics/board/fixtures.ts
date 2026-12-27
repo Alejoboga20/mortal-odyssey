@@ -1,30 +1,34 @@
-import type {
-  ExplorationStatus,
-  HexBoardView,
-  HexCoordinate,
-  HexTileView,
-  ReachableTileView,
-  TileExplorationView,
-} from '../../features/board-rendering/index.ts';
+import {
+  createHexBoard,
+  hexesInRadius,
+  type HexBoard,
+  type HexCoordinate,
+  type HexTile,
+} from '@mortal-odyssey/game-core';
+
+import type { CharacterId } from './party.ts';
 
 /*
- * Boards written down by hand, together with paths, reachable tiles and exploration. Nothing here
- * is calculated by rules, and none of it is a map of the game. Replace this file's content with
- * results of game-core once they exist.
+ * TECHNICAL FIXTURES. Boards of game-core, written down as drawings. Paths, reachable tiles and
+ * exploration are not part of them: the engine calculates those. None of them is a map of the game.
  */
+
+/** Puts a model of the asset registry on a tile. */
+export interface ModelPlacement {
+  /** Of the asset, in `public/assets/manifest.json`. */
+  readonly assetId: string;
+  readonly coordinate: HexCoordinate;
+  /** Around the vertical axis, counter-clockwise seen from above. */
+  readonly degrees: number;
+  readonly scale: number;
+}
 
 export interface BoardFixture {
   readonly id: string;
   readonly name: string;
-  readonly board: HexBoardView;
-  readonly path: readonly HexCoordinate[];
-  /** Cost up to each tile of the path. */
-  readonly pathCosts: readonly number[];
-  readonly reachable: readonly ReachableTileView[];
-  readonly blocked: readonly HexCoordinate[];
-  readonly markers: readonly HexCoordinate[];
-  /** Undefined when the fixture does not describe exploration. */
-  readonly exploration: readonly TileExplorationView[] | undefined;
+  readonly board: HexBoard;
+  readonly start: Readonly<Record<CharacterId, HexCoordinate>>;
+  readonly models: readonly ModelPlacement[];
 }
 
 /**
@@ -51,13 +55,16 @@ function readDrawing<T>(
   });
 }
 
-type TileProperties = Omit<HexTileView, 'coordinate'>;
+type TileProperties = Omit<HexTile, 'coordinate'>;
+/** Diagnostic values. They say nothing about the terrain, costs or traversal of the game. */
 const TILES: Readonly<Record<string, TileProperties>> = {
   g: { terrainId: 'grass', elevation: 0, traversable: true, movementCost: 1 },
   f: { terrainId: 'forest', elevation: 0, traversable: true, movementCost: 2 },
   c: { terrainId: 'coast', elevation: 0, traversable: true, movementCost: 1 },
   w: { terrainId: 'water', elevation: 0, traversable: false, movementCost: 1 },
   m: { terrainId: 'mountain', elevation: 1, traversable: false, movementCost: 3 },
+  // Grass that cannot be entered, for the 3D models.
+  x: { terrainId: 'grass', elevation: 0, traversable: false, movementCost: 1 },
   // Capitals are one step higher.
   G: { terrainId: 'grass', elevation: 1, traversable: true, movementCost: 1 },
   F: { terrainId: 'forest', elevation: 1, traversable: true, movementCost: 2 },
@@ -70,41 +77,65 @@ function properties(character: string): TileProperties {
   return tile;
 }
 
-const EXPLORATION: Readonly<Record<string, ExplorationStatus>> = {
-  v: 'visible',
-  d: 'discovered',
-};
-
-const readTerrain = (rows: readonly string[], origin: Origin): HexBoardView => ({
-  tiles: readDrawing(rows, origin, (character, coordinate) => ({
-    coordinate,
-    ...properties(character),
-  })),
-});
-const readExploration = (rows: readonly string[], origin: Origin): TileExplorationView[] =>
-  readDrawing(rows, origin, (character, coordinate) => ({
-    coordinate,
-    status: EXPLORATION[character] ?? 'unknown',
-  }));
-
-/** Digits are costs, `x` is blocked. */
-function readReach(rows: readonly string[], origin: Origin) {
-  const all = readDrawing(rows, origin, (character, coordinate) => ({ character, coordinate }));
-  return {
-    reachable: all
-      .filter(({ character }) => character !== 'x')
-      .map(({ character, coordinate }) => ({ coordinate, cost: Number(character) })),
-    blocked: all.filter(({ character }) => character === 'x').map(({ coordinate }) => coordinate),
-  };
+function readBoard(rows: readonly string[], origin: Origin): HexBoard {
+  return createHexBoard(
+    readDrawing(rows, origin, (character, coordinate) => ({
+      coordinate,
+      ...properties(character),
+    })),
+  );
 }
 
-const MIXED_ORIGIN: Origin = { firstRow: -4, zeroColumn: 4 };
+const START_IN_THE_MIDDLE: BoardFixture['start'] = {
+  'character-1': { q: 0, r: 0 },
+  'character-2': { q: 1, r: 0 },
+  'character-3': { q: 0, r: 1 },
+  'character-4': { q: 0, r: -1 },
+};
 
-/** Radius 4, every kind of terrain, and data for every overlay. */
+/** Water at the only place where opening one tile connects both banks of `integration`. */
+export const CROSSING: HexCoordinate = { q: 1, r: 0 };
+
+/**
+ * An irregular outline with a hole. A forest that is slower to cross than to walk around, a hill,
+ * and a river that separates the east until `CROSSING` can be entered.
+ */
+const integration: BoardFixture = {
+  id: 'integration',
+  name: 'Integration, two banks',
+  board: readBoard(
+    [
+      '...gffmMG....',
+      '..ggfffmGGg..',
+      '.gGGxffwGggg.',
+      '.ggGggfwggfg.',
+      'gggx.ggwgffgg',
+      '.gggggcwcggx.',
+      '.ccgxccwccgg.',
+      '..wccwwwwcc..',
+      '...wwww.ww...',
+    ],
+    { firstRow: -4, zeroColumn: 6 },
+  ),
+  start: {
+    'character-1': { q: 0, r: 0 },
+    'character-2': { q: -1, r: 0 },
+    'character-3': { q: -1, r: 1 },
+    'character-4': { q: 0, r: -1 },
+  },
+  models: [
+    { assetId: 'column-test', coordinate: { q: -3, r: 0 }, degrees: 0, scale: 0.5 },
+    { assetId: 'column-test', coordinate: { q: -1, r: -2 }, degrees: 30, scale: 0.4 },
+    { assetId: 'column-test', coordinate: { q: 5, r: 1 }, degrees: 0, scale: 0.5 },
+    { assetId: 'geometry-test', coordinate: { q: -3, r: 2 }, degrees: 90, scale: 0.6 },
+  ],
+};
+
+/** Radius 4, every kind of terrain. */
 const mixed: BoardFixture = {
   id: 'mixed',
   name: 'Radius 4, mixed terrain',
-  board: readTerrain(
+  board: readBoard(
     [
       '..ggfFM..',
       '.ggffMM..',
@@ -116,57 +147,17 @@ const mixed: BoardFixture = {
       '.wwccgf..',
       '..wwccg..',
     ],
-    MIXED_ORIGIN,
+    { firstRow: -4, zeroColumn: 4 },
   ),
-  path: [
-    { q: 0, r: 0 },
-    { q: 1, r: -1 },
-    { q: 2, r: -2 },
-    { q: 2, r: -3 },
-    { q: 2, r: -4 },
-  ],
-  pathCosts: [0, 1, 3, 5, 7],
-  ...readReach(
-    [
-      '.........',
-      '.........',
-      '..3233x..',
-      '.32113...',
-      'x321.12..',
-      '.x21123..',
-      '..x2223..',
-      '..x333...',
-      '.........',
-    ],
-    MIXED_ORIGIN,
-  ),
-  markers: [
-    { q: -4, r: 4 },
-    { q: 4, r: 0 },
-  ],
-  exploration: readExploration(
-    [
-      '..uuuuu..',
-      '.uuuuuu..',
-      '.ddddduu.',
-      'dddvvddu.',
-      'ddvvvvddu',
-      'ddvvvvdd.',
-      '.ddvvddd.',
-      '.dddddu..',
-      '..uuuuu..',
-    ],
-    MIXED_ORIGIN,
-  ),
+  start: START_IN_THE_MIDDLE,
+  models: [],
 };
-
-const IRREGULAR_ORIGIN: Origin = { firstRow: -7, zeroColumn: 12 };
 
 /** An irregular outline with holes and an island. */
 const irregular: BoardFixture = {
   id: 'irregular',
   name: 'Large, irregular',
-  board: readTerrain(
+  board: readBoard(
     [
       '......ggffFF............',
       '....gggffFFMMM..........',
@@ -184,35 +175,27 @@ const irregular: BoardFixture = {
       '.gfFg........wccgg......',
       '..gg...........cc.......',
     ],
-    IRREGULAR_ORIGIN,
+    { firstRow: -7, zeroColumn: 12 },
   ),
-  path: [],
-  pathCosts: [],
-  reachable: [],
-  blocked: [],
-  markers: [],
-  exploration: undefined,
+  start: START_IN_THE_MIDDLE,
+  models: [],
 };
 
 const TERRACES = ['.0112233.', '001123344', '-01122334', '--0112233', '.--01122.'];
 
-/** Grass at heights from -1 to 4, with a path across every step. */
+/** Grass at heights from -1 to 4. */
 const terraces: BoardFixture = {
   id: 'terraces',
   name: 'Elevation steps',
-  board: {
-    tiles: readDrawing(TERRACES, { firstRow: -2, zeroColumn: 4 }, (character, coordinate) => ({
+  board: createHexBoard(
+    readDrawing(TERRACES, { firstRow: -2, zeroColumn: 4 }, (character, coordinate) => ({
       coordinate,
       ...properties('g'),
       elevation: character === '-' ? -1 : Number(character),
     })),
-  },
-  path: Array.from({ length: 9 }, (_, index) => ({ q: index - 4, r: 0 })),
-  pathCosts: Array.from({ length: 9 }, (_, index) => index),
-  reachable: [],
-  blocked: [],
-  markers: [],
-  exploration: undefined,
+  ),
+  start: START_IN_THE_MIDDLE,
+  models: [],
 };
 
 const STRESS_RADIUS = 18;
@@ -222,24 +205,17 @@ const STRESS_PATTERN = 'gfgcgmgw';
 const stress: BoardFixture = {
   id: 'stress',
   name: 'Stress test, radius 18',
-  board: {
-    tiles: Array.from({ length: 2 * STRESS_RADIUS + 1 }, (_, row) => {
-      const r = row - STRESS_RADIUS;
-      const first = Math.max(-STRESS_RADIUS, -STRESS_RADIUS - r);
-      const last = Math.min(STRESS_RADIUS, STRESS_RADIUS - r);
-      return Array.from({ length: last - first + 1 }, (_each, column) => {
-        const pattern = STRESS_PATTERN[(column + row * 3) % STRESS_PATTERN.length] ?? 'g';
-        return { coordinate: { q: first + column, r }, ...properties(pattern) };
-      });
-    }).flat(),
-  },
-  path: [],
-  pathCosts: [],
-  reachable: [],
-  blocked: [],
-  markers: [],
-  exploration: undefined,
+  board: createHexBoard(
+    hexesInRadius({ q: 0, r: 0 }, STRESS_RADIUS).map((coordinate) => {
+      const { q, r } = coordinate;
+      const column = q + STRESS_RADIUS + Math.min(0, r);
+      const pattern = STRESS_PATTERN[(column + (r + STRESS_RADIUS) * 3) % STRESS_PATTERN.length];
+      return { coordinate, ...properties(pattern ?? 'g') };
+    }),
+  ),
+  start: START_IN_THE_MIDDLE,
+  models: [],
 };
 
-export const BOARD_FIXTURES = [mixed, irregular, terraces, stress] as const;
-export const DEFAULT_FIXTURE: BoardFixture = mixed;
+export const BOARD_FIXTURES = [integration, mixed, irregular, terraces, stress] as const;
+export const DEFAULT_FIXTURE: BoardFixture = integration;

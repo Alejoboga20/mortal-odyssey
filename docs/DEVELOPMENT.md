@@ -135,6 +135,9 @@ Full screen, installation and TVs have [their own checklist](DISPLAY_SYSTEM.md#m
 only the frontend, on port 5274, and needs no database. `pnpm test:blender` is described in
 [ASSET_PIPELINE.md](ASSET_PIPELINE.md#tests).
 
+`pnpm --filter @mortal-odyssey/e2e test:e2e:board` tests the [Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md), on port 5275 and
+without a database. Run `pnpm build` first.
+
 CI does not run graphical tests, because software rendering is slow and its timing varies there.
 
 ## Debugging

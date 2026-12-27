@@ -1,15 +1,10 @@
+import { HEX_DIRECTIONS, hexKey, hexToWorld, worldToHex } from '@mortal-odyssey/game-core';
 import { describe, expect, it } from 'vitest';
 
 import { DIAGNOSTIC_BOARD_THEME } from '../theme.ts';
 import type { HexCoordinate, HexTileView } from '../types.ts';
 import { createBoardModel, findTile, findTiles } from './board-model.ts';
-import {
-  DEFAULT_BOARD_LAYOUT,
-  HEX_NEIGHBORS,
-  hexKey,
-  hexToWorld,
-  isSameHex,
-} from './hex-layout.ts';
+import { DEFAULT_BOARD_LAYOUT, isSameHex } from './hex-layout.ts';
 
 const tile = (q: number, r: number, changes: Partial<HexTileView> = {}): HexTileView => ({
   coordinate: { q, r },
@@ -30,7 +25,7 @@ describe('layout', () => {
   });
 
   it('puts all six neighbours at the same distance, so that tiles touch', () => {
-    for (const offset of HEX_NEIGHBORS) {
+    for (const offset of HEX_DIRECTIONS) {
       const { x, z } = hexToWorld(offset, 1);
       expect(Math.hypot(x, z)).toBeCloseTo(Math.sqrt(3));
     }
@@ -108,6 +103,18 @@ describe('createBoardModel', () => {
     expect(bounds.radius).toBeCloseTo(2 * Math.sqrt(3) + 1);
     expect(bounds.minY).toBeLessThan(0);
     expect(createBoardModel({ tiles: [] }).bounds.radius).toBe(1);
+  });
+
+  it('places tiles where the engine finds them again', () => {
+    const { tiles, layout } = createBoardModel({ tiles: [tile(-3, 5), tile(4, -2), tile(7, 7)] });
+    for (const { view, surface } of tiles) {
+      expect(worldToHex(surface, layout.tileRadius)).toEqual(view.coordinate);
+    }
+  });
+
+  it('uses a supplied extent, so that a view without heights does not move the camera', () => {
+    const { bounds } = createBoardModel({ tiles: [tile(0, 0, { elevation: 4 })] });
+    expect(createBoardModel({ tiles: [tile(0, 0)] }, { bounds }).bounds).toBe(bounds);
   });
 
   it('follows a different layout and theme', () => {
