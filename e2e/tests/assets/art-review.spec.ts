@@ -70,6 +70,17 @@ test('plays every clip, and changes the equipment', async ({ page }) => {
   await stopAt(page, 0);
   await choose(page, 'Primary hand', 'weapon-hoplite-spear');
   expectNew(await picture(page, 'idle-spear'));
+  await page.getByRole('button', { name: 'Play the attack of this item' }).click();
+  await expect(page.getByRole('combobox', { name: 'Clip' })).toHaveValue('melee-thrust');
+  for (const moment of [30, 45, 55, 78]) {
+    await stopAt(page, moment);
+    expectNew(await picture(page, `melee-thrust-${moment}`));
+  }
+  // An attack follows the item in the hand.
+  await choose(page, 'Primary hand', 'weapon-bronze-xiphos');
+  await expect(page.getByRole('combobox', { name: 'Clip' })).toHaveValue('melee-attack');
+  await choose(page, 'Clip', 'idle');
+  await stopAt(page, 0);
   await page.getByRole('checkbox', { name: 'Shield' }).uncheck();
   await page.getByRole('checkbox', { name: 'Helmet' }).uncheck();
   await choose(page, 'Primary hand', 'none');

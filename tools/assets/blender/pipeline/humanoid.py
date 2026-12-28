@@ -93,6 +93,23 @@ class Humanoid:
 
         return weights
 
+    def _sole(self, side):
+        """How far the sole reaches forwards and backwards on the ground in the rest pose, measured on
+        what the character wears."""
+        name, points = f"foot_{side}", []
+        for obj in scene.asset_objects():
+            group = obj.vertex_groups.get(name) if obj.type == "MESH" else None
+            if group is None:
+                continue
+            for vertex in obj.data.vertices:
+                if any(each.group == group.index and each.weight > 0.5 for each in vertex.groups):
+                    points.append(obj.matrix_world @ vertex.co)
+        if not points:
+            raise ValueError(f"No mesh follows {name}. Dress the character before adding clips")
+        ground = min(point.z for point in points)
+        touching = [point.y for point in points if point.z < ground + 0.003]
+        return min(touching), max(touching)
+
     # Posing ---------------------------------------------------------------------------------
 
     def rest(self):
@@ -142,9 +159,12 @@ class Humanoid:
         hip, knee, ankle = (self.head(f"{name}_{side}") for name in ("upper_leg", "lower_leg", "foot"))
         pivot = self.head("pelvis")
         hip_now = pivot + Vector(pose["pelvis_move"]) + pelvis @ (hip - pivot)
-        # Lifting the heel turns the foot around its ball, which carries the ankle along.
-        ball = Vector((0, -0.12, -0.075))
-        raised = Euler((math.radians(pitch), 0, 0)).to_matrix() @ -ball + ball
+        # The foot has no toe joint: it turns around the tip of the sole when the heel rises, and
+        # around the back of the sole when the toes do. That point stays on the ground, and the ankle
+        # is carried along.
+        toe, heel = self.soles[side]
+        contact = Vector((0, (toe if pitch > 0 else heel) - ankle.y, -ankle.z))
+        raised = Euler((math.radians(pitch), 0, 0)).to_matrix() @ -contact + contact
         spin = Euler((0, 0, math.radians(yaw * sign))).to_matrix()
         goal = ankle + Vector((x * sign, y, lift)) + spin @ raised
         reach = spin.inverted() @ (goal - hip_now)
@@ -168,6 +188,7 @@ class Humanoid:
 
     def clip(self, name, seconds, pose_at):
         """Bakes pose_at(0 to 1) into an action, one key per frame."""
+        self.soles = {side: self._sole(side) for side in "lr"}
         action = bpy.data.actions.new(name)
         data = self.object.animation_data or self.object.animation_data_create()
         data.action = action

@@ -3,14 +3,15 @@ import { Choice } from '../../components/Choice.tsx';
 import { PageLink } from '../../components/PageLink.tsx';
 import { StatusRow } from '../../components/StatusRow.tsx';
 import { Button } from '../../components/ui/button.tsx';
-import { CLIPS, FRAMINGS, useArtReviewStore } from './art-review-store.ts';
+import { FRAMINGS, useArtReviewStore } from './art-review-store.ts';
 import { frame } from './review-camera.ts';
-import { PRIMARY_ITEMS, TOKEN_SCALE } from './review-layout.ts';
+import { ATTACKS, CLIPS, PRIMARY_ITEMS, TOKEN_SCALE } from './review-layout.ts';
 
 /** Development-only page to judge the candidates of the first quality gate. */
 export default function ArtReviewPage() {
   const state = useArtReviewStore();
-  const { update, sample } = state;
+  const { update, hold, sample } = state;
+  const attack = ATTACKS[state.primary];
   const toggle = (
     <Button
       variant="outline"
@@ -65,10 +66,19 @@ export default function ArtReviewPage() {
           label="Primary hand"
           options={PRIMARY_ITEMS}
           value={state.primary}
-          onChange={(primary) => {
-            update({ primary });
-          }}
+          onChange={hold}
         />
+        {attack && (
+          <Button
+            variant="outline"
+            className="my-2 w-full"
+            onClick={() => {
+              update({ clip: attack, isPlaying: true });
+            }}
+          >
+            Play the attack of this item
+          </Button>
+        )}
         <Toggle
           label="Shield"
           isOn={state.hasShield}

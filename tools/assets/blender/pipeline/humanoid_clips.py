@@ -1,9 +1,10 @@
-"""Shared clips of the humanoid: idle, walk and a representative melee attack.
+"""Shared clips of the humanoid: idle, walk, a cut for swords and a thrust for spears.
 
 A pose has, in degrees and metres:
 - pelvis_move (x, y, z), pelvis_turn, spine, chest, neck, head, cloak_*: pitch, roll, yaw
 - arm_l, arm_r: forward, outwards, twist outwards, elbow, wrist, roll of the forearm
-- foot_l, foot_r: outwards, backwards, up, heel lift, turned outwards. From the rest pose
+- foot_l, foot_r: outwards, backwards, up, heel lift, turned outwards. From the rest pose. up is the
+  height of the lowest point of the sole, however much the heel is lifted
 
 Clips stay in place: the game moves the character. Hands hold sockets, so any item of the same
 kind works with them.
@@ -22,8 +23,9 @@ GUARD = {
     "neck": (-2, 0, 4),
     "head": (-3, 0, 8),
     "arm_l": (-8, 8, 6, 74, 0, 0),
-    # The blade stands up, so that it is not foreshortened from the camera of the board.
-    "arm_r": (4, -6, 26, 76, -6, -32),
+    # The blade stands up, so that it is not foreshortened from the camera of the board, and the
+    # lower end of a spear stays beside the leg.
+    "arm_r": (3.6, -6, 24.7, 74.5, 1, -27),
     "cloak_upper": (4, 0, 4),
     "cloak_lower": (-2, 0, 0),
     "foot_l": (0.045, -0.13, 0.0, 0, 6),
@@ -133,7 +135,7 @@ FOLLOW = _with(
     pelvis_turn=(10, 0, 20),
     chest=(12, 0, 22),
     head=(-10, 0, -22),
-    arm_r=(36, -40, -28, 24, -50, 0),
+    arm_r=(50, -36, -28, 24, -50, 0),
     cloak_upper=(14, 0, -14),
     cloak_lower=(22, 0, -12),
 )
@@ -142,20 +144,85 @@ FOLLOW = _with(
 def melee_attack(t):
     """Anticipation, a fast cut from above with a step forward, follow-through, recovery."""
     keys = ((0.0, GUARD), (0.30, WIND_UP), (0.38, WIND_UP), (0.52, STRIKE), (0.64, FOLLOW), (1.0, GUARD))
+    # The cut speeds up until it hits.
+    pose = _between(keys, t, {0.52: lambda u: u**1.7, 0.64: lambda u: 1 - (1 - u) ** 1.6})
+    return _stepping(pose, t, (0.36, 0.54), (0.68, 1.0))
+
+
+def _between(keys, t, easing):
+    """The pose at a moment. easing has, by the time of the key that it leads to, how to get there.
+    Everything else eases in and out."""
     for (start, before), (end, after) in zip(keys, keys[1:]):
         if t <= end:
             u = (t - start) / (end - start)
-            # The cut speeds up until it hits. Everything else eases in and out.
-            eased = u**1.7 if after is STRIKE else 1 - (1 - u) ** 1.6 if after is FOLLOW else u * u * (3 - 2 * u)
-            pose = mix(before, after, eased)
-            break
-    # The front foot leaves the ground to step.
+            return mix(before, after, easing.get(end, lambda u: u * u * (3 - 2 * u))(u))
+    return keys[-1][1]
+
+
+def _stepping(pose, t, *steps):
+    """The front foot leaves the ground while it steps, between the moments of each pair."""
     x, back, up, heel, yaw = pose["foot_l"]
-    travel = smoothstep(0.36, 0.44, t) * smoothstep(0.54, 0.48, t) + smoothstep(0.68, 0.78, t) * smoothstep(1.0, 0.86, t)
-    return {**pose, "foot_l": (x, back, up + 0.045 * travel, heel, yaw)}
+    for start, end in steps:
+        third = (end - start) / 3
+        up += 0.045 * smoothstep(start, start + third, t) * smoothstep(end, end - third, t)
+    return {**pose, "foot_l": (x, back, up, heel, yaw)}
 
 
-CLIPS = (("idle", 2.4, idle), ("walk", 0.8, walk), ("melee-attack", 0.7, melee_attack))
+# The fist holds the shaft across the forearm. These arms keep it level and beside the body, from
+# behind the hip to far in front of it: three points of one straight line.
+DRAWN = _with(
+    GUARD,
+    pelvis_move=(-0.02, 0.05, -0.055),
+    pelvis_turn=(0, 0, -20),
+    spine=(0, 0, -9),
+    chest=(2, 0, -13),
+    neck=(0, 0, 14),
+    head=(0, 0, 22),
+    arm_l=(20, 0, -14, 74, 0, 0),
+    arm_r=(-27, 10, -10, 90, -44, 17),
+    cloak_upper=(0, 0, 8),
+    cloak_lower=(-4, 0, 6),
+)
+THRUST = _with(
+    GUARD,
+    pelvis_move=(0.01, -0.15, -0.11),
+    pelvis_turn=(10, 0, 16),
+    spine=(10, 0, 10),
+    chest=(12, 0, 14),
+    neck=(-12, 0, -12),
+    head=(-14, 0, -18),
+    arm_l=(-14, 4, -8, 84, 0, 0),
+    arm_r=(16, 32, 30, 57.5, -62, -50),
+    # Behind the turning back, away from the shaft.
+    cloak_upper=(18, 0, -18),
+    cloak_lower=(16, 0, -14),
+    foot_l=(0.05, -0.30, 0.0, 0, 4),
+    foot_r=(0.055, 0.13, 0.0, 26, 30),
+)
+PASSING = _with(mix(DRAWN, THRUST, 0.5), arm_r=(-7.7, 4.4, 6.4, 88, -61, -20.6))
+# On the way back the point rises in front of the body instead of swinging out to the side.
+LIFTED = _with(mix(THRUST, GUARD, 0.5), arm_r=(6, 15, 27, 73.5, -32.5, -37))
+
+
+def melee_thrust(t):
+    """Anticipation, a fast thrust along the line of the shaft with a step forward, recovery."""
+    keys = ((0.0, GUARD), (0.28, DRAWN), (0.36, DRAWN), (0.45, PASSING), (0.52, THRUST), (0.60, THRUST), (0.80, LIFTED), (1.0, GUARD))
+    easing = {
+        0.45: lambda u: u**1.5,
+        0.52: lambda u: 1 - (1 - u) ** 1.3,
+        0.80: lambda u: u**1.6,
+        1.0: lambda u: 1 - (1 - u) ** 1.6,
+    }
+    pose = _between(keys, t, easing)
+    return _stepping(pose, t, (0.36, 0.54), (0.66, 0.98))
+
+
+CLIPS = (
+    ("idle", 2.4, idle),
+    ("walk", 0.8, walk),
+    ("melee-attack", 0.7, melee_attack),
+    ("melee-thrust", 0.8, melee_thrust),
+)
 
 
 def add_all(humanoid):

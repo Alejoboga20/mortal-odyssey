@@ -35,7 +35,7 @@ the preview of its bearer outdated, which `assets:check` reports.
 | `tools/assets/blender/pipeline/materials.py`      | `PRESETS`, `preset(name)`, `swatch(name)`                    |
 | `tools/assets/blender/pipeline/finish.py`         | `paint(...)`: wash, edge light and shade in vertex colors    |
 | `tools/assets/blender/pipeline/humanoid.py`       | `Humanoid`: skeleton, sockets, skinning, posing, clips       |
-| `tools/assets/blender/pipeline/humanoid_clips.py` | `idle`, `walk`, `melee-attack`                               |
+| `tools/assets/blender/pipeline/humanoid_clips.py` | `idle`, `walk`, `melee-attack`, `melee-thrust`               |
 | `tools/assets/blender/pipeline/preview.py`        | The studio: lights, floor, views, icons                      |
 | `tools/assets/blender/rigs/humanoid-v1.json`      | The skeleton and sockets, also read by validation            |
 | `tools/assets/blender/generators/`                | One module per asset, or per family of assets                |
@@ -120,10 +120,18 @@ An item is modelled in the axes of its socket and attached without position, rot
 (`Humanoid.chain` mixes neighbours around a joint). Skinned meshes are roots beside the armature, as glTF
 recommends.
 
-**Clips:** 30 frames per second, in place. `idle` (2.4 s) and `walk` (0.8 s) loop; `melee-attack` (0.7 s)
-starts and ends in the pose of `idle` and hits at 52 %. They are the subset for this gate, not the full
+**Clips:** 30 frames per second, in place. `idle` (2.4 s) and `walk` (0.8 s) loop; `melee-attack` (0.7 s,
+a cut for swords) and `melee-thrust` (0.8 s, for spears) start and end in the pose of `idle` and hit at 52 %.
+In the thrust the shaft stays level beside the body, and the hand follows its line. They are the subset for this gate, not the full
 list of the document. The body under armour and clothing is not modelled, so other armour needs its own
 body parts. Composing garments at runtime stays open.
+
+A pose places each foot by the lowest point of its sole. The foot has no toe joint, so it turns around the
+tip of the sole when the heel rises and around the back of the sole when the toes do. `Humanoid` measures
+those points on what the character wears, so clips have to be added after the clothing. In `walk` a standing
+foot moves at a constant 0.99 m/s: a character that moves at that speed (times its scale) does not slide.
+`tools/assets/tests/clips.test.ts` checks contact with the ground in every clip, sliding, the direction of the
+thrust, and that the shaft misses body, shield and ground.
 
 ## Tiles
 
@@ -211,7 +219,7 @@ pnpm dev   # then open /art-review, or "Art review" on the start page
 
 A development-only fixture with the exported files in the real renderer: 19 plains tiles with a path, the
 soldier, an amphora and a moving selection indicator, under the board's orthographic camera. The panel
-changes clip, moment, weapon, shield, helmet and framing, and shows what the renderer measured. It has no
+changes clip, moment, weapon (with a button that plays its attack), shield, helmet and framing, and shows what the renderer measured. It has no
 rules, and is not the integrated golden scene (GR-09). Files: `apps/web/src/diagnostics/art-review/`.
 
 `DioramaLights` and `ReflectionEnvironment` in `apps/web/src/scenes/lighting/` are a candidate for the
@@ -224,8 +232,8 @@ Sandbox keeps the default.
 
 ## Known limitations
 
-- The toes sink up to 4 cm (at real size) into the ground in `walk` and `melee-attack`.
-- In `melee-attack` the hand passes very close to the knee. The clip is a cut, so a spear is swung like a sword.
+- Between two keys of an attack the back foot sinks up to 4 mm (at real size) into the ground.
+- `melee-attack` with the spear, or `melee-thrust` with the sword, plays but is not made for it.
 - The shield hides much of the body from some angles.
 - The amphora shows corners in its outline close up.
 - Equipment budgets are tight: 358 triangles remain below the limit of the equipped soldier.
