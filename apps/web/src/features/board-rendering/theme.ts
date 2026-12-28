@@ -40,7 +40,7 @@ export interface BoardTheme {
   readonly overlays: Readonly<Record<OverlayName, OverlayStyle>>;
 }
 
-/** Technical placeholder. Not the game's look, which is undecided: see docs/ART_DIRECTION.md. */
+/** Technical placeholder. Not the game's look: see docs/art-direction/ART_DIRECTION_DOCUMENT.md. */
 export const DIAGNOSTIC_BOARD_THEME: BoardTheme = {
   background: '#26282b',
   terrain: {

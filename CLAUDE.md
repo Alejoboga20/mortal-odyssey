@@ -28,6 +28,30 @@ Rules:
 
 The GDD defines the intended game, not the implementation scope of every individual milestone. Follow the relevant MVP scope and implementation plan when selecting which features to develop.
 
+## Art Direction — Source of Truth
+
+The official Art Direction Document is located at:
+
+`docs/art-direction/ART_DIRECTION_DOCUMENT.md`
+
+All agents working on visual assets, Blender generators, character models, terrain, buildings, equipment, creatures, animation, lighting, VFX, or visual rendering must consult this document before planning or implementing changes.
+
+### Rules
+
+- Preserve the approved Premium Low Poly + Tabletop Miniatures visual identity.
+- Reuse shared material presets, geometry utilities, rigs, attachment sockets, and export conventions.
+- Treat provisional technical budgets as configurable and subject to validation.
+- Generate reproducible assets using the existing Blender pipeline.
+- Perform automated technical validation before submitting assets for review.
+- Use approved Golden Reference Assets as visual quality benchmarks.
+- Do not consider technical validation equivalent to artistic approval.
+- Do not modify approved art direction without explicit product-owner authorization.
+- Do not begin mass asset production before the Golden Reference Collection has been approved.
+
+The Game Design Document governs gameplay and content requirements. The Art Direction Document governs visual presentation and asset production standards.
+
+Visual implementation must never silently modify authoritative gameplay rules.
+
 ## Where things are
 
 | Path                                    | Contents                                                                        |

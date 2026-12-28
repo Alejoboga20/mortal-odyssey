@@ -105,5 +105,5 @@ docs                        Documentation
 - [Skill checks and outcomes](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
 - [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
-- [Art direction](docs/ART_DIRECTION.md) (placeholder)
+- [Art direction document](docs/art-direction/ART_DIRECTION_DOCUMENT.md), the source of truth for visuals and assets
 - [Instructions for AI agents](CLAUDE.md)
