@@ -36,7 +36,7 @@ Open <http://localhost:5173>. Controllers, keyboard and mouse can be tried at
 <http://localhost:5173/controllers>. The button in the corner enters full screen, and Chrome, Edge and
 Safari can [install the application](docs/DISPLAY_SYSTEM.md#installation-pwa). 3D models can be inspected at
 <http://localhost:5173/asset-studio>, and the board, dice and local players can be tried together at
-<http://localhost:5173/board-sandbox>. The candidates for the game's art are at
+<http://localhost:5173/board-sandbox>. The approved reference art is at
 <http://localhost:5173/art-review>.
 
 PostgreSQL is published on port **5433** to avoid clashing with an existing one on 5432.
@@ -107,5 +107,5 @@ docs                        Documentation
 - [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction document](docs/art-direction/ART_DIRECTION_DOCUMENT.md), the source of truth for visuals and assets
-- [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first candidates
+- [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first approved assets
 - [Instructions for AI agents](CLAUDE.md)

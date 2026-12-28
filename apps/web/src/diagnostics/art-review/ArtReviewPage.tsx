@@ -7,7 +7,7 @@ import { FRAMINGS, useArtReviewStore } from './art-review-store.ts';
 import { frame } from './review-camera.ts';
 import { ATTACKS, CLIPS, PRIMARY_ITEMS, TOKEN_SCALE } from './review-layout.ts';
 
-/** Development-only page to judge the candidates of the first quality gate. */
+/** Development-only page with the approved assets of the first quality gate. */
 export default function ArtReviewPage() {
   const state = useArtReviewStore();
   const { update, hold, sample } = state;
@@ -28,7 +28,7 @@ export default function ArtReviewPage() {
       <header className="flex flex-col gap-1">
         <h1 className="text-xl font-medium">Art review</h1>
         <p className="text-sm text-muted-foreground">
-          First quality gate (development only). Candidates, not approved art.
+          First quality gate, approved by the product owner (development only).
         </p>
         <PageLink to="/">Diagnostics and display settings</PageLink>
         <PageLink to="/asset-studio?asset=character-soldier">Asset Studio</PageLink>

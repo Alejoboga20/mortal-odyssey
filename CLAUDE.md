@@ -63,7 +63,7 @@ Visual implementation must never silently modify authoritative gameplay rules.
 | `apps/server/src`                       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`                  |
 | `apps/web/src/features/board-rendering` | Draws board views of `game-core`. No rules                                      |
 | `apps/web/src/diagnostics/board`        | Board Sandbox: engine, dice, players and models together. Diagnostic rules only |
-| `apps/web/src/diagnostics/art-review`   | `/art-review`: candidates of the art quality gate in the real renderer          |
+| `apps/web/src/diagnostics/art-review`   | `/art-review`: approved assets of the first art gate in the real renderer       |
 | `packages/game-core`                    | Board engine, randomness, dice, future rules. Pure TypeScript                   |
 | `packages/game-content`                 | Future definitions. Data only                                                   |
 | `packages/contracts`                    | Every payload that crosses the network                                          |
