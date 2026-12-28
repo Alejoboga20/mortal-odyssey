@@ -56,6 +56,36 @@ describe('keyboard', () => {
     expect(keys()).toEqual([]);
   });
 
+  it('keeps two taps between updates apart, and what follows in order', () => {
+    for (const code of ['KeyP', 'KeyP', 'Enter']) {
+      down(code);
+      up(code);
+    }
+    expect([keys(), keys(), keys(), keys(), keys()]).toEqual([
+      ['KeyP'],
+      [],
+      ['KeyP'],
+      ['Enter'],
+      [],
+    ]);
+  });
+
+  it('notices that a key was let go and pressed again between updates', () => {
+    down('KeyP');
+    expect(keys()).toEqual(['KeyP']);
+    up('KeyP');
+    down('KeyP');
+    expect([keys(), keys(), keys()]).toEqual([[], ['KeyP'], ['KeyP']]);
+  });
+
+  it('forgets taps that were not read when it is cleared', () => {
+    down('KeyP');
+    up('KeyP');
+    down('KeyP');
+    keyboard.clear();
+    expect([keys(), keys()]).toEqual([[], []]);
+  });
+
   it('ignores browser shortcuts and events that the page already handled', () => {
     down('KeyP', { ctrlKey: true });
     document.body.addEventListener('keydown', (event) => event.preventDefault(), { once: true });
@@ -93,6 +123,15 @@ describe('mouse', () => {
     const { actions, analog } = sample();
     expect(actions).toMatchObject({ PRIMARY_ACTION: 1, SECONDARY_ACTION: 0 });
     expect(analog.POINTER).toEqual({ x: 1, y: 1 });
+  });
+
+  it('keeps two clicks between updates apart', () => {
+    for (let click = 0; click < 2; click += 1) {
+      fireEvent.mouseDown(document.body, { button: 0 });
+      fireEvent.mouseUp(document.body, { button: 0 });
+    }
+    const sizes = Array.from({ length: 4 }, () => mouse.read().buttons.size);
+    expect(sizes).toEqual([1, 0, 1, 0]);
   });
 
   it('ignores clicks on page controls', () => {

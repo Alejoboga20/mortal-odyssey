@@ -119,7 +119,8 @@ touching consumers. There is no remapping interface yet.
 - **Thresholds:** an action starts at 0.6 and ends below 0.45, so a trigger or stick resting near
   the limit does not flicker.
 - **Repeat:** only `NAVIGATE_*`, after 400 ms and then every 120 ms. `CONFIRM` never repeats.
-- **Short taps** between two frames are kept for the next one (keyboard and mouse). Controllers are
+- **Short taps** between two frames are kept for the next one (keyboard and mouse). Two taps of one key or
+  button between two frames stay two presses, delivered in order over the next frames. Controllers are
   polled, so a tap shorter than one frame can be missed.
 - **Lost focus:** everything is released, and nothing is read until the page has focus again. A
   button still held then is ignored until it is let go. Clicking in the developer tools counts as
