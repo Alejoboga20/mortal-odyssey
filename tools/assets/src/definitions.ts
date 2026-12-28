@@ -3,9 +3,12 @@ import path from 'node:path';
 
 import {
   assetDimensionsSchema,
+  assetEquipmentSchema,
   assetIdSchema,
   assetProvenanceSchema,
+  assetReviewSchema,
   assetSourceStatisticsSchema,
+  socketNameSchema,
 } from '@mortal-odyssey/contracts';
 import { z } from 'zod';
 
@@ -24,17 +27,47 @@ export const definitionSchema = z
       .string()
       .regex(/^[a-z0-9_]+(?:\/[a-z0-9_]+)*$/, 'must be a module path such as diagnostics/column')
       .optional(),
+    /** Given to the generator's `build()`, so that one generator can make several assets. */
+    parameters: z.record(z.string().regex(/^[a-z_]+$/), z.json()).optional(),
     provenance: assetProvenanceSchema,
     expected: z.strictObject({
       /** In metres, with Y up. Also catches wrong units and orientation. */
       dimensions: assetDimensionsSchema,
       /** Allowed difference per axis, in metres. */
       tolerance: z.number().positive().default(0.01),
-      /** `ground`: the origin is where the asset touches the ground. */
-      placement: z.enum(['ground', 'free']),
+      /**
+       * Where the origin is. `ground`: where the asset touches the ground. `surface`: the middle of
+       * the top of a tile. `grip`: inside an item, where a socket holds it.
+       */
+      placement: z.enum(['ground', 'surface', 'grip', 'free']),
       animations: z.array(z.string()).default([]),
+      /** Skeleton in blender/rigs whose bones and sockets the model must have. */
+      rig: assetIdSchema.optional(),
+      /** Middle of named parts, with Y up. Proves which side is the front. */
+      landmarks: z
+        .array(
+          z.strictObject({
+            node: z.string(),
+            at: z.strictObject({ x: z.number(), y: z.number(), z: z.number() }),
+          }),
+        )
+        .default([]),
     }),
-    /** Optional limits. Exceeding one is a warning. There are no project-wide budgets. */
+    attachment: socketNameSchema.optional(),
+    /** Default equipment, by socket. Previews show it, and budgets count it. */
+    equipment: z.array(assetEquipmentSchema).optional(),
+    /** Moment of a clip that previews show instead of the rest pose. */
+    preview: z.strictObject({ clip: z.string(), seconds: z.number().nonnegative() }).optional(),
+    /** Asks for an inventory icon: direction towards the camera in Blender's axes, and a turn. */
+    icon: z
+      .strictObject({
+        direction: z.tuple([z.number(), z.number(), z.number()]),
+        roll: z.number(),
+      })
+      .optional(),
+    /** Written by people only: technical validation is not artistic approval. */
+    review: assetReviewSchema.optional(),
+    /** Limits that replace those of the category in budgets.ts. Exceeding one is a warning. */
     budgets: z
       .strictObject({
         maxTriangles: z.int().positive().optional(),
@@ -56,6 +89,8 @@ export const buildRecordSchema = z.strictObject({
   glbSha256: z.string(),
   /** The model that the preview shows. */
   previewGlbSha256: z.string().optional(),
+  /** The model that the icon shows. */
+  iconGlbSha256: z.string().optional(),
   source: assetSourceStatisticsSchema,
 });
 export type BuildRecord = z.infer<typeof buildRecordSchema>;
@@ -65,7 +100,7 @@ export function loadDefinitions(workspace: Workspace): Definition[] {
   const definitions = new Map<string, Definition>();
 
   const files = globSync('**/*.json', { cwd: workspace.metadata })
-    .filter((file) => !file.endsWith('.build.json'))
+    .filter((file) => !/\.(?:build|validation)\.json$/.test(file))
     .sort();
   for (const file of files) {
     try {

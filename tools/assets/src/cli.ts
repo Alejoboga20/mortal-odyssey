@@ -4,12 +4,25 @@ import { parseArgs } from 'node:util';
 
 import type { AssetIssue, AssetMetadata } from '@mortal-odyssey/contracts';
 
-import { buildManifest, checkRegistry, describeAsset, hasErrors, writeManifest } from './assets.ts';
+import {
+  buildManifest,
+  checkRegistry,
+  describeAsset,
+  hasErrors,
+  writeManifest,
+  writeValidationReports,
+} from './assets.ts';
 import { PREVIEW_VIEWS, resolveBlender, type PreviewView, type RunOptions } from './blender.ts';
 import { loadDefinitions, selectDefinitions, type Definition } from './definitions.ts';
 import { runDoctor } from './doctor.ts';
 import { AssetError } from './errors.ts';
-import { buildModel, isPreviewCurrent, renderPreviews } from './pipeline.ts';
+import {
+  buildModel,
+  isIconCurrent,
+  isPreviewCurrent,
+  renderIcon,
+  renderPreviews,
+} from './pipeline.ts';
 import { createWorkspace, repositoryRoot } from './workspace.ts';
 
 const HELP = `Usage: pnpm assets <command> [asset ...] [options]
@@ -17,9 +30,9 @@ const HELP = `Usage: pnpm assets <command> [asset ...] [options]
 Commands
   list       Registered assets
   doctor     Check Blender, GLB export and the asset folders
-  generate   Run generators: .blend, GLB, preview, manifest
+  generate   Run generators: .blend, GLB, preview, icon, manifest
   export     Export .blend files that were made by hand: GLB, preview, manifest
-  preview    Render previews of the exported GLB
+  preview    Render previews, and the icon if there is one, of the exported GLB
   validate   Validate exported GLB files
   manifest   Rebuild the runtime manifest
   check      Validate everything, including that the manifest is current. Changes nothing
@@ -30,8 +43,9 @@ Selecting assets (generate, export, preview, validate)
   --all                Everything that applies
 
 Options
-  --views <list>       preview: ${PREVIEW_VIEWS.join(',')} or all. Default: perspective
-  --no-preview         generate, export: skip rendering
+  --views <list>       preview: ${PREVIEW_VIEWS.join(',')} or all. 
+                       Default: perspective
+  --no-preview         generate, export: skip rendering, icons included
   --timeout <seconds>  Per Blender run. Default: 300
   --verbose            Show Blender's output
 
@@ -127,6 +141,7 @@ function printStatistics(asset: AssetMetadata, before: AssetMetadata | null = nu
 async function updateManifest(definitions: Definition[]) {
   const { manifest, missing } = await buildManifest(workspace, definitions);
   writeManifest(workspace, manifest);
+  writeValidationReports(workspace, definitions, manifest);
   console.log(`Manifest: ${manifest.assets.length} assets in ${relative(workspace.manifest)}`);
   for (const { id } of missing) console.log(`  Left out ${id}: it has no GLB yet`);
 }
@@ -134,7 +149,9 @@ async function updateManifest(definitions: Definition[]) {
 async function build(definitions: Definition[], source: 'generator' | 'blend') {
   const options = blenderOptions();
   let exitCode = 0;
-  const selected = select(definitions, ({ generator }) => (source === 'generator') === !!generator);
+  const selected = select(definitions, ({ generator }) => (source === 'generator') === !!generator)
+    // Previews of characters show their equipment, which must exist by then.
+    .sort((a, b) => (a.equipment?.length ?? 0) - (b.equipment?.length ?? 0));
   for (const definition of selected) {
     const { id } = definition;
     console.log(`\n${id}`);
@@ -160,6 +177,14 @@ async function build(definitions: Definition[], source: 'generator' | 'blend') {
         exitCode ||= EXIT_PREVIEW_FAILED;
       }
     }
+    if (values.preview && !isIconCurrent(workspace, definition)) {
+      try {
+        console.log(`  Icon: ${relative(await renderIcon(workspace, definition, options))}`);
+      } catch (error) {
+        console.error(`  Icon: FAILED, the model was kept. ${message(error)}`);
+        exitCode ||= EXIT_PREVIEW_FAILED;
+      }
+    }
     const after = await describeAsset(workspace, definition);
     if (after) {
       printStatistics(after, before);
@@ -178,6 +203,7 @@ async function preview(definitions: Definition[]) {
   for (const definition of select(definitions)) {
     try {
       const files = await renderPreviews(workspace, definition, views, options);
+      if (definition.icon) files.push(await renderIcon(workspace, definition, options));
       console.log([definition.id, ...files.map((file) => `  ${relative(file)}`)].join('\n'));
     } catch (error) {
       console.error(`${definition.id}: FAILED. ${message(error)}`);

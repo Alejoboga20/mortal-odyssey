@@ -1,0 +1,34 @@
+{
+  "asset": "weapon-bronze-xiphos",
+  "glbSha256": "5d3814d2882310acbba0a875fabc2f5df3f7e5d8abe022c57cafd7dd8e70f31c",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 41744,
+  "measured": {
+    "vertexCount": 954,
+    "triangleCount": 684,
+    "meshCount": 3,
+    "materialCount": 3,
+    "dimensions": {
+      "x": 0.1795,
+      "y": 0.913,
+      "z": 0.064
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 684,
+    "target": 600,
+    "limit": 1000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-07",
+    "status": "pending"
+  }
+}

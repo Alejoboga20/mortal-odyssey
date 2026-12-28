@@ -1,5 +1,9 @@
 import { gridCellSize } from '../../models/measure-model.ts';
-import { STUDIO_BACKGROUNDS, useAssetStudioStore } from '../../stores/asset-studio-store.ts';
+import {
+  selectedAsset,
+  STUDIO_BACKGROUNDS,
+  useAssetStudioStore,
+} from '../../stores/asset-studio-store.ts';
 import { Choice } from '../Choice.tsx';
 import { StatusRow } from '../StatusRow.tsx';
 import { Toggle } from './Toggle.tsx';
@@ -7,6 +11,7 @@ import { Toggle } from './Toggle.tsx';
 export function ViewControls() {
   const view = useAssetStudioStore((state) => state.view);
   const model = useAssetStudioStore((state) => state.model);
+  const equipment = useAssetStudioStore((state) => selectedAsset(state)?.equipment);
   const { updateView } = useAssetStudioStore.getState();
   return (
     <section aria-label="View">
@@ -42,6 +47,15 @@ export function ViewControls() {
           updateView({ isRotating });
         }}
       />
+      {equipment && (
+        <Toggle
+          label="Default equipment"
+          isOn={view.isEquipped}
+          onChange={(isEquipped) => {
+            updateView({ isEquipped });
+          }}
+        />
+      )}
       <Choice
         label="Background"
         options={STUDIO_BACKGROUNDS}

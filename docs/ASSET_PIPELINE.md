@@ -1,9 +1,10 @@
 # Asset pipeline
 
 Turns Python scripts into 3D models that the browser can load, without opening Blender and without a
-desktop. It produces files; the game never needs Blender or Python. The three registered assets are
-technical tests, not game art, and nothing here defines a style: see the
-[Art Direction Document](art-direction/ART_DIRECTION_DOCUMENT.md).
+desktop. It produces files; the game never needs Blender or Python. The `diagnostics` assets are technical
+tests, not game art, and nothing here defines a style: see the
+[Art Direction Document](art-direction/ART_DIRECTION_DOCUMENT.md). Shared shapes, materials, the humanoid
+rig and its sockets are described in [ART_FOUNDATION.md](art-direction/ART_FOUNDATION.md).
 
 ```mermaid
 flowchart LR
@@ -28,18 +29,18 @@ pnpm dev                            # then open /asset-studio
 
 ## Commands
 
-| Command                            | Blender | Effect                                                                   |
-| ---------------------------------- | ------- | ------------------------------------------------------------------------ |
-| `pnpm assets:doctor`               | yes     | Checks the executable, version, Python, GLB export and folders           |
-| `pnpm assets:generate <id>`        | yes     | Runs generators and updates every file of the asset                      |
-| `pnpm assets:generate:diagnostics` | yes     | The same for the diagnostic assets                                       |
-| `pnpm assets:export <id>`          | yes     | Exports a `.blend` made by hand. Never changes it                        |
-| `pnpm assets:preview <id>`         | yes     | Renders again. `--views all` adds front, side and rear                   |
-| `pnpm assets:screenshot`           | no      | Pictures of every asset as Three.js renders it. `--grep <id>` for one    |
-| `pnpm assets:validate [id]`        | no      | Validates GLB files                                                      |
-| `pnpm assets:manifest`             | no      | Rebuilds the manifest                                                    |
-| `pnpm assets:check`                | no      | Validates all, and that manifest and files match. Changes nothing. In CI |
-| `pnpm assets list`                 | no      | Registered assets. `pnpm assets --help` explains every option            |
+| Command                            | Blender | Effect                                                                         |
+| ---------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| `pnpm assets:doctor`               | yes     | Checks the executable, version, Python, GLB export and folders                 |
+| `pnpm assets:generate <id>`        | yes     | Runs generators and updates every file of the asset                            |
+| `pnpm assets:generate:diagnostics` | yes     | The same for the diagnostic assets                                             |
+| `pnpm assets:export <id>`          | yes     | Exports a `.blend` made by hand. Never changes it                              |
+| `pnpm assets:preview <id>`         | yes     | Renders preview and icon again. `--views all` adds front, side, rear, gameplay |
+| `pnpm assets:screenshot`           | no      | Pictures of every asset as Three.js renders it. `--grep <id>` for one          |
+| `pnpm assets:validate [id]`        | no      | Validates GLB files                                                            |
+| `pnpm assets:manifest`             | no      | Rebuilds the manifest                                                          |
+| `pnpm assets:check`                | no      | Validates all, and that manifest and files match. Changes nothing. In CI       |
+| `pnpm assets list`                 | no      | Registered assets. `pnpm assets --help` explains every option                  |
 
 Several identifiers, `--category <name>` and `--all` also select assets. Only registered assets and the
 generators in this repository can run. The exit code is 0 for success, 1 for failure and 2 when the
@@ -100,16 +101,19 @@ blender --background --factory-startup --offline-mode --disable-autoexec \
 
 ## Files
 
-| Location                                              | Contents                                     | Written by |
-| ----------------------------------------------------- | -------------------------------------------- | ---------- |
-| `assets/source/metadata/<category>/<id>.json`         | Definition: what the asset must be           | People     |
-| `assets/source/metadata/<category>/<id>.build.json`   | How the current files were made, with hashes | Tools      |
-| `assets/source/models/<category>/<id>.blend`          | Editable source                              | Tools      |
-| `tools/assets/blender/generators/**.py`               | Generators                                   | People     |
-| `apps/web/public/assets/models/<category>/<id>.glb`   | Runtime model                                | Tools      |
-| `apps/web/public/assets/previews/<category>/<id>.png` | Preview                                      | Tools      |
-| `apps/web/public/assets/manifest.json`                | Everything the browser may know              | Tools      |
-| `tools/assets/output/`                                | Images for reviews. Ignored by Git           | Tools      |
+| Location                                                 | Contents                                       | Written by |
+| -------------------------------------------------------- | ---------------------------------------------- | ---------- |
+| `assets/source/metadata/<category>/<id>.json`            | Definition: what the asset must be             | People     |
+| `assets/source/metadata/<category>/<id>.build.json`      | How the current files were made, with hashes   | Tools      |
+| `assets/source/models/<category>/<id>.blend`             | Editable source                                | Tools      |
+| `tools/assets/blender/generators/**.py`                  | Generators                                     | People     |
+| `apps/web/public/assets/models/<category>/<id>.glb`      | Runtime model                                  | Tools      |
+| `apps/web/public/assets/previews/<category>/<id>.png`    | Preview                                        | Tools      |
+| `apps/web/public/assets/icons/<category>/<id>.png`       | Inventory icon, if the definition asks for one | Tools      |
+| `assets/source/metadata/<category>/<id>.validation.json` | Validation report, for assets under review     | Tools      |
+| `tools/assets/blender/rigs/<id>.json`                    | Skeleton and sockets that models share         | People     |
+| `apps/web/public/assets/manifest.json`                   | Everything the browser may know                | Tools      |
+| `tools/assets/output/`                                   | Images for reviews. Ignored by Git             | Tools      |
 
 `.blend` files made by hand are the exception: they are written by people.
 
@@ -144,9 +148,15 @@ cloning becomes slow. It is not enabled.
    }
    ```
 
-   `dimensions` are in metres with Y up, and may differ by `tolerance` (0.01). `placement` is `free` for
-   anything that does not stand on the ground. Optional `budgets` (`maxTriangles`, `maxMaterials`,
-   `maxFileSizeBytes`) only warn. There are no project-wide budgets until the art direction sets them.
+   `dimensions` are in metres with Y up, and may differ by `tolerance` (0.01). `placement` says
+   where the origin is: `ground`, `surface` (top of a tile), `grip` (inside a held item) or `free`.
+   `budgets` (`maxTriangles`, `maxMaterials`, `maxFileSizeBytes`) replace the provisional limits of the
+   category in `tools/assets/src/budgets.ts`. Exceeding one only warns.
+
+   Optional: `parameters`, given to `build()`; `icon`; `equipment`, `attachment` and `expected.rig` for
+   characters and what they carry; `expected.landmarks`, parts whose place proves the orientation;
+   `preview`, a moment of a clip; `review`, the state of the artistic review, which only people change.
+   [ART_FOUNDATION.md](art-direction/ART_FOUNDATION.md#definitions) explains them.
 
 2. Write the generator: a module with a `build()` function that fills an empty scene.
 
@@ -165,7 +175,8 @@ cloning becomes slow. It is not enabled.
 
 **Generator rules**
 
-- Take no input, and seed any randomness: the same generator must give the same GLB.
+- Take only the `parameters` of the definition, and seed any randomness: the same input must give the same
+  GLB.
 - Use `scene.add` for objects. Only the `asset` collection is exported, never cameras or lights.
 - Give meshes their real size. An object with a scale other than 1 is rejected.
 - Prefer `bpy.data` and `bmesh` to `bpy.ops`, which often needs the graphical editor.
@@ -213,8 +224,9 @@ Three independent checks, all without Blender:
 1. [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator): file structure, references
    such as materials, numbers, embedded images.
 2. Loading with the same Three.js `GLTFLoader` as the game, then measuring the result.
-3. The definition: dimensions, which also reveal wrong units or orientation, ground contact, animations
-   and budgets. And the records: outdated generators, GLB files edited by hand, missing previews.
+3. The definition: dimensions, which also reveal wrong units or orientation, origin, landmarks, skeleton,
+   sockets, animations and budgets. And the records: outdated generators, GLB files edited by hand,
+   missing previews, icons without transparency, equipment that does not fit its socket.
 
 Errors fail the command, warnings do not. A change to `pipeline/` does not mark assets as outdated; run
 `pnpm assets:generate --all` and see what changes. Validation proves that a model works, not that it
@@ -234,7 +246,9 @@ Polygons are not triangles: never estimate one from the other.
 ## Previews
 
 Rendered from the exported GLB, not the `.blend`, so they include any export problem. Cycles on the CPU,
-512 × 512, 48 samples, a neutral background, three-quarter view, framed automatically. This takes a few
+512 × 512, 48 samples, a shared studio with a neutral background, three-quarter view, framed
+automatically. Characters carry their default equipment. Previews are PNG, not the WebP that the art
+direction prefers, because the tools that make them reproducible only handle PNG. This takes a few
 seconds and needs no GPU. Eevee needs one, so it is never used.
 
 If rendering fails, the model stays and the manifest has no preview rather than an old one. The Asset
@@ -297,6 +311,8 @@ where assets are made.
 | "Blender 4.5 LTS is required"          | `BLENDER_BIN` or `PATH` leads to another version                   |
 | `UNEXPECTED_DIMENSIONS`                | Wrong size, unit or orientation, or the definition is outdated     |
 | `OUTDATED`                             | The generator changed. Generate the asset again                    |
+| `WRONG_SOCKET`, `WRONG_REST_POSE`      | The model does not follow its file in `blender/rigs`               |
+| `MISPLACED_NODE`, `ORIGIN_OUTSIDE`     | Wrong origin or orientation, or an outdated landmark               |
 | `MODIFIED_GLB`                         | The GLB was changed by something else. Generate or export it again |
 | "manifest.json does not match"         | `pnpm assets:manifest`                                             |
 | "belongs to no registered asset"       | Remove the file, or write its definition                           |

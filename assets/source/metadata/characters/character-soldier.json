@@ -1,0 +1,62 @@
+{
+  "id": "character-soldier",
+  "name": "Soldier",
+  "category": "characters",
+  "description": "A hoplite for the first quality gate. Helmet, shield and weapons hang on sockets.",
+  "generator": "characters/soldier",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.18,
+      "y": 1.803,
+      "z": 0.531
+    },
+    "placement": "ground",
+    "animations": ["idle", "walk", "melee-attack"],
+    "rig": "humanoid-v1",
+    "landmarks": [
+      {
+        "node": "socket_hand_r",
+        "at": {
+          "x": -0.52,
+          "y": 0.83,
+          "z": 0.03
+        }
+      },
+      {
+        "node": "cloak",
+        "at": {
+          "x": 0,
+          "y": 0.92,
+          "z": -0.1
+        }
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "socket": "socket_head",
+      "asset": "helmet-corinthian"
+    },
+    {
+      "socket": "socket_hand_r",
+      "asset": "weapon-bronze-xiphos"
+    },
+    {
+      "socket": "socket_hand_l",
+      "asset": "shield-round-bronze"
+    }
+  ],
+  "preview": {
+    "clip": "idle",
+    "seconds": 0
+  },
+  "review": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

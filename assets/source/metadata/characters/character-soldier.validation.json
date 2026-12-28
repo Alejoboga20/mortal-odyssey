@@ -1,0 +1,51 @@
+{
+  "asset": "character-soldier",
+  "glbSha256": "28ea96bfb1a309f742cc7d419d825fc57b842dd390d43c74c3d81b29c3a820f0",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 533036,
+  "measured": {
+    "vertexCount": 6961,
+    "triangleCount": 6884,
+    "meshCount": 14,
+    "materialCount": 6,
+    "dimensions": {
+      "x": 1.1751,
+      "y": 1.803,
+      "z": 0.5314
+    },
+    "textures": [],
+    "animations": [
+      {
+        "name": "idle",
+        "durationSeconds": 2.4
+      },
+      {
+        "name": "melee-attack",
+        "durationSeconds": 0.7
+      },
+      {
+        "name": "walk",
+        "durationSeconds": 0.8
+      }
+    ]
+  },
+  "equipped": {
+    "triangleCount": 9642,
+    "meshCount": 23
+  },
+  "triangleBudget": {
+    "measured": 9642,
+    "target": 7000,
+    "limit": 10000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

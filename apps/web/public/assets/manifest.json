@@ -46,6 +46,81 @@
       "issues": []
     },
     {
+      "id": "character-soldier",
+      "name": "Soldier",
+      "category": "characters",
+      "description": "A hoplite for the first quality gate. Helmet, shield and weapons hang on sockets.",
+      "format": "glb",
+      "runtimePath": "models/characters/character-soldier.glb",
+      "previewPath": "previews/characters/character-soldier.png",
+      "rig": "humanoid-v1",
+      "equipment": [
+        {
+          "socket": "socket_head",
+          "asset": "helmet-corinthian"
+        },
+        {
+          "socket": "socket_hand_r",
+          "asset": "weapon-bronze-xiphos"
+        },
+        {
+          "socket": "socket_hand_l",
+          "asset": "shield-round-bronze"
+        }
+      ],
+      "equipped": {
+        "triangleCount": 9642,
+        "meshCount": 23
+      },
+      "review": {
+        "reference": "GR-01",
+        "status": "pending"
+      },
+      "fileSizeBytes": 533036,
+      "sha256": "28ea96bfb1a309f742cc7d419d825fc57b842dd390d43c74c3d81b29c3a820f0",
+      "runtime": {
+        "vertexCount": 6961,
+        "triangleCount": 6884,
+        "meshCount": 14,
+        "materialCount": 6,
+        "dimensions": {
+          "x": 1.1751,
+          "y": 1.803,
+          "z": 0.5314
+        },
+        "textures": [],
+        "animations": [
+          {
+            "name": "idle",
+            "durationSeconds": 2.4
+          },
+          {
+            "name": "melee-attack",
+            "durationSeconds": 0.7
+          },
+          {
+            "name": "walk",
+            "durationSeconds": 0.8
+          }
+        ]
+      },
+      "source": {
+        "objectCount": 15,
+        "vertexCount": 3879,
+        "polygonCount": 3351,
+        "triangleCount": 6884,
+        "materialCount": 6
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "characters/soldier",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
       "id": "column-test",
       "name": "Column test",
       "category": "diagnostics",
@@ -120,6 +195,424 @@
         "author": "Mortal Odyssey project"
       },
       "generator": "diagnostics/geometry_test",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "helmet-corinthian",
+      "name": "Corinthian helmet",
+      "category": "armor",
+      "description": "Supports the soldier: a bronze helmet with a horsehair crest.",
+      "format": "glb",
+      "runtimePath": "models/armor/helmet-corinthian.glb",
+      "previewPath": "previews/armor/helmet-corinthian.png",
+      "iconPath": "icons/armor/helmet-corinthian.png",
+      "attachment": "socket_head",
+      "review": {
+        "reference": "GR-01",
+        "status": "pending"
+      },
+      "fileSizeBytes": 43616,
+      "sha256": "f0e7bad7f4bd0bb99ce53cf5bba399b307dc5212bf366406684271b162098c46",
+      "runtime": {
+        "vertexCount": 949,
+        "triangleCount": 1034,
+        "meshCount": 3,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.2998,
+          "y": 0.5827,
+          "z": 0.4426
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 3,
+        "vertexCount": 533,
+        "polygonCount": 536,
+        "triangleCount": 1034,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "armor/corinthian_helmet",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "item-amphora",
+      "name": "Amphora",
+      "category": "items",
+      "description": "A terracotta amphora with a painted band, as a prop and an inventory object.",
+      "format": "glb",
+      "runtimePath": "models/items/item-amphora.glb",
+      "previewPath": "previews/items/item-amphora.png",
+      "iconPath": "icons/items/item-amphora.png",
+      "review": {
+        "reference": "GR-08",
+        "status": "pending"
+      },
+      "fileSizeBytes": 26956,
+      "sha256": "7a548d7c33f3a9f41fb569c13902f963551c9a2bfc8427778f5fd9d1761b7a47",
+      "runtime": {
+        "vertexCount": 588,
+        "triangleCount": 600,
+        "meshCount": 2,
+        "materialCount": 2,
+        "dimensions": {
+          "x": 0.378,
+          "y": 0.622,
+          "z": 0.378
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 2,
+        "vertexCount": 348,
+        "polygonCount": 330,
+        "triangleCount": 600,
+        "materialCount": 2
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "items/amphora",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "shield-round-bronze",
+      "name": "Round bronze shield",
+      "category": "armor",
+      "description": "Supports the soldier: the hoplite's bowl-shaped shield.",
+      "format": "glb",
+      "runtimePath": "models/armor/shield-round-bronze.glb",
+      "previewPath": "previews/armor/shield-round-bronze.png",
+      "iconPath": "icons/armor/shield-round-bronze.png",
+      "attachment": "socket_hand_l",
+      "review": {
+        "reference": "GR-01",
+        "status": "pending"
+      },
+      "fileSizeBytes": 43244,
+      "sha256": "21ec3a7d33b6c1eac7a2131a9218452b51971aa179732767c6374d067c01db62",
+      "runtime": {
+        "vertexCount": 940,
+        "triangleCount": 1040,
+        "meshCount": 3,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.824,
+          "y": 0.824,
+          "z": 0.295
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 2,
+        "vertexCount": 532,
+        "polygonCount": 522,
+        "triangleCount": 1040,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "armor/round_shield",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "terrain-plains-001",
+      "name": "Plains, straight path",
+      "category": "terrain",
+      "description": "Dry grassland that a dirt path crosses from east to west.",
+      "format": "glb",
+      "runtimePath": "models/terrain/terrain-plains-001.glb",
+      "previewPath": "previews/terrain/terrain-plains-001.png",
+      "parameters": {
+        "seed": 7,
+        "path": [
+          0,
+          3
+        ]
+      },
+      "review": {
+        "reference": "GR-03",
+        "status": "pending"
+      },
+      "fileSizeBytes": 76332,
+      "sha256": "f09bc6ee9870ef6708e006b214c2763870151ca8b4a7b17d57532f7af6b9d055",
+      "runtime": {
+        "vertexCount": 1935,
+        "triangleCount": 645,
+        "meshCount": 3,
+        "materialCount": 1,
+        "dimensions": {
+          "x": 1.7334,
+          "y": 0.549,
+          "z": 2.0016
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 1935,
+        "polygonCount": 645,
+        "triangleCount": 645,
+        "materialCount": 1
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "terrain/plains",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "terrain-plains-002",
+      "name": "Plains, open",
+      "category": "terrain",
+      "description": "Dry grassland without a path.",
+      "format": "glb",
+      "runtimePath": "models/terrain/terrain-plains-002.glb",
+      "previewPath": "previews/terrain/terrain-plains-002.png",
+      "parameters": {
+        "seed": 3,
+        "path": []
+      },
+      "review": {
+        "reference": "GR-03",
+        "status": "pending"
+      },
+      "fileSizeBytes": 73704,
+      "sha256": "30789e7d360bfb82416acb66da3aee17e66cec95809ea2c3fdf4a92ea4ad84db",
+      "runtime": {
+        "vertexCount": 1866,
+        "triangleCount": 622,
+        "meshCount": 3,
+        "materialCount": 1,
+        "dimensions": {
+          "x": 1.7334,
+          "y": 0.5486,
+          "z": 2.0016
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 1866,
+        "polygonCount": 622,
+        "triangleCount": 622,
+        "materialCount": 1
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "terrain/plains",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "terrain-plains-003",
+      "name": "Plains, bent path",
+      "category": "terrain",
+      "description": "Dry grassland with a dirt path from the east to the north-west.",
+      "format": "glb",
+      "runtimePath": "models/terrain/terrain-plains-003.glb",
+      "previewPath": "previews/terrain/terrain-plains-003.png",
+      "parameters": {
+        "seed": 5,
+        "path": [
+          0,
+          2
+        ]
+      },
+      "review": {
+        "reference": "GR-03",
+        "status": "pending"
+      },
+      "fileSizeBytes": 75988,
+      "sha256": "7eb8a33396264bd387778fd98017c27c43fafa1c99df8cddb60f158b42cb43e3",
+      "runtime": {
+        "vertexCount": 1926,
+        "triangleCount": 642,
+        "meshCount": 3,
+        "materialCount": 1,
+        "dimensions": {
+          "x": 1.7334,
+          "y": 0.5418,
+          "z": 2.0016
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 1926,
+        "polygonCount": 642,
+        "triangleCount": 642,
+        "materialCount": 1
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "terrain/plains",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "terrain-plains-004",
+      "name": "Plains, open",
+      "category": "terrain",
+      "description": "Dry grassland without a path.",
+      "format": "glb",
+      "runtimePath": "models/terrain/terrain-plains-004.glb",
+      "previewPath": "previews/terrain/terrain-plains-004.png",
+      "parameters": {
+        "seed": 17,
+        "path": []
+      },
+      "review": {
+        "reference": "GR-03",
+        "status": "pending"
+      },
+      "fileSizeBytes": 74052,
+      "sha256": "691c03e9287ad4108a0062c08082a6a579492f8dd2435db53448c205d3f0f95d",
+      "runtime": {
+        "vertexCount": 1875,
+        "triangleCount": 625,
+        "meshCount": 3,
+        "materialCount": 1,
+        "dimensions": {
+          "x": 1.7334,
+          "y": 0.541,
+          "z": 2.0016
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 1875,
+        "polygonCount": 625,
+        "triangleCount": 625,
+        "materialCount": 1
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "terrain/plains",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "weapon-bronze-xiphos",
+      "name": "Bronze xiphos",
+      "category": "weapons",
+      "description": "A leaf-bladed Greek short sword.",
+      "format": "glb",
+      "runtimePath": "models/weapons/weapon-bronze-xiphos.glb",
+      "previewPath": "previews/weapons/weapon-bronze-xiphos.png",
+      "iconPath": "icons/weapons/weapon-bronze-xiphos.png",
+      "attachment": "socket_hand_r",
+      "review": {
+        "reference": "GR-07",
+        "status": "pending"
+      },
+      "fileSizeBytes": 41744,
+      "sha256": "5d3814d2882310acbba0a875fabc2f5df3f7e5d8abe022c57cafd7dd8e70f31c",
+      "runtime": {
+        "vertexCount": 954,
+        "triangleCount": 684,
+        "meshCount": 3,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.1795,
+          "y": 0.913,
+          "z": 0.064
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 373,
+        "polygonCount": 336,
+        "triangleCount": 684,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "weapons/bronze_xiphos",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "weapon-hoplite-spear",
+      "name": "Hoplite spear",
+      "category": "weapons",
+      "description": "Supports the soldier: shows that the primary weapon can be replaced.",
+      "format": "glb",
+      "runtimePath": "models/weapons/weapon-hoplite-spear.glb",
+      "previewPath": "previews/weapons/weapon-hoplite-spear.png",
+      "iconPath": "icons/weapons/weapon-hoplite-spear.png",
+      "attachment": "socket_hand_r",
+      "review": {
+        "reference": "GR-01",
+        "status": "pending"
+      },
+      "fileSizeBytes": 16324,
+      "sha256": "2a258ba854cfa9419f2c3dadcdb2d265afec286cdc709875735ca7ff44027c77",
+      "runtime": {
+        "vertexCount": 306,
+        "triangleCount": 338,
+        "meshCount": 3,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.08,
+          "y": 2.235,
+          "z": 0.043
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 185,
+        "polygonCount": 159,
+        "triangleCount": 338,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "weapons/hoplite_spear",
       "blenderVersion": "4.5.18 LTS",
       "issues": []
     }

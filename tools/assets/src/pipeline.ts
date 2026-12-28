@@ -5,8 +5,10 @@ import { assetSourceStatisticsSchema, type AssetIssue } from '@mortal-odyssey/co
 import { z } from 'zod';
 
 import {
+  equipmentFiles,
   generatorHash,
   hasErrors,
+  previewHash,
   readBuildRecord,
   validateGlb,
   writeBuildRecord,
@@ -15,10 +17,12 @@ import { runBlender, type BlenderJob, type PreviewView, type RunOptions } from '
 import type { BuildRecord, Definition } from './definitions.ts';
 import { AssetError } from './errors.ts';
 import { install, readIfExists, sha256, stripPngNotes, withStagingDirectory } from './files.ts';
+import { ICON_SIZE, iconProblem } from './png.ts';
 import { assetPaths, type Workspace } from './workspace.ts';
 
 const PREVIEW_RESOLUTION = 512;
 const PREVIEW_SAMPLES = 48;
+const ICON_SAMPLES = 96;
 
 const modelReportSchema = z.object({
   blenderVersion: z.string(),
@@ -41,7 +45,7 @@ export function buildModel(
   source: 'generator' | 'blend',
   options: RunOptions,
 ): Promise<ModelResult> {
-  const { id, generator } = definition;
+  const { id, generator, parameters } = definition;
   const paths = assetPaths(workspace, definition);
 
   return withStagingDirectory(async (staging) => {
@@ -51,7 +55,13 @@ export function buildModel(
     if (source === 'generator') {
       if (!generator)
         throw new AssetError(`${id} has no generator. Use "pnpm assets:export ${id}"`);
-      job = { command: 'generate', generator, blend: blendFile, glb: glbFile };
+      job = {
+        command: 'generate',
+        generator,
+        ...(parameters && { parameters }),
+        blend: blendFile,
+        glb: glbFile,
+      };
     } else {
       if (generator) {
         const message = `${id} comes from the generator "${generator}". Change that, not the .blend`;
@@ -73,9 +83,10 @@ export function buildModel(
     const previous = readBuildRecord(paths.buildRecord);
     const record: BuildRecord = {
       blenderVersion: report.blenderVersion,
-      ...(generator && { generatorSha256: generatorHash(workspace, generator) }),
+      ...(generator && { generatorSha256: generatorHash(workspace, generator, parameters) }),
       glbSha256: sha256(glb),
       ...(previous?.previewGlbSha256 && { previewGlbSha256: previous.previewGlbSha256 }),
+      ...(previous?.iconGlbSha256 && { iconGlbSha256: previous.iconGlbSha256 }),
       source: report.source,
     };
     const hasChanged =
@@ -96,7 +107,48 @@ export function buildModel(
 export function isPreviewCurrent(workspace: Workspace, definition: Definition): boolean {
   const paths = assetPaths(workspace, definition);
   const record = readBuildRecord(paths.buildRecord);
-  return existsSync(paths.preview) && record?.previewGlbSha256 === record?.glbSha256;
+  return (
+    existsSync(paths.preview) &&
+    record?.previewGlbSha256 === (record && previewHash(workspace, definition, record.glbSha256))
+  );
+}
+
+/** Whether the icon shows the current model, or none is wanted. */
+export function isIconCurrent(workspace: Workspace, definition: Definition): boolean {
+  if (!definition.icon) return true;
+  const paths = assetPaths(workspace, definition);
+  const record = readBuildRecord(paths.buildRecord);
+  return existsSync(paths.icon) && record?.iconGlbSha256 === record?.glbSha256;
+}
+
+/** Renders the inventory icon from the exported GLB. */
+export function renderIcon(
+  workspace: Workspace,
+  definition: Definition,
+  options: RunOptions,
+): Promise<string> {
+  const paths = assetPaths(workspace, definition);
+  const { id, icon } = definition;
+  if (!icon) throw new AssetError(`${id} asks for no icon in its definition`);
+  if (!existsSync(paths.glb)) throw new AssetError(`${id} has no GLB yet`);
+
+  return withStagingDirectory(async (staging) => {
+    const file = path.join(staging, 'icon.png');
+    const size = { resolution: ICON_SIZE, samples: ICON_SAMPLES };
+    await runBlender({ command: 'icon', glb: paths.glb, icon: file, ...icon, ...size }, options);
+    const png = stripPngNotes(readFileSync(file));
+    const problem = iconProblem(png);
+    if (problem) throw new AssetError(`The icon is unusable. ${problem}`);
+    mkdirSync(path.dirname(paths.icon), { recursive: true });
+    writeFileSync(paths.icon, png);
+    const record = readBuildRecord(paths.buildRecord);
+    if (record) {
+      const { source, ...rest } = record;
+      const iconGlbSha256 = sha256(readFileSync(paths.glb));
+      writeBuildRecord(paths.buildRecord, { ...rest, iconGlbSha256, source });
+    }
+    return paths.icon;
+  });
 }
 
 /**
@@ -121,6 +173,8 @@ export function renderPreviews(
         views: Object.fromEntries(staged),
         resolution: PREVIEW_RESOLUTION,
         samples: PREVIEW_SAMPLES,
+        equipment: equipmentFiles(workspace, definition),
+        ...definition.preview,
       },
       options,
     );
@@ -132,7 +186,8 @@ export function renderPreviews(
       const record = readBuildRecord(paths.buildRecord);
       if (isPublished && record) {
         const { source, ...rest } = record;
-        const previewGlbSha256 = sha256(readFileSync(paths.glb));
+        const glbSha256 = sha256(readFileSync(paths.glb));
+        const previewGlbSha256 = previewHash(workspace, definition, glbSha256);
         writeBuildRecord(paths.buildRecord, { ...rest, previewGlbSha256, source });
       }
       return target;

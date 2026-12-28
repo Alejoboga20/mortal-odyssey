@@ -1,0 +1,256 @@
+{
+  "id": "humanoid-v1",
+  "description": "Shared humanoid skeleton. Metres in Blender's axes: +Z up, front -Y, so the character's left is +X. For a bone, front is where its local Z points in the rest pose. For a socket, up and front are where the +Z and -Y of an attached item point. See docs/art-direction/ART_FOUNDATION.md. Any change needs a new version.",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "head": [0, 0, 0],
+      "tail": [0, 0, 0.2],
+      "front": [0, -1, 0],
+      "deform": false
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "head": [0, 0, 0.88],
+      "tail": [0, 0, 1.0],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "head": [0, 0, 1.0],
+      "tail": [0, 0, 1.14],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "head": [0, 0, 1.14],
+      "tail": [0, 0.01, 1.38],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "head": [0, 0.01, 1.38],
+      "tail": [0, 0, 1.47],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "head": [0, 0, 1.47],
+      "tail": [0, 0, 1.8],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "cloak_upper",
+      "parent": "chest",
+      "head": [0, 0.13, 1.32],
+      "tail": [0, 0.19, 0.92],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "cloak_lower",
+      "parent": "cloak_upper",
+      "head": [0, 0.19, 0.92],
+      "tail": [0, 0.25, 0.45],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "clavicle_l",
+      "parent": "chest",
+      "head": [0.04, 0.01, 1.345],
+      "tail": [0.205, 0.01, 1.335],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "upper_arm_l",
+      "parent": "clavicle_l",
+      "head": [0.205, 0.01, 1.335],
+      "tail": [0.3599, 0.012, 1.1138],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "lower_arm_l",
+      "parent": "upper_arm_l",
+      "head": [0.3599, 0.012, 1.1138],
+      "tail": [0.4774, -0.004, 0.9103],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "hand_l",
+      "parent": "lower_arm_l",
+      "head": [0.4774, -0.004, 0.9103],
+      "tail": [0.5473, -0.0082, 0.7891],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "clavicle_r",
+      "parent": "chest",
+      "head": [-0.04, 0.01, 1.345],
+      "tail": [-0.205, 0.01, 1.335],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "upper_arm_r",
+      "parent": "clavicle_r",
+      "head": [-0.205, 0.01, 1.335],
+      "tail": [-0.3599, 0.012, 1.1138],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "lower_arm_r",
+      "parent": "upper_arm_r",
+      "head": [-0.3599, 0.012, 1.1138],
+      "tail": [-0.4774, -0.004, 0.9103],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "hand_r",
+      "parent": "lower_arm_r",
+      "head": [-0.4774, -0.004, 0.9103],
+      "tail": [-0.5473, -0.0082, 0.7891],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "upper_leg_l",
+      "parent": "pelvis",
+      "head": [0.1, 0, 0.88],
+      "tail": [0.112, -0.01, 0.475],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "lower_leg_l",
+      "parent": "upper_leg_l",
+      "head": [0.112, -0.01, 0.475],
+      "tail": [0.118, 0.015, 0.09],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "foot_l",
+      "parent": "lower_leg_l",
+      "head": [0.118, 0.015, 0.09],
+      "tail": [0.128, -0.17, 0.025],
+      "front": [0, 0, 1],
+      "deform": true
+    },
+    {
+      "name": "upper_leg_r",
+      "parent": "pelvis",
+      "head": [-0.1, 0, 0.88],
+      "tail": [-0.112, -0.01, 0.475],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "lower_leg_r",
+      "parent": "upper_leg_r",
+      "head": [-0.112, -0.01, 0.475],
+      "tail": [-0.118, 0.015, 0.09],
+      "front": [0, -1, 0],
+      "deform": true
+    },
+    {
+      "name": "foot_r",
+      "parent": "lower_leg_r",
+      "head": [-0.118, 0.015, 0.09],
+      "tail": [-0.128, -0.17, 0.025],
+      "front": [0, 0, 1],
+      "deform": true
+    }
+  ],
+  "sockets": [
+    {
+      "name": "socket_hand_r",
+      "bone": "hand_r",
+      "position": [-0.5198, -0.0065, 0.8367],
+      "up": [0.014993, -0.99955, 0.025969],
+      "front": [-0.866025, 0.0, 0.5],
+      "purpose": "Primary weapon"
+    },
+    {
+      "name": "socket_hand_l",
+      "bone": "hand_l",
+      "position": [0.5198, -0.0065, 0.8367],
+      "up": [-0.014993, -0.99955, 0.025969],
+      "front": [0.866025, 0.0, 0.5],
+      "purpose": "Secondary weapon or shield"
+    },
+    {
+      "name": "socket_back",
+      "bone": "chest",
+      "position": [0, 0.17, 1.22],
+      "up": [0.0, 0.0, 1.0],
+      "front": [0.0, 1.0, 0.0],
+      "purpose": "Stowed weapon or accessory"
+    },
+    {
+      "name": "socket_head",
+      "bone": "head",
+      "position": [0, 0, 1.635],
+      "up": [0.0, 0.0, 1.0],
+      "front": [0.0, -1.0, 0.0],
+      "purpose": "Helmet"
+    },
+    {
+      "name": "socket_hip_l",
+      "bone": "pelvis",
+      "position": [0.17, 0, 0.95],
+      "up": [0.0, 0.0, 1.0],
+      "front": [1.0, 0.0, 0.0],
+      "purpose": "Tools or stowed items"
+    },
+    {
+      "name": "socket_hip_r",
+      "bone": "pelvis",
+      "position": [-0.17, 0, 0.95],
+      "up": [0.0, 0.0, 1.0],
+      "front": [-1.0, 0.0, 0.0],
+      "purpose": "Bags or accessories"
+    },
+    {
+      "name": "socket_fx_head",
+      "bone": "head",
+      "position": [0, 0, 2.05],
+      "up": [0.0, 0.0, 1.0],
+      "front": [0.0, -1.0, 0.0],
+      "purpose": "Status effects"
+    },
+    {
+      "name": "socket_fx_center",
+      "bone": "chest",
+      "position": [0, 0, 1.2],
+      "up": [0.0, 0.0, 1.0],
+      "front": [0.0, -1.0, 0.0],
+      "purpose": "Combat effects"
+    },
+    {
+      "name": "socket_fx_ground",
+      "bone": "root",
+      "position": [0, 0, 0],
+      "up": [0.0, 0.0, 1.0],
+      "front": [0.0, -1.0, 0.0],
+      "purpose": "Ground effects"
+    }
+  ]
+}

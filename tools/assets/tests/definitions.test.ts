@@ -10,7 +10,10 @@ describe('definitions', () => {
     register(workspace, triangle);
     register(workspace, { anything: true }, 'tests/triangle.build.json');
     expect(loadDefinitions(workspace)).toEqual([
-      { ...triangle, expected: { ...triangle.expected, tolerance: 0.01, animations: [] } },
+      {
+        ...triangle,
+        expected: { ...triangle.expected, tolerance: 0.01, landmarks: [], animations: [] },
+      },
     ]);
   });
 

@@ -1,0 +1,34 @@
+{
+  "asset": "item-amphora",
+  "glbSha256": "7a548d7c33f3a9f41fb569c13902f963551c9a2bfc8427778f5fd9d1761b7a47",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 26956,
+  "measured": {
+    "vertexCount": 588,
+    "triangleCount": 600,
+    "meshCount": 2,
+    "materialCount": 2,
+    "dimensions": {
+      "x": 0.378,
+      "y": 0.622,
+      "z": 0.378
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 600,
+    "target": 300,
+    "limit": 600,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-08",
+    "status": "pending"
+  }
+}

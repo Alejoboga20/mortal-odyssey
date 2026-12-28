@@ -7,6 +7,8 @@ export interface GlbInspection {
   issues: AssetIssue[];
   /** Null when the file cannot be loaded. */
   runtime: { statistics: AssetRuntimeStatistics; lowestPoint: number } | null;
+  /** As loaded by Three.js. Null together with `runtime`. */
+  model: Pick<GLTF, 'scene' | 'animations'> | null;
 }
 
 /** Parts of the glTF document that Three.js does not expose. */
@@ -25,7 +27,7 @@ export async function inspectGlb(glb: Uint8Array): Promise<GlbInspection> {
     report = await validateBytes(glb, { format: 'glb', writeTimestamp: false, maxIssues: 50 });
   } catch (error) {
     issues.push({ severity: 'error', code: 'INVALID_GLB', message: String(error) });
-    return { issues, runtime: null };
+    return { issues, runtime: null, model: null };
   }
   for (const { severity, code, message, pointer } of report.issues.messages) {
     if (severity > 1) continue;
@@ -41,7 +43,7 @@ export async function inspectGlb(glb: Uint8Array): Promise<GlbInspection> {
     gltf = await loadWithThree(glb);
   } catch (error) {
     issues.push({ severity: 'error', code: 'THREE_LOAD_FAILED', message: String(error) });
-    return { issues, runtime: null };
+    return { issues, runtime: null, model: null };
   }
 
   const document = gltf.parser.json as GltfDocument;
@@ -55,11 +57,13 @@ export async function inspectGlb(glb: Uint8Array): Promise<GlbInspection> {
     }
   }
 
+  // Skinned vertices follow their bones, which must be in place first.
+  gltf.scene.updateMatrixWorld(true);
   const counts = countGeometry(gltf.scene);
   const box = new Box3().setFromObject(gltf.scene, true);
   if (counts.triangleCount === 0 || box.isEmpty()) {
     issues.push({ severity: 'error', code: 'EMPTY_GEOMETRY', message: 'There are no triangles' });
-    return { issues, runtime: null };
+    return { issues, runtime: null, model: null };
   }
   const size = box.getSize(new Vector3());
   if (![...size.toArray(), box.min.y].every(Number.isFinite)) {
@@ -68,7 +72,7 @@ export async function inspectGlb(glb: Uint8Array): Promise<GlbInspection> {
       code: 'INVALID_NUMBERS',
       message: 'Positions or transforms contain values that are not finite',
     });
-    return { issues, runtime: null };
+    return { issues, runtime: null, model: null };
   }
 
   const imageInfo = (report.info.resources ?? []).filter(({ image }) => image);
@@ -93,6 +97,7 @@ export async function inspectGlb(glb: Uint8Array): Promise<GlbInspection> {
       },
       lowestPoint: round(box.min.y),
     },
+    model: gltf,
   };
 }
 

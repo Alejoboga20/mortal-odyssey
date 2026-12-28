@@ -48,9 +48,13 @@ export interface AssetPaths {
   readonly blend: string;
   readonly glb: string;
   readonly preview: string;
+  readonly icon: string;
+  /** What the last validation found, for assets that wait for a review. */
+  readonly validation: string;
   /** Relative to the manifest, with forward slashes. */
   readonly runtimePath: string;
   readonly previewPath: string;
+  readonly iconPath: string;
   readonly review: string;
 }
 
@@ -61,13 +65,17 @@ export function assetPaths(
 ): AssetPaths {
   const runtimePath = `models/${category}/${id}.glb`;
   const previewPath = `previews/${category}/${id}.png`;
+  const iconPath = `icons/${category}/${id}.png`;
   return {
     buildRecord: resolveInside(workspace.metadata, `${category}/${id}.build.json`),
     blend: resolveInside(workspace.sourceModels, `${category}/${id}.blend`),
     glb: resolveInside(workspace.publicAssets, runtimePath),
     preview: resolveInside(workspace.publicAssets, previewPath),
+    icon: resolveInside(workspace.publicAssets, iconPath),
+    validation: resolveInside(workspace.metadata, `${category}/${id}.validation.json`),
     runtimePath,
     previewPath,
+    iconPath,
     review: resolveInside(workspace.review, id),
   };
 }

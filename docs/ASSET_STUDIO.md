@@ -34,6 +34,8 @@ else. Values that were never measured are shown as "unknown" or "not loaded".
 - **Ground grid:** at height 0. The size of a cell adapts to the model and is shown.
 - **Axes:** X red, Y green, Z blue. The front of an asset faces +Z, the blue line.
 - **Wireframe:** the triangles that are really drawn.
+- **Default equipment**, for characters: hangs their items on the sockets. The geometry table leaves
+  them out; "Triangles with equipment" is the total.
 - **Rotate the model** and **Background**, to judge the silhouette and light or dark materials.
 
 Graphics quality and render scale come from the [display settings](DISPLAY_SYSTEM.md) on the start page.
@@ -86,7 +88,8 @@ instead of offered.
 
 ## Limitations
 
-- Lighting is neutral, and differs from Blender's previews and from any future game scene.
+- Lighting is neutral, with generated reflections for metal, and differs from Blender's previews and from
+  the [art review scene](art-direction/ART_FOUNDATION.md#review-scene).
 - Files are read again only on "Refresh".
 - Models with Draco, Meshopt or KTX2 compression cannot be loaded: no decoder is included.
 - The panels need a window about 1000 pixels wide. Hide them on smaller ones.

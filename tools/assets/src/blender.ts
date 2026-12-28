@@ -8,7 +8,13 @@ import { blenderEntryPoint } from './workspace.ts';
 
 export type BlenderJob =
   | { command: 'doctor'; glb: string }
-  | { command: 'generate'; generator: string; blend: string; glb: string }
+  | {
+      command: 'generate';
+      generator: string;
+      parameters?: Record<string, unknown>;
+      blend: string;
+      glb: string;
+    }
   | { command: 'export'; blend: string; glb: string }
   | {
       command: 'preview';
@@ -16,9 +22,21 @@ export type BlenderJob =
       views: Partial<Record<PreviewView, string>>;
       resolution: number;
       samples: number;
+      equipment?: { socket: string; glb: string }[];
+      clip?: string;
+      seconds?: number;
+    }
+  | {
+      command: 'icon';
+      glb: string;
+      icon: string;
+      direction: readonly number[];
+      roll: number;
+      resolution: number;
+      samples: number;
     };
 
-export const PREVIEW_VIEWS = ['perspective', 'front', 'side', 'rear'] as const;
+export const PREVIEW_VIEWS = ['perspective', 'front', 'side', 'rear', 'gameplay'] as const;
 export type PreviewView = (typeof PREVIEW_VIEWS)[number];
 
 const INSTALL_HELP = 'See "Blender" in docs/ASSET_PIPELINE.md.';

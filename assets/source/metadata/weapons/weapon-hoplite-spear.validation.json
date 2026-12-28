@@ -1,0 +1,34 @@
+{
+  "asset": "weapon-hoplite-spear",
+  "glbSha256": "2a258ba854cfa9419f2c3dadcdb2d265afec286cdc709875735ca7ff44027c77",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 16324,
+  "measured": {
+    "vertexCount": 306,
+    "triangleCount": 338,
+    "meshCount": 3,
+    "materialCount": 3,
+    "dimensions": {
+      "x": 0.08,
+      "y": 2.235,
+      "z": 0.043
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 338,
+    "target": 600,
+    "limit": 1000,
+    "isWithinTarget": true
+  },
+  "artisticReview": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

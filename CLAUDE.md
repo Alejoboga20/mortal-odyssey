@@ -63,6 +63,7 @@ Visual implementation must never silently modify authoritative gameplay rules.
 | `apps/server/src`                       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`                  |
 | `apps/web/src/features/board-rendering` | Draws board views of `game-core`. No rules                                      |
 | `apps/web/src/diagnostics/board`        | Board Sandbox: engine, dice, players and models together. Diagnostic rules only |
+| `apps/web/src/diagnostics/art-review`   | `/art-review`: candidates of the art quality gate in the real renderer          |
 | `packages/game-core`                    | Board engine, randomness, dice, future rules. Pure TypeScript                   |
 | `packages/game-content`                 | Future definitions. Data only                                                   |
 | `packages/contracts`                    | Every payload that crosses the network                                          |
@@ -75,7 +76,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
 [docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
-[docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) before creating or changing any 3D asset. Read
+[docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) and
+[docs/art-direction/ART_FOUNDATION.md](docs/art-direction/ART_FOUNDATION.md) before creating or changing any 3D asset. Read
 [docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters. Read
 [docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md) before resolving any check.
 

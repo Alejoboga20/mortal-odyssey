@@ -46,6 +46,7 @@ export default function DiagnosticsPage() {
         <PageLink to="/controllers">Controllers</PageLink>
         <PageLink to="/asset-studio">Asset Studio</PageLink>
         <PageLink to="/board-sandbox">Board Sandbox</PageLink>
+        <PageLink to="/art-review">Art review</PageLink>
       </header>
 
       <div className="flex gap-2">

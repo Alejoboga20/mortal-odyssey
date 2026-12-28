@@ -1,0 +1,28 @@
+{
+  "id": "terrain-plains-001",
+  "name": "Plains, straight path",
+  "category": "terrain",
+  "description": "Dry grassland that a dirt path crosses from east to west.",
+  "generator": "terrain/plains",
+  "parameters": {
+    "seed": 7,
+    "path": [0, 3]
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 0.548,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "review": {
+    "reference": "GR-03",
+    "status": "pending"
+  }
+}

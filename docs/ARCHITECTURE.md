@@ -64,8 +64,9 @@ applications resolve them. Delete it when a real export exists.
 - `ApplicationShell` hosts every page: a rendering surface, the interface over it, and an overlay with
   the full-screen control and notices. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md).
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
-  page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`) and the
-  [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`), the
+  [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) and the
+  [art review scene](art-direction/ART_FOUNDATION.md#review-scene) (`/art-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs

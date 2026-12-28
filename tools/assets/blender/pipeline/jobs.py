@@ -28,7 +28,7 @@ def generate(job):
         raise ValueError(f'Invalid generator "{job["generator"]}"')
     scene.reset()
     module = importlib.import_module("generators." + job["generator"].replace("/", "."))
-    module.build()
+    module.build(**job.get("parameters", {}))
     export.save_blend(job["blend"])
     _write_glb(job)
 
@@ -40,8 +40,13 @@ def export_blend(job):
 
 
 def render_preview(job):
-    preview.render(job["glb"], job["views"], job["resolution"], job["samples"])
+    preview.render(job)
     _report(job, {"views": list(job["views"])})
+
+
+def render_icon(job):
+    preview.render_icon(job)
+    _report(job, {"icon": job["icon"]})
 
 
 def doctor(job):
@@ -67,5 +72,6 @@ JOBS = {
     "generate": generate,
     "export": export_blend,
     "preview": render_preview,
+    "icon": render_icon,
     "doctor": doctor,
 }

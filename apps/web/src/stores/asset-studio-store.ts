@@ -35,6 +35,8 @@ interface ViewOptions {
   areAxesVisible: boolean;
   isWireframe: boolean;
   isRotating: boolean;
+  /** What a character carries by default. */
+  isEquipped: boolean;
   background: StudioBackground;
 }
 
@@ -84,6 +86,7 @@ export const useAssetStudioStore = create<AssetStudioState>()((set) => {
       areAxesVisible: false,
       isWireframe: false,
       isRotating: false,
+      isEquipped: true,
       background: 'dark',
     },
     playback: { clipName: null, status: 'playing', speed: 1, isLooping: true, restarts: 0 },
