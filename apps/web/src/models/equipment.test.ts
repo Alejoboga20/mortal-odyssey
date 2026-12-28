@@ -25,6 +25,7 @@ describe('attachToSocket', () => {
     expect(soldier.clips.map(({ name }) => name).toSorted()).toEqual([
       'idle',
       'melee-attack',
+      'melee-thrust',
       'walk',
     ]);
     const place = (object?: Object3D) => object?.getWorldPosition(new Vector3()) ?? new Vector3();

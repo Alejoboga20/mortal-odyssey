@@ -1,13 +1,13 @@
 {
   "asset": "character-soldier",
-  "glbSha256": "28ea96bfb1a309f742cc7d419d825fc57b842dd390d43c74c3d81b29c3a820f0",
+  "glbSha256": "e782a9c0e3b1a8bf317e01cb6d9cfc0c49f6ccd9b34a40f8552ea0f55d8ddf42",
   "tools": {
     "gltfValidator": "2.0.0-dev.3.10",
     "three": "188"
   },
   "technicalValidation": "passed",
   "issues": [],
-  "fileSizeBytes": 533036,
+  "fileSizeBytes": 549644,
   "measured": {
     "vertexCount": 6961,
     "triangleCount": 6884,
@@ -27,6 +27,10 @@
       {
         "name": "melee-attack",
         "durationSeconds": 0.7
+      },
+      {
+        "name": "melee-thrust",
+        "durationSeconds": 0.8
       },
       {
         "name": "walk",

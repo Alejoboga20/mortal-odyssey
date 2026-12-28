@@ -13,6 +13,16 @@ export const AMPHORA = 'item-amphora';
 export const PRIMARY_ITEMS = ['weapon-bronze-xiphos', 'weapon-hoplite-spear', 'none'] as const;
 export type PrimaryItem = (typeof PRIMARY_ITEMS)[number];
 
+export const CLIPS = ['idle', 'walk', 'melee-attack', 'melee-thrust'] as const;
+export type ClipName = (typeof CLIPS)[number];
+
+/** The attack that shows an item best. Presentation of this page, not a rule of the game. */
+export const ATTACKS: Readonly<Record<PrimaryItem, ClipName | null>> = {
+  'weapon-bronze-xiphos': 'melee-attack',
+  'weapon-hoplite-spear': 'melee-thrust',
+  none: null,
+};
+
 const OPEN = ['terrain-plains-002', 'terrain-plains-004'] as const;
 /** Edges that a path crosses, before turning the tile. As `parameters.path` in the registry. */
 export const TILE_PATHS: Readonly<Record<string, readonly number[]>> = {

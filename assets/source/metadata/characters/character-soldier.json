@@ -16,7 +16,7 @@
       "z": 0.531
     },
     "placement": "ground",
-    "animations": ["idle", "walk", "melee-attack"],
+    "animations": ["idle", "walk", "melee-attack", "melee-thrust"],
     "rig": "humanoid-v1",
     "landmarks": [
       {

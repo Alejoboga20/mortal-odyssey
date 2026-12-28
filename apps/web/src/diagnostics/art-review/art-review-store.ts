@@ -1,9 +1,6 @@
 import { create } from 'zustand';
 
-import type { PrimaryItem } from './review-layout.ts';
-
-export const CLIPS = ['idle', 'walk', 'melee-attack'] as const;
-export type ClipName = (typeof CLIPS)[number];
+import { ATTACKS, type ClipName, type PrimaryItem } from './review-layout.ts';
 
 export const FRAMINGS = ['board', 'soldier', 'amphora'] as const;
 export type Framing = (typeof FRAMINGS)[number];
@@ -29,7 +26,9 @@ interface ArtReviewState {
   framing: Framing;
   arePanelsOpen: boolean;
   sample: RenderSample | null;
-  update: (changes: Partial<Omit<ArtReviewState, 'update'>>) => void;
+  update: (changes: Partial<Omit<ArtReviewState, 'update' | 'hold'>>) => void;
+  /** Changes the item in the primary hand. An attack changes to the one of the new item. */
+  hold: (primary: PrimaryItem) => void;
 }
 
 /** Shared by the panel (DOM) and the scene (WebGL) of the art review. */
@@ -47,5 +46,12 @@ export const useArtReviewStore = create<ArtReviewState>()((set) => ({
   sample: null,
   update: (changes) => {
     set(changes);
+  },
+  hold: (primary) => {
+    set(({ clip }) => {
+      const attack = ATTACKS[primary];
+      const isAttacking = Object.values(ATTACKS).includes(clip);
+      return { primary, clip: attack && isAttacking ? attack : clip };
+    });
   },
 }));
