@@ -320,7 +320,20 @@ describe('records', () => {
   });
 
   it('never call technical validation an artistic approval', () => {
-    const reviews = definitions.flatMap(({ review }) => review ?? []);
-    expect(new Set(reviews.map(({ status }) => status))).toEqual(new Set(['pending']));
+    // What the product owner has approved. Add an asset only after an explicit decision.
+    const approved = [
+      'character-soldier',
+      'helmet-corinthian',
+      'item-amphora',
+      'shield-round-bronze',
+      'terrain-plains-001',
+      'terrain-plains-002',
+      'terrain-plains-003',
+      'terrain-plains-004',
+      'weapon-bronze-xiphos',
+      'weapon-hoplite-spear',
+    ];
+    const marked = definitions.filter(({ review }) => review?.status === 'approved');
+    expect(marked.map(({ id }) => id).toSorted()).toEqual(approved);
   });
 });

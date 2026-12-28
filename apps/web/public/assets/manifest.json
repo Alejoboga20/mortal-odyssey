@@ -74,7 +74,7 @@
       },
       "review": {
         "reference": "GR-01",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 549644,
       "sha256": "e782a9c0e3b1a8bf317e01cb6d9cfc0c49f6ccd9b34a40f8552ea0f55d8ddf42",
@@ -214,7 +214,7 @@
       "attachment": "socket_head",
       "review": {
         "reference": "GR-01",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 43616,
       "sha256": "f0e7bad7f4bd0bb99ce53cf5bba399b307dc5212bf366406684271b162098c46",
@@ -258,7 +258,7 @@
       "iconPath": "icons/items/item-amphora.png",
       "review": {
         "reference": "GR-08",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 26956,
       "sha256": "7a548d7c33f3a9f41fb569c13902f963551c9a2bfc8427778f5fd9d1761b7a47",
@@ -303,7 +303,7 @@
       "attachment": "socket_hand_l",
       "review": {
         "reference": "GR-01",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 43244,
       "sha256": "21ec3a7d33b6c1eac7a2131a9218452b51971aa179732767c6374d067c01db62",
@@ -353,7 +353,7 @@
       },
       "review": {
         "reference": "GR-03",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 76332,
       "sha256": "f09bc6ee9870ef6708e006b214c2763870151ca8b4a7b17d57532f7af6b9d055",
@@ -400,7 +400,7 @@
       },
       "review": {
         "reference": "GR-03",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 73704,
       "sha256": "30789e7d360bfb82416acb66da3aee17e66cec95809ea2c3fdf4a92ea4ad84db",
@@ -450,7 +450,7 @@
       },
       "review": {
         "reference": "GR-03",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 75988,
       "sha256": "7eb8a33396264bd387778fd98017c27c43fafa1c99df8cddb60f158b42cb43e3",
@@ -497,7 +497,7 @@
       },
       "review": {
         "reference": "GR-03",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 74052,
       "sha256": "691c03e9287ad4108a0062c08082a6a579492f8dd2435db53448c205d3f0f95d",
@@ -542,7 +542,7 @@
       "attachment": "socket_hand_r",
       "review": {
         "reference": "GR-07",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 41744,
       "sha256": "5d3814d2882310acbba0a875fabc2f5df3f7e5d8abe022c57cafd7dd8e70f31c",
@@ -587,7 +587,7 @@
       "attachment": "socket_hand_r",
       "review": {
         "reference": "GR-01",
-        "status": "pending"
+        "status": "approved"
       },
       "fileSizeBytes": 16324,
       "sha256": "2a258ba854cfa9419f2c3dadcdb2d265afec286cdc709875735ca7ff44027c77",

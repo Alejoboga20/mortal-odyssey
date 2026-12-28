@@ -1,6 +1,6 @@
 # Art foundation
 
-What all models share, and the four candidates of the first quality gate: GR-01 soldier, GR-03 plains
+What all models share, and the four references of the first quality gate: GR-01 soldier, GR-03 plains
 tile, GR-07 bronze xiphos and GR-08 amphora. The [Art Direction Document](ART_DIRECTION_DOCUMENT.md)
 decides how things look; this page explains how the repository makes and checks them. Commands and files
 of the pipeline are in [ASSET_PIPELINE.md](../ASSET_PIPELINE.md).
@@ -9,7 +9,9 @@ Bronze has three tones on the soldier, so that the parts read from the board cam
 redder cuirass with oxide painted into its grooves, and dark greaves. The blade is dark between bright
 edges, because pale metal disappears on dry grass.
 
-**Status:** every candidate is `pending`. Passing the checks is not artistic approval.
+**Status:** the product owner approved the first quality gate on 2026-12-28: the soldier with helmet,
+shield, xiphos and spear, the amphora and the four plains tiles. They are the benchmark for later assets. A new
+asset starts as `pending`: passing the checks is not artistic approval.
 
 ## Commands
 
