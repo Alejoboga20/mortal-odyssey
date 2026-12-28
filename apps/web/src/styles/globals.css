@@ -3,8 +3,8 @@
 @import 'shadcn/tailwind.css';
 
 /*
- * Neutral shadcn/ui defaults. This is not the game's visual identity, which is
- * undecided: see docs/ART_DIRECTION.md.
+ * Neutral shadcn/ui defaults, not the game's visual identity. The look of interfaces is undecided:
+ * docs/art-direction/ART_DIRECTION_DOCUMENT.md does not cover it.
  */
 
 @custom-variant dark (&:is(.dark *));

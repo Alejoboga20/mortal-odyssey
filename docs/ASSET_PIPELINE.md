@@ -2,7 +2,8 @@
 
 Turns Python scripts into 3D models that the browser can load, without opening Blender and without a
 desktop. It produces files; the game never needs Blender or Python. The three registered assets are
-technical tests, not game art, and nothing here defines a style: see [ART_DIRECTION.md](ART_DIRECTION.md).
+technical tests, not game art, and nothing here defines a style: see the
+[Art Direction Document](art-direction/ART_DIRECTION_DOCUMENT.md).
 
 ```mermaid
 flowchart LR

@@ -7,7 +7,8 @@ contains no rules: whether a tile can be reached, entered or seen is decided els
 
 ![Board Sandbox](images/board-integration-start.png)
 
-Everything visible is a technical placeholder, not the game's look: see [ART_DIRECTION.md](ART_DIRECTION.md).
+Everything visible is a technical placeholder, not the game's look: see the
+[Art Direction Document](art-direction/ART_DIRECTION_DOCUMENT.md).
 
 ## Board Sandbox
 

@@ -8,6 +8,7 @@ playwright-report
 test-results
 # Kept exactly as the product owner wrote it.
 docs/game-design/GAME_DESIGN_DOCUMENT.md
+docs/art-direction/ART_DIRECTION_DOCUMENT.md
 # Vendored from the shadcn/ui registry; kept as generated.
 apps/web/src/components/ui
 # Written by tools/assets.
