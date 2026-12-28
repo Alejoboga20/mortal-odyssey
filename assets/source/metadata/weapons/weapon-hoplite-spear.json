@@ -1,0 +1,39 @@
+{
+  "id": "weapon-hoplite-spear",
+  "name": "Hoplite spear",
+  "category": "weapons",
+  "description": "Supports the soldier: shows that the primary weapon can be replaced.",
+  "generator": "weapons/hoplite_spear",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.08,
+      "y": 2.235,
+      "z": 0.043
+    },
+    "placement": "grip",
+    "landmarks": [
+      {
+        "node": "shaft",
+        "at": {
+          "x": 0,
+          "y": 0.11,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "attachment": "socket_hand_r",
+  "icon": {
+    "direction": [0.35, -1, 0.25],
+    "roll": -45
+  },
+  "review": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

@@ -1,6 +1,7 @@
 import type { AssetDimensions, AssetMetadata } from '@mortal-odyssey/contracts';
 
 import type { ModelMetrics } from '../../models/measure-model.ts';
+import { assetUrl } from '../../services/asset-library.ts';
 import { useAssetStudioStore } from '../../stores/asset-studio-store.ts';
 import { StatusRow } from '../StatusRow.tsx';
 
@@ -18,7 +19,7 @@ const METRICS: [string, (metrics: ModelMetrics) => string][] = [
 ];
 
 export function AssetInformation({ asset }: { asset: AssetMetadata }) {
-  const { runtime, source, provenance, issues } = asset;
+  const { runtime, source, provenance, issues, review, equipped, iconPath } = asset;
   const textures = runtime?.textures.map(
     ({ name, width, height }) => `${name} (${width && height ? `${width} × ${height}` : UNKNOWN})`,
   );
@@ -30,6 +31,16 @@ export function AssetInformation({ asset }: { asset: AssetMetadata }) {
         {asset.description && (
           <p className="pr-10 text-sm text-muted-foreground">{asset.description}</p>
         )}
+        {iconPath && (
+          <img
+            className="my-2 size-24 rounded-lg border bg-muted"
+            alt={`Icon of ${asset.name}`}
+            src={`${assetUrl(iconPath)}?v=${asset.sha256}`}
+          />
+        )}
+        {review && (
+          <StatusRow label="Artistic review" value={`${review.status} (${review.reference})`} />
+        )}
         <StatusRow label="Identifier" value={asset.id} />
         <StatusRow label="Category" value={asset.category} />
         <StatusRow label="File size" value={formatBytes(asset.fileSizeBytes)} />
@@ -40,6 +51,11 @@ export function AssetInformation({ asset }: { asset: AssetMetadata }) {
             runtime ? runtime.animations.map(({ name }) => name).join(', ') || 'none' : UNKNOWN
           }
         />
+        {asset.rig && <StatusRow label="Rig" value={asset.rig} />}
+        {asset.attachment && <StatusRow label="Held by" value={asset.attachment} />}
+        {equipped && (
+          <StatusRow label="Triangles with equipment" value={String(equipped.triangleCount)} />
+        )}
         <StatusRow label="Blender" value={asset.blenderVersion ?? UNKNOWN} />
         <StatusRow label="Generator" value={asset.generator ?? 'none'} />
         <StatusRow label="Origin" value={provenance.origin} />

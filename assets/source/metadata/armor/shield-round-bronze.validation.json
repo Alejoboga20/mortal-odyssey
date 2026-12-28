@@ -1,0 +1,34 @@
+{
+  "asset": "shield-round-bronze",
+  "glbSha256": "21ec3a7d33b6c1eac7a2131a9218452b51971aa179732767c6374d067c01db62",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 43244,
+  "measured": {
+    "vertexCount": 940,
+    "triangleCount": 1040,
+    "meshCount": 3,
+    "materialCount": 3,
+    "dimensions": {
+      "x": 0.824,
+      "y": 0.824,
+      "z": 0.295
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 1040,
+    "target": 1000,
+    "limit": 1200,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

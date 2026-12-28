@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimationMixer, Box3, LoopOnce, LoopRepeat, Sphere, Vector3, type Group } from 'three';
 
 import { useGraphicsSettings } from '../../hooks/use-display.ts';
+import { attachToSocket } from '../../models/equipment.ts';
 import {
   isPlayable,
   loadModel,
@@ -17,6 +18,7 @@ import {
   useAssetStudioStore,
   type StudioBackground,
 } from '../../stores/asset-studio-store.ts';
+import { ReflectionEnvironment, TrueColors } from '../lighting/ReflectionEnvironment.tsx';
 import { SceneCanvas } from '../SceneCanvas.tsx';
 
 const FIELD_OF_VIEW = 30;
@@ -127,6 +129,7 @@ function Stage({ model }: { model: LoadedModel }) {
       <Lights radius={bounds.radius} />
       <CameraFraming bounds={bounds} />
       <Playback model={model} />
+      <Equipment model={model} />
       <group ref={turntable}>
         <primitive object={model.scene} />
       </group>
@@ -144,7 +147,9 @@ function Lights({ radius }: { radius: number }) {
   const reach = radius * 2;
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#8a8a8a', 1.6]} />
+      <TrueColors />
+      <ReflectionEnvironment intensity={0.6} />
+      <hemisphereLight args={['#ffffff', '#8a8a8a', 1.1]} />
       <directionalLight
         // Three.js never resizes an existing shadow map, so a new size needs a new light.
         key={shadowMapSize}
@@ -161,6 +166,43 @@ function Lights({ radius }: { radius: number }) {
       </directionalLight>
     </>
   );
+}
+
+/** Hangs the default equipment on the sockets of a character. The geometry table leaves it out. */
+function Equipment({ model }: { model: LoadedModel }) {
+  const isEquipped = useAssetStudioStore((state) => state.view.isEquipped);
+  useEffect(() => {
+    const state = useAssetStudioStore.getState();
+    const equipment = selectedAsset(state)?.equipment;
+    if (!isEquipped || !equipment || state.library.status !== 'ready') return;
+    const { assets } = state.library;
+    const controller = new AbortController();
+    const undo: (() => void)[] = [];
+    for (const { socket, asset: id } of equipment) {
+      const item = assets.find((each) => each.id === id);
+      if (!item) continue;
+      loadModel(assetUrl(item.runtimePath), controller.signal).then(
+        (loaded) => {
+          if (controller.signal.aborted) {
+            loaded.dispose();
+            return;
+          }
+          loaded.scene.traverse((object) => {
+            if (isMesh(object)) object.castShadow = object.receiveShadow = true;
+          });
+          undo.push(attachToSocket(model.scene, socket, loaded.scene), loaded.dispose);
+        },
+        (error: unknown) => {
+          if (!controller.signal.aborted) console.error(`Equipment "${id}" was left out`, error);
+        },
+      );
+    }
+    return () => {
+      controller.abort();
+      for (const each of undo) each();
+    };
+  }, [model, isEquipped]);
+  return null;
 }
 
 /** Frames the model when it appears and on request, whatever its size. */

@@ -1,0 +1,39 @@
+{
+  "id": "helmet-corinthian",
+  "name": "Corinthian helmet",
+  "category": "armor",
+  "description": "Supports the soldier: a bronze helmet with a horsehair crest.",
+  "generator": "armor/corinthian_helmet",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.3,
+      "y": 0.583,
+      "z": 0.45
+    },
+    "placement": "grip",
+    "landmarks": [
+      {
+        "node": "crest",
+        "at": {
+          "x": 0,
+          "y": 0.17,
+          "z": -0.03
+        }
+      }
+    ]
+  },
+  "attachment": "socket_head",
+  "icon": {
+    "direction": [0.75, -1, 0.3],
+    "roll": 0
+  },
+  "review": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

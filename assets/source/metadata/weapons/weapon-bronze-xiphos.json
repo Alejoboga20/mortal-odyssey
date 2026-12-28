@@ -1,0 +1,39 @@
+{
+  "id": "weapon-bronze-xiphos",
+  "name": "Bronze xiphos",
+  "category": "weapons",
+  "description": "A leaf-bladed Greek short sword.",
+  "generator": "weapons/bronze_xiphos",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.18,
+      "y": 0.913,
+      "z": 0.064
+    },
+    "placement": "grip",
+    "landmarks": [
+      {
+        "node": "blade",
+        "at": {
+          "x": 0,
+          "y": 0.443,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "attachment": "socket_hand_r",
+  "icon": {
+    "direction": [0.35, -1, 0.25],
+    "roll": -45
+  },
+  "review": {
+    "reference": "GR-07",
+    "status": "pending"
+  }
+}

@@ -64,6 +64,20 @@ export const assetProvenanceSchema = z.object({
 });
 export type AssetProvenance = z.infer<typeof assetProvenanceSchema>;
 
+/** As in the Art Direction Document, such as `socket_hand_r`. */
+export const socketNameSchema = z.string().regex(/^socket_[a-z]+(?:_[a-z]+)*$/);
+
+export const assetEquipmentSchema = z.object({ socket: socketNameSchema, asset: assetIdSchema });
+export type AssetEquipment = z.infer<typeof assetEquipmentSchema>;
+
+/** The decision of a person. Passing the technical validation never changes it. */
+export const assetReviewSchema = z.object({
+  /** Entry of the golden collection in the Art Direction Document, such as `GR-01`. */
+  reference: z.string().min(1),
+  status: z.enum(['pending', 'approved', 'rejected']),
+});
+export type AssetReview = z.infer<typeof assetReviewSchema>;
+
 export const assetIssueSchema = z.object({
   severity: z.enum(['error', 'warning']),
   code: z.string(),
@@ -81,6 +95,19 @@ export const assetMetadataSchema = z.object({
   runtimePath: publicPath('models', 'glb'),
   /** Relative to the manifest. Absent when there is no preview of the current model. */
   previewPath: publicPath('previews', 'png').optional(),
+  /** Relative to the manifest. A transparent picture for inventories. */
+  iconPath: publicPath('icons', 'png').optional(),
+  /** Version of the skeleton that the model was made for. */
+  rig: assetIdSchema.optional(),
+  /** Where the item belongs on a character. Its axes are those of the socket. */
+  attachment: socketNameSchema.optional(),
+  /** What a character carries by default. Shown by tools, not a gameplay rule. */
+  equipment: z.array(assetEquipmentSchema).optional(),
+  /** The model together with its default equipment. */
+  equipped: z.object({ triangleCount: count, meshCount: count }).optional(),
+  /** What the generator was given, such as a cosmetic seed. */
+  parameters: z.record(z.string(), z.unknown()).optional(),
+  review: assetReviewSchema.optional(),
   fileSizeBytes: count,
   sha256: z.string().regex(/^[0-9a-f]{64}$/),
   /** Absent when the file cannot be loaded. */

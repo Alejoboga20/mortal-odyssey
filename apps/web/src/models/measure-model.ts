@@ -27,6 +27,8 @@ export function measureModel(root: Object3D): ModelMetrics {
     triangleCount += (object.geometry.index?.count ?? vertices) / 3;
     for (const material of [object.material].flat()) materials.add(material);
   });
+  // Skinned vertices follow their bones, which must be in place first.
+  root.updateMatrixWorld(true);
   const { x, y, z } = new Box3().setFromObject(root, true).getSize(new Vector3());
   return {
     vertexCount,

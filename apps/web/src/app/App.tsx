@@ -17,6 +17,8 @@ const diagnostics = import.meta.env.DEV
       StudioSurface: lazy(() => import('../components/asset-studio/AssetStudioSurface.tsx')),
       BoardPage: lazy(() => import('../diagnostics/board/BoardSandboxPage.tsx')),
       BoardSurface: lazy(() => import('../diagnostics/board/BoardSandboxSurface.tsx')),
+      ArtPage: lazy(() => import('../diagnostics/art-review/ArtReviewPage.tsx')),
+      ArtSurface: lazy(() => import('../diagnostics/art-review/ArtReviewSurface.tsx')),
     }
   : null;
 
@@ -40,6 +42,16 @@ function currentScreen(pathname: string) {
       surface: (
         <Suspense fallback={null}>
           <diagnostics.BoardSurface />
+        </Suspense>
+      ),
+    };
+  }
+  if (diagnostics && pathname === '/art-review') {
+    return {
+      ui: <diagnostics.ArtPage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.ArtSurface />
         </Suspense>
       ),
     };

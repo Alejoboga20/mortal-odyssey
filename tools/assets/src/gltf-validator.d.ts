@@ -15,6 +15,8 @@ declare module 'gltf-validator' {
     };
   }
 
+  export function version(): string;
+
   export function validateBytes(
     data: Uint8Array,
     options: { format: 'glb'; writeTimestamp: boolean; maxIssues: number },

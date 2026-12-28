@@ -1,0 +1,28 @@
+{
+  "id": "terrain-plains-002",
+  "name": "Plains, open",
+  "category": "terrain",
+  "description": "Dry grassland without a path.",
+  "generator": "terrain/plains",
+  "parameters": {
+    "seed": 3,
+    "path": []
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 0.548,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "review": {
+    "reference": "GR-03",
+    "status": "pending"
+  }
+}

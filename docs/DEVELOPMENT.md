@@ -131,7 +131,7 @@ verify that, open the diagnostics page from a MacBook and check that:
 
 Full screen, installation and TVs have [their own checklist](DISPLAY_SYSTEM.md#manual-verification).
 
-`pnpm test:e2e:assets` does the same for the [Asset Studio](ASSET_STUDIO.md) and every 3D model. It starts
+`pnpm test:e2e:assets` does the same for the [Asset Studio](ASSET_STUDIO.md), the [art review scene](art-direction/ART_FOUNDATION.md#review-scene) and every 3D model. It starts
 only the frontend, on port 5274, and needs no database. `pnpm test:blender` is described in
 [ASSET_PIPELINE.md](ASSET_PIPELINE.md#tests).
 

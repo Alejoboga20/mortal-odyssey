@@ -1,0 +1,39 @@
+{
+  "id": "shield-round-bronze",
+  "name": "Round bronze shield",
+  "category": "armor",
+  "description": "Supports the soldier: the hoplite's bowl-shaped shield.",
+  "generator": "armor/round_shield",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.824,
+      "y": 0.824,
+      "z": 0.295
+    },
+    "placement": "grip",
+    "landmarks": [
+      {
+        "node": "shield",
+        "at": {
+          "x": 0.1,
+          "y": 0,
+          "z": 0.063
+        }
+      }
+    ]
+  },
+  "attachment": "socket_hand_l",
+  "icon": {
+    "direction": [0.45, -1, 0.3],
+    "roll": 0
+  },
+  "review": {
+    "reference": "GR-01",
+    "status": "pending"
+  }
+}

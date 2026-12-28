@@ -1,0 +1,28 @@
+{
+  "id": "item-amphora",
+  "name": "Amphora",
+  "category": "items",
+  "description": "A terracotta amphora with a painted band, as a prop and an inventory object.",
+  "generator": "items/amphora",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.372,
+      "y": 0.622,
+      "z": 0.372
+    },
+    "placement": "ground"
+  },
+  "icon": {
+    "direction": [0.3, -1, 0.45],
+    "roll": 0
+  },
+  "review": {
+    "reference": "GR-08",
+    "status": "pending"
+  }
+}
