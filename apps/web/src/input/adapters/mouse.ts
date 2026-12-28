@@ -1,5 +1,6 @@
 import type { Vector2 } from '../types.ts';
 import { isOnInteractiveElement } from './dom-target.ts';
+import { PressQueue } from './press-queue.ts';
 
 export type MouseButton = 'LEFT' | 'MIDDLE' | 'RIGHT';
 
@@ -20,8 +21,7 @@ const CENTER: Vector2 = { x: 0, y: 0 };
 
 /** Collects mouse events between updates. */
 export class MouseAdapter {
-  readonly #down = new Set<MouseButton>();
-  readonly #tapped = new Set<MouseButton>();
+  readonly #buttons = new PressQueue<MouseButton>();
   #pointer = CENTER;
   #scroll = { x: 0, y: 0 };
 
@@ -33,34 +33,31 @@ export class MouseAdapter {
     window.addEventListener('wheel', this.#onWheel, { signal, passive: true });
   }
 
-  /** Buttons down or clicked, and the wheel movement, since the last read. */
+  /** Buttons that are down, and the wheel movement since the last read. A click counts for one read. */
   read(): MouseState {
     const state = {
-      buttons: new Set([...this.#down, ...this.#tapped]),
+      buttons: this.#buttons.read(),
       pointer: this.#pointer,
       scroll: this.#scroll,
     };
-    this.#tapped.clear();
     this.#scroll = { x: 0, y: 0 };
     return state;
   }
 
   clear(): void {
-    this.#down.clear();
-    this.#tapped.clear();
+    this.#buttons.clear();
     this.#scroll = { x: 0, y: 0 };
   }
 
   readonly #onMouseDown = (event: MouseEvent) => {
     const button = BUTTONS[event.button];
     if (!button || event.defaultPrevented || isOnInteractiveElement(event)) return;
-    this.#down.add(button);
-    this.#tapped.add(button);
+    this.#buttons.press(button);
   };
 
   readonly #onMouseUp = (event: MouseEvent) => {
     const button = BUTTONS[event.button];
-    if (button) this.#down.delete(button);
+    if (button) this.#buttons.release(button);
   };
 
   readonly #onMouseMove = (event: MouseEvent) => {
@@ -69,14 +66,14 @@ export class MouseAdapter {
       y: 1 - (event.clientY / window.innerHeight) * 2,
     };
     // A release outside the window may never be reported.
-    for (const button of this.#down) {
-      if (!(event.buttons & BUTTON_BITS[button])) this.#down.delete(button);
+    for (const button of this.#buttons.down) {
+      if (!(event.buttons & BUTTON_BITS[button])) this.#buttons.release(button);
     }
   };
 
   /** While the browser's menu is open the release is not reported. */
   readonly #onContextMenu = (event: MouseEvent) => {
-    if (!event.defaultPrevented) this.#down.clear();
+    if (!event.defaultPrevented) this.#buttons.releaseAll();
   };
 
   readonly #onWheel = (event: WheelEvent) => {
