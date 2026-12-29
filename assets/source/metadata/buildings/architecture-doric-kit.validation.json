@@ -1,0 +1,34 @@
+{
+  "asset": "architecture-doric-kit",
+  "glbSha256": "23be8c6f71d9137a791234a77751904b35197377b6e5cffa59f0395a8517ed77",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 69280,
+  "measured": {
+    "vertexCount": 1656,
+    "triangleCount": 824,
+    "meshCount": 5,
+    "materialCount": 2,
+    "dimensions": {
+      "x": 6.9876,
+      "y": 3,
+      "z": 1.2
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 824,
+    "target": 2500,
+    "limit": 4000,
+    "isWithinTarget": true
+  },
+  "artisticReview": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

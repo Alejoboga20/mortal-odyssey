@@ -42,10 +42,11 @@ def _edge_light(mesh, low=32, high=62):
     return result
 
 
-def paint(*, reach, strength=0.75, tint=(0.75, 0.6, 0.5), ground=False, edges=0.0, above=0.0):
+def paint(*, reach, strength=0.75, tint=(0.75, 0.6, 0.5), ground=False, edges=0.0, above=0.0, only=None):
     """reach is the distance beyond which nothing darkens. strength 1 makes a fully enclosed
     vertex tint-coloured black. ground adds a floor at height 0. edges, from 0 to 1, uses up the
-    headroom of the materials on sharp edges. above darkens what faces down by that share."""
+    headroom of the materials on sharp edges. above darkens what faces down by that share. only names
+    the objects to paint; the others still cast shade on them."""
     bpy.context.view_layer.update()
     vertices, polygons = [], []
     targets = [obj for obj in scene.asset_objects() if obj.type == "MESH"]
@@ -60,7 +61,7 @@ def paint(*, reach, strength=0.75, tint=(0.75, 0.6, 0.5), ground=False, edges=0.
     tree = BVHTree.FromPolygons(vertices, polygons)
     directions = list(_directions())
 
-    for obj in targets:
+    for obj in targets if only is None else only:
         colors = obj.data.color_attributes.get(COLOR_LAYER)
         if colors is None:
             continue

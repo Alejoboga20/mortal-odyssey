@@ -1,0 +1,34 @@
+{
+  "asset": "building-temple-unfinished",
+  "glbSha256": "d260fcd57efd305aa9a92ee39146cfe0cf7b15b43f27bd85a079cec722e62f51",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 390252,
+  "measured": {
+    "vertexCount": 9854,
+    "triangleCount": 4984,
+    "meshCount": 6,
+    "materialCount": 3,
+    "dimensions": {
+      "x": 1.72,
+      "y": 1.415,
+      "z": 2.32
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 4984,
+    "target": 2500,
+    "limit": 8000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

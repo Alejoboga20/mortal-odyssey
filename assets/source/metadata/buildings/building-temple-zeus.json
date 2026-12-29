@@ -1,0 +1,49 @@
+{
+  "id": "building-temple-zeus",
+  "name": "Temple of Zeus",
+  "category": "buildings",
+  "description": "The shared temple with lightning, an eagle, gold and Aegean blue. Visual only.",
+  "generator": "buildings/temple",
+  "parameters": {
+    "ornament": "zeus"
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.72,
+      "y": 2.441,
+      "z": 2.32
+    },
+    "placement": "ground",
+    "landmarks": [
+      {
+        "node": "foundation",
+        "at": {
+          "x": 0,
+          "y": 0.15,
+          "z": 0
+        }
+      },
+      {
+        "node": "ornament-entrance",
+        "at": {
+          "x": 0,
+          "y": 0.45,
+          "z": 1.05
+        }
+      }
+    ]
+  },
+  "budgets": {
+    "maxTriangles": 8000,
+    "maxMaterials": 6
+  },
+  "review": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

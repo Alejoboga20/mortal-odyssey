@@ -323,6 +323,11 @@ describe('records', () => {
   it('never call technical validation an artistic approval', () => {
     // What the product owner has approved. Add an asset only after an explicit decision.
     const approved = [
+      'architecture-doric-kit',
+      'building-temple-ares',
+      'building-temple-base',
+      'building-temple-unfinished',
+      'building-temple-zeus',
       'character-philosopher',
       'character-philosopher-young',
       'character-soldier',

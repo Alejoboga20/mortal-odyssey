@@ -3,7 +3,7 @@
 What all models share, and the four references of the first quality gate: GR-01 soldier, GR-03 plains
 tile, GR-07 bronze xiphos and GR-08 amphora. The [Art Direction Document](ART_DIRECTION_DOCUMENT.md)
 decides how things look; this page explains how the repository makes and checks them. Commands and files
-of the pipeline are in [ASSET_PIPELINE.md](../ASSET_PIPELINE.md).
+of the pipeline are in [ASSET_PIPELINE.md](../ASSET_PIPELINE.md). Buildings are in [TEMPLE.md](TEMPLE.md), all approved (GR-05).
 
 Bronze has three tones on the soldier, so that the parts read from the board camera: a polished helmet, a
 redder cuirass with oxide painted into its grooves, and dark greaves. The blade is dark between bright

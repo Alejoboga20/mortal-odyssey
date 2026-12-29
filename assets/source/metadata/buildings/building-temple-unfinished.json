@@ -1,0 +1,40 @@
+{
+  "id": "building-temple-unfinished",
+  "name": "Temple under construction",
+  "category": "buildings",
+  "description": "Demonstrates that the components of the temple can show construction. It defines no stages of the game.",
+  "generator": "buildings/temple",
+  "parameters": {
+    "stage": "unfinished"
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.72,
+      "y": 1.415,
+      "z": 2.32
+    },
+    "placement": "ground",
+    "landmarks": [
+      {
+        "node": "foundation",
+        "at": {
+          "x": 0,
+          "y": 0.15,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "budgets": {
+    "maxTriangles": 8000
+  },
+  "review": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

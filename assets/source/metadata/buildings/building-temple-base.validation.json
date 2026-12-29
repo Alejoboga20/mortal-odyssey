@@ -1,0 +1,34 @@
+{
+  "asset": "building-temple-base",
+  "glbSha256": "32509ef65d6575f520ce00facf5905d16666bc2163ba0cce57339537f87776ed",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 514116,
+  "measured": {
+    "vertexCount": 12841,
+    "triangleCount": 6603,
+    "meshCount": 14,
+    "materialCount": 5,
+    "dimensions": {
+      "x": 1.72,
+      "y": 2.2645,
+      "z": 2.32
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 6603,
+    "target": 2500,
+    "limit": 8000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

@@ -110,4 +110,5 @@ docs                        Documentation
 - [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first approved assets
 - [Forest tiles](docs/art-direction/FOREST_TILES.md): woodland, olives and cypresses
 - [Philosopher](docs/art-direction/PHILOSOPHER.md): GR-02, its tome, clips and review page
+- [Temple](docs/art-direction/TEMPLE.md): GR-05, variants for Zeus and Ares, and architectural parts
 - [Instructions for AI agents](CLAUDE.md)
