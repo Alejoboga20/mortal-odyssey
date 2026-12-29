@@ -1,0 +1,39 @@
+{
+  "id": "weapon-philosophical-tome",
+  "name": "Philosophical tome",
+  "category": "weapons",
+  "description": "An oversized leather-bound tome with bronze fittings, held by a grip that continues its spine.",
+  "generator": "weapons/philosophical_tome",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.196,
+      "y": 0.74,
+      "z": 0.449
+    },
+    "placement": "grip",
+    "landmarks": [
+      {
+        "node": "pages",
+        "at": {
+          "x": 0,
+          "y": 0.36,
+          "z": 0.19
+        }
+      }
+    ]
+  },
+  "attachment": "socket_hand_r",
+  "icon": {
+    "direction": [1, -0.5, 0.35],
+    "roll": -16
+  },
+  "review": {
+    "reference": "GR-02",
+    "status": "approved"
+  }
+}

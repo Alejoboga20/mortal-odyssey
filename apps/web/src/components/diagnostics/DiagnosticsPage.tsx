@@ -48,6 +48,7 @@ export default function DiagnosticsPage() {
         <PageLink to="/board-sandbox">Board Sandbox</PageLink>
         <PageLink to="/art-review">Art review</PageLink>
         <PageLink to="/forest-review">Forest review</PageLink>
+        <PageLink to="/philosopher-review">Philosopher review</PageLink>
       </header>
 
       <div className="flex gap-2">

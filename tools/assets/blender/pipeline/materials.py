@@ -68,6 +68,7 @@ PRESETS = {
     "bronze-aged": ("#7A5434", 0.8, 0.5),
     "soldier-red": ("#98483D", 0.0, 0.9),
     "soldier-leather": ("#58483A", 0.0, 0.75),
+    "philosopher-blue": ("#627E94", 0.0, 0.9),
     "black-slip": ("#3A2A23", 0.0, 0.6),
     # Provisional: the document has no skin or hair swatches yet.
     "skin-olive": ("#C08D66", 0.0, 0.7),

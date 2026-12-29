@@ -323,6 +323,8 @@ describe('records', () => {
   it('never call technical validation an artistic approval', () => {
     // What the product owner has approved. Add an asset only after an explicit decision.
     const approved = [
+      'character-philosopher',
+      'character-philosopher-young',
       'character-soldier',
       'helmet-corinthian',
       'item-amphora',
@@ -339,6 +341,7 @@ describe('records', () => {
       'terrain-plains-004',
       'weapon-bronze-xiphos',
       'weapon-hoplite-spear',
+      'weapon-philosophical-tome',
     ];
     const marked = definitions.filter(({ review }) => review?.status === 'approved');
     expect(marked.map(({ id }) => id).toSorted()).toEqual(approved);

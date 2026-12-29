@@ -1,0 +1,60 @@
+{
+  "id": "character-philosopher-young",
+  "name": "Young philosopher",
+  "category": "characters",
+  "description": "The same generator with other parameters: fabrics exchanged, brown hair, short beard.",
+  "generator": "characters/philosopher",
+  "parameters": {
+    "robe": "philosopher-blue",
+    "cloak": "linen",
+    "hair": "brown",
+    "style": "short"
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.175,
+      "y": 1.8,
+      "z": 0.541
+    },
+    "placement": "ground",
+    "animations": ["idle", "walk", "melee-attack", "melee-thrust", "melee-tome", "idle-ponder"],
+    "rig": "humanoid-v1",
+    "landmarks": [
+      {
+        "node": "socket_hand_r",
+        "at": {
+          "x": -0.52,
+          "y": 0.83,
+          "z": 0.03
+        }
+      },
+      {
+        "node": "himation",
+        "at": {
+          "x": 0,
+          "y": 0.93,
+          "z": -0.04
+        }
+      }
+    ]
+  },
+  "equipment": [
+    {
+      "socket": "socket_hand_r",
+      "asset": "weapon-philosophical-tome"
+    }
+  ],
+  "preview": {
+    "clip": "idle",
+    "seconds": 0
+  },
+  "review": {
+    "reference": "GR-02",
+    "status": "approved"
+  }
+}

@@ -46,6 +46,170 @@
       "issues": []
     },
     {
+      "id": "character-philosopher",
+      "name": "Philosopher",
+      "category": "characters",
+      "description": "Bald and bearded, in a linen chiton and a blue himation. Argues with a tome.",
+      "format": "glb",
+      "runtimePath": "models/characters/character-philosopher.glb",
+      "previewPath": "previews/characters/character-philosopher.png",
+      "rig": "humanoid-v1",
+      "equipment": [
+        {
+          "socket": "socket_hand_r",
+          "asset": "weapon-philosophical-tome"
+        }
+      ],
+      "equipped": {
+        "triangleCount": 9099,
+        "meshCount": 17
+      },
+      "review": {
+        "reference": "GR-02",
+        "status": "approved"
+      },
+      "fileSizeBytes": 683472,
+      "sha256": "1e5900d00c5f8879fed42d4ed79b1e4585afbe9838a0ff3225c75b138e1a123f",
+      "runtime": {
+        "vertexCount": 8089,
+        "triangleCount": 8109,
+        "meshCount": 12,
+        "materialCount": 5,
+        "dimensions": {
+          "x": 1.1751,
+          "y": 1.8,
+          "z": 0.5412
+        },
+        "textures": [],
+        "animations": [
+          {
+            "name": "idle",
+            "durationSeconds": 2.4
+          },
+          {
+            "name": "idle-ponder",
+            "durationSeconds": 4.8
+          },
+          {
+            "name": "melee-attack",
+            "durationSeconds": 0.7
+          },
+          {
+            "name": "melee-thrust",
+            "durationSeconds": 0.8
+          },
+          {
+            "name": "melee-tome",
+            "durationSeconds": 0.9
+          },
+          {
+            "name": "walk",
+            "durationSeconds": 0.8
+          }
+        ]
+      },
+      "source": {
+        "objectCount": 15,
+        "vertexCount": 4585,
+        "polygonCount": 3975,
+        "triangleCount": 8109,
+        "materialCount": 5
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "characters/philosopher",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "character-philosopher-young",
+      "name": "Young philosopher",
+      "category": "characters",
+      "description": "The same generator with other parameters: fabrics exchanged, brown hair, short beard.",
+      "format": "glb",
+      "runtimePath": "models/characters/character-philosopher-young.glb",
+      "previewPath": "previews/characters/character-philosopher-young.png",
+      "rig": "humanoid-v1",
+      "equipment": [
+        {
+          "socket": "socket_hand_r",
+          "asset": "weapon-philosophical-tome"
+        }
+      ],
+      "equipped": {
+        "triangleCount": 8219,
+        "meshCount": 16
+      },
+      "parameters": {
+        "robe": "philosopher-blue",
+        "cloak": "linen",
+        "hair": "brown",
+        "style": "short"
+      },
+      "review": {
+        "reference": "GR-02",
+        "status": "approved"
+      },
+      "fileSizeBytes": 598752,
+      "sha256": "681130254000aa01f496e8466b3a934a77498309da66b3dca3917fe25a755575",
+      "runtime": {
+        "vertexCount": 6689,
+        "triangleCount": 7229,
+        "meshCount": 11,
+        "materialCount": 5,
+        "dimensions": {
+          "x": 1.1751,
+          "y": 1.803,
+          "z": 0.5412
+        },
+        "textures": [],
+        "animations": [
+          {
+            "name": "idle",
+            "durationSeconds": 2.4
+          },
+          {
+            "name": "idle-ponder",
+            "durationSeconds": 4.8
+          },
+          {
+            "name": "melee-attack",
+            "durationSeconds": 0.7
+          },
+          {
+            "name": "melee-thrust",
+            "durationSeconds": 0.8
+          },
+          {
+            "name": "melee-tome",
+            "durationSeconds": 0.9
+          },
+          {
+            "name": "walk",
+            "durationSeconds": 0.8
+          }
+        ]
+      },
+      "source": {
+        "objectCount": 15,
+        "vertexCount": 4071,
+        "polygonCount": 3528,
+        "triangleCount": 7229,
+        "materialCount": 5
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "characters/philosopher",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
       "id": "character-soldier",
       "name": "Soldier",
       "category": "characters",
@@ -993,6 +1157,51 @@
         "author": "Mortal Odyssey project"
       },
       "generator": "weapons/hoplite_spear",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "weapon-philosophical-tome",
+      "name": "Philosophical tome",
+      "category": "weapons",
+      "description": "An oversized leather-bound tome with bronze fittings, held by a grip that continues its spine.",
+      "format": "glb",
+      "runtimePath": "models/weapons/weapon-philosophical-tome.glb",
+      "previewPath": "previews/weapons/weapon-philosophical-tome.png",
+      "iconPath": "icons/weapons/weapon-philosophical-tome.png",
+      "attachment": "socket_hand_r",
+      "review": {
+        "reference": "GR-02",
+        "status": "approved"
+      },
+      "fileSizeBytes": 64616,
+      "sha256": "e1f9a37c4099c0e74c45285170008b6cb43da09ee64f633d4d85cdb1db7268d3",
+      "runtime": {
+        "vertexCount": 1498,
+        "triangleCount": 990,
+        "meshCount": 5,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.196,
+          "y": 0.7402,
+          "z": 0.4486
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 605,
+        "polygonCount": 479,
+        "triangleCount": 990,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "weapons/philosophical_tome",
       "blenderVersion": "4.5.18 LTS",
       "issues": []
     }
