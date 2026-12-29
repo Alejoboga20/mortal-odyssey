@@ -1,0 +1,35 @@
+{
+  "id": "terrain-forest-004",
+  "name": "Forest, cypress stand",
+  "category": "terrain",
+  "description": "Open woodland without a path: a stand of cypresses with one olive, and a single olive apart.",
+  "generator": "terrain/forest",
+  "parameters": {
+    "seed": 23,
+    "path": [],
+    "groves": [
+      [120, ["cypress", "cypress", "olive", "cypress"]],
+      [330, ["olive"]]
+    ]
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 1.442,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "budgets": {
+    "maxTriangles": 2600
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

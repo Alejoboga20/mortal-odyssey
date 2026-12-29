@@ -66,7 +66,8 @@ applications resolve them. Delete it when a real export exists.
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
   page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`), the
   [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) and the
-  [art review scene](art-direction/ART_FOUNDATION.md#review-scene) (`/art-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  [art review scene](art-direction/ART_FOUNDATION.md#review-scene) (`/art-review`) and the
+  [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs

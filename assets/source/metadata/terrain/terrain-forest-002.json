@@ -1,0 +1,36 @@
+{
+  "id": "terrain-forest-002",
+  "name": "Forest, olive grove",
+  "category": "terrain",
+  "description": "Open woodland without a path: an olive grove, and a pair of cypresses across a clearing.",
+  "generator": "terrain/forest",
+  "parameters": {
+    "seed": 4,
+    "path": [],
+    "groves": [
+      [60, ["olive", "olive", "cypress"]],
+      [200, ["olive"]],
+      [290, ["cypress", "cypress"]]
+    ]
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 1.41,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "budgets": {
+    "maxTriangles": 2600
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

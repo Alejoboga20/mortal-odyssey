@@ -1,0 +1,13 @@
+{
+  "blenderVersion": "4.5.18 LTS",
+  "generatorSha256": "9437bbe5831d78566f85250f3ba5ed08c2c1dd7d8f35c8489f30ca7286ba641f",
+  "glbSha256": "94e9470fabc3419c9bd20e08b16267d13e60fd37a801cdd1600cc23ff633c4fd",
+  "previewGlbSha256": "94e9470fabc3419c9bd20e08b16267d13e60fd37a801cdd1600cc23ff633c4fd",
+  "source": {
+    "objectCount": 5,
+    "vertexCount": 7545,
+    "polygonCount": 2515,
+    "triangleCount": 2515,
+    "materialCount": 1
+  }
+}

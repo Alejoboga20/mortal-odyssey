@@ -108,4 +108,5 @@ docs                        Documentation
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction document](docs/art-direction/ART_DIRECTION_DOCUMENT.md), the source of truth for visuals and assets
 - [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first approved assets
+- [Forest tiles](docs/art-direction/FOREST_TILES.md): woodland, olives and cypresses
 - [Instructions for AI agents](CLAUDE.md)

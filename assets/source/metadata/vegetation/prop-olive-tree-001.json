@@ -1,0 +1,29 @@
+{
+  "id": "prop-olive-tree-001",
+  "name": "Olive tree",
+  "category": "vegetation",
+  "description": "A gnarled olive with silvery leaves, at the size of the exploration board.",
+  "generator": "vegetation/olive_tree",
+  "parameters": {
+    "seed": 8,
+    "height": 0.7,
+    "spread": 0.215
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.461,
+      "y": 0.679,
+      "z": 0.546
+    },
+    "placement": "ground"
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

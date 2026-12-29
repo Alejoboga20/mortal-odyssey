@@ -1,0 +1,34 @@
+{
+  "asset": "prop-cypress-tree-001",
+  "glbSha256": "a7eb68f50d593b0d6e978616e264bd7b335b832297e9090557810b4d9fb6ba44",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 15640,
+  "measured": {
+    "vertexCount": 381,
+    "triangleCount": 127,
+    "meshCount": 1,
+    "materialCount": 1,
+    "dimensions": {
+      "x": 0.2011,
+      "y": 1,
+      "z": 0.1931
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 127,
+    "target": 500,
+    "limit": 800,
+    "isWithinTarget": true
+  },
+  "artisticReview": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

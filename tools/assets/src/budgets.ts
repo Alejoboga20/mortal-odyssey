@@ -18,4 +18,6 @@ export const CATEGORY_BUDGETS: Readonly<Record<string, Budget>> = {
   items: { triangles: { target: 300, limit: 600 }, materials: 2 },
   // Surface, base and decoration together: a base of 300 and three rocks or bushes of 150.
   terrain: { triangles: { target: 600, limit: 750 }, materials: 2 },
+  // The rows "Tree" and "Vegetation".
+  vegetation: { triangles: { target: 500, limit: 800 }, materials: 2 },
 };
