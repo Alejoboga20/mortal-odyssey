@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { displaySystem, useDisplayPreferences } from '../display/index.ts';
 import { inputSystem, LOCAL_PLAYER_SLOTS } from '../input/index.ts';
@@ -19,6 +19,13 @@ vi.mock(import('../services/realtime.ts'), async (importOriginal) => ({
 let input: ReturnType<typeof installFakeInput>;
 let display: ReturnType<typeof installFakeDisplay>;
 
+// The first import of a page compiles everything it uses, which can take longer than a query waits.
+beforeAll(async () => {
+  await Promise.all([
+    import('../components/controllers/ControllersPage.tsx'),
+    import('../components/diagnostics/DiagnosticsPage.tsx'),
+  ]);
+}, 60_000);
 beforeEach(() => {
   input = installFakeInput();
   display = installFakeDisplay();
