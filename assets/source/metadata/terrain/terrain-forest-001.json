@@ -1,0 +1,36 @@
+{
+  "id": "terrain-forest-001",
+  "name": "Forest, straight path",
+  "category": "terrain",
+  "description": "Olives and cypresses on both sides of a dirt path from east to west.",
+  "generator": "terrain/forest",
+  "parameters": {
+    "seed": 11,
+    "path": [0, 3],
+    "groves": [
+      [90, ["olive", "cypress", "cypress"]],
+      [330, ["olive", "cypress"]],
+      [215, ["olive"]]
+    ]
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 1.389,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "budgets": {
+    "maxTriangles": 2600
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

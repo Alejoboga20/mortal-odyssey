@@ -177,7 +177,8 @@ describe('terrain tiles', () => {
         );
       }
     }
-    expect(paths).toBe(4);
+    // Two of the plains and two of the forest, with two ends each.
+    expect(paths).toBe(8);
   });
 
   it('keep surface and base within the budget of a tile, and decoration inside', async () => {
@@ -325,7 +326,13 @@ describe('records', () => {
       'character-soldier',
       'helmet-corinthian',
       'item-amphora',
+      'prop-cypress-tree-001',
+      'prop-olive-tree-001',
       'shield-round-bronze',
+      'terrain-forest-001',
+      'terrain-forest-002',
+      'terrain-forest-003',
+      'terrain-forest-004',
       'terrain-plains-001',
       'terrain-plains-002',
       'terrain-plains-003',

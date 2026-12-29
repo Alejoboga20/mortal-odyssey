@@ -1,0 +1,36 @@
+{
+  "id": "terrain-forest-003",
+  "name": "Forest, bent path",
+  "category": "terrain",
+  "description": "Olives and cypresses around a dirt path from the east to the north-west.",
+  "generator": "terrain/forest",
+  "parameters": {
+    "seed": 9,
+    "path": [0, 2],
+    "groves": [
+      [240, ["olive", "cypress", "olive"]],
+      [60, ["cypress", "cypress"]],
+      [180, ["olive"]]
+    ]
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.732,
+      "y": 1.42,
+      "z": 2
+    },
+    "placement": "surface"
+  },
+  "budgets": {
+    "maxTriangles": 2600
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

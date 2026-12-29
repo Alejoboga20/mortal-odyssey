@@ -1,0 +1,29 @@
+{
+  "id": "prop-cypress-tree-001",
+  "name": "Cypress",
+  "category": "vegetation",
+  "description": "A slender dark cypress, at the size of the exploration board.",
+  "generator": "vegetation/cypress_tree",
+  "parameters": {
+    "seed": 2,
+    "height": 1.0,
+    "girth": 0.09
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 0.201,
+      "y": 1.0,
+      "z": 0.193
+    },
+    "placement": "ground"
+  },
+  "review": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}

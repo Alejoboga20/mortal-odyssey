@@ -153,7 +153,8 @@ Edges count from 0 in the east, counter-clockwise seen from above, as `HEX_DIREC
 - Decoration stays 0.56 from the middle, where tokens stand, and inside the edge.
 - The seed is cosmetic. It has nothing to do with the game's random numbers.
 
-Each tile has the nodes `surface`, `base` and `decorations`.
+Each tile has the nodes `surface`, `base` and `decorations`. Forest tiles build on this one: see
+[FOREST_TILES.md](FOREST_TILES.md).
 
 ## Definitions
 

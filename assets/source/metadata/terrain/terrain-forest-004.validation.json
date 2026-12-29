@@ -1,0 +1,34 @@
+{
+  "asset": "terrain-forest-004",
+  "glbSha256": "d73970c702e73fd318acfcf110d2baa54df0109cfb10bbd4b233a32517bff741",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 220328,
+  "measured": {
+    "vertexCount": 5703,
+    "triangleCount": 1901,
+    "meshCount": 4,
+    "materialCount": 1,
+    "dimensions": {
+      "x": 1.7334,
+      "y": 1.4417,
+      "z": 2.0016
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 1901,
+    "target": 600,
+    "limit": 2600,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-04",
+    "status": "approved"
+  }
+}
