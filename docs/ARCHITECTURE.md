@@ -65,11 +65,12 @@ applications resolve them. Delete it when a real export exists.
   the full-screen control and notices. See [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md).
 - `App` lazily loads `/controllers`, which checks controllers, in every build, and the diagnostics
   page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`), the
-  [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) and the
+  [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`), the
   [art review scene](art-direction/ART_FOUNDATION.md#review-scene) (`/art-review`), the
   [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`), the
-  [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`) and the
-  [temple review](art-direction/TEMPLE.md) (`/temple-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`), the
+  [temple review](art-direction/TEMPLE.md) (`/temple-review`) and the
+  [creature review](art-direction/GR-06-MINOTAUR.md) (`/creature-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs

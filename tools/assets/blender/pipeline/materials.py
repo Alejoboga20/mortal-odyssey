@@ -62,6 +62,9 @@ PRESETS = {
     "aegean": ("#427F98", 0.0, 0.6),
     "turquoise": ("#72B2AC", 0.0, 0.5),
     "mythic-purple": ("#79658E", 0.0, 0.7),
+    # Creatures, provisional: leather with more red, and limestone with more yellow.
+    "minotaur-hide": ("#9A6B4E", 0.0, 0.8),
+    "horn-ivory": ("#D9C6A0", 0.0, 0.55),
     # Named derivations. The document gives the soldier's accents in section 02.
     # Ground and polished: blades. Older and darker: rims, fittings, greaves.
     "bronze-polished": ("#D8BC8C", 0.8, 0.35),

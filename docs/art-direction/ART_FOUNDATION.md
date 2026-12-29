@@ -13,6 +13,8 @@ edges, because pale metal disappears on dry grass.
 shield, xiphos and spear, the amphora and the four plains tiles. They are the benchmark for later assets. A new
 asset starts as `pending`: passing the checks is not artistic approval.
 
+The first creature has its own page: [GR-06, the Minotaur](GR-06-MINOTAUR.md).
+
 ## Commands
 
 ```bash

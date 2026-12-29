@@ -1,0 +1,34 @@
+{
+  "asset": "weapon-minotaur-axe",
+  "glbSha256": "2e7c320ef345a1d382a9443b5196939b261e59fa6d79140e7c350760e7d30c2c",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 54140,
+  "measured": {
+    "vertexCount": 1249,
+    "triangleCount": 982,
+    "meshCount": 3,
+    "materialCount": 3,
+    "dimensions": {
+      "x": 0.86,
+      "y": 2.16,
+      "z": 0.164
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 982,
+    "target": 600,
+    "limit": 1000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-06",
+    "status": "approved"
+  }
+}

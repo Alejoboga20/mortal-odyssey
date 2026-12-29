@@ -50,6 +50,7 @@ export default function DiagnosticsPage() {
         <PageLink to="/forest-review">Forest review</PageLink>
         <PageLink to="/philosopher-review">Philosopher review</PageLink>
         <PageLink to="/temple-review">Temple review</PageLink>
+        <PageLink to="/creature-review">Creature review</PageLink>
       </header>
 
       <div className="flex gap-2">
