@@ -29,6 +29,10 @@ const diagnostics = import.meta.env.DEV
       ),
       TemplePage: lazy(() => import('../diagnostics/temple-review/TempleReviewPage.tsx')),
       TempleSurface: lazy(() => import('../diagnostics/temple-review/TempleReviewSurface.tsx')),
+      CreaturePage: lazy(() => import('../diagnostics/creature-review/CreatureReviewPage.tsx')),
+      CreatureSurface: lazy(
+        () => import('../diagnostics/creature-review/CreatureReviewSurface.tsx'),
+      ),
     }
   : null;
 
@@ -52,6 +56,16 @@ function currentScreen(pathname: string) {
       surface: (
         <Suspense fallback={null}>
           <diagnostics.BoardSurface />
+        </Suspense>
+      ),
+    };
+  }
+  if (diagnostics && pathname === '/creature-review') {
+    return {
+      ui: <diagnostics.CreaturePage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.CreatureSurface />
         </Suspense>
       ),
     };

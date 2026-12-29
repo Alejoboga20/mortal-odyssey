@@ -1,0 +1,25 @@
+{
+  "id": "creature-minotaur",
+  "name": "Minotaur",
+  "category": "creatures",
+  "description": "The first mythological boss. Its axe hangs on a socket.",
+  "generator": "creatures/minotaur",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": { "x": 2.662, "y": 3.081, "z": 1.474 },
+    "placement": "ground",
+    "animations": ["idle", "walk", "melee-attack", "receive-hit", "charge-ready"],
+    "rig": "minotaur-v1",
+    "landmarks": [
+      { "node": "socket_hand_r", "at": { "x": -1.17, "y": 1.06, "z": 0.11 } },
+      { "node": "socket_head", "at": { "x": 0, "y": 2.6, "z": 0.42 } }
+    ]
+  },
+  "equipment": [{ "socket": "socket_hand_r", "asset": "weapon-minotaur-axe" }],
+  "preview": { "clip": "idle", "seconds": 0 },
+  "review": { "reference": "GR-06", "status": "approved" }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "creature-minotaur",
+  "glbSha256": "b507db3c849bb092705d2053e15b96eecee9a362909840a40ad3aa6bab7c10bf",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 786712,
+  "measured": {
+    "vertexCount": 9759,
+    "triangleCount": 11334,
+    "meshCount": 5,
+    "materialCount": 5,
+    "dimensions": {
+      "x": 2.6617,
+      "y": 3.0809,
+      "z": 1.4741
+    },
+    "textures": [],
+    "animations": [
+      {
+        "name": "charge-ready",
+        "durationSeconds": 1.8
+      },
+      {
+        "name": "idle",
+        "durationSeconds": 3
+      },
+      {
+        "name": "melee-attack",
+        "durationSeconds": 0.9
+      },
+      {
+        "name": "receive-hit",
+        "durationSeconds": 0.4
+      },
+      {
+        "name": "walk",
+        "durationSeconds": 1.2
+      }
+    ]
+  },
+  "equipped": {
+    "triangleCount": 12316,
+    "meshCount": 8
+  },
+  "triangleBudget": {
+    "measured": 12316,
+    "target": 12000,
+    "limit": 20000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-06",
+    "status": "approved"
+  }
+}

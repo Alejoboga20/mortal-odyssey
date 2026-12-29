@@ -331,6 +331,7 @@ describe('records', () => {
       'character-philosopher',
       'character-philosopher-young',
       'character-soldier',
+      'creature-minotaur',
       'helmet-corinthian',
       'item-amphora',
       'prop-cypress-tree-001',
@@ -346,6 +347,7 @@ describe('records', () => {
       'terrain-plains-004',
       'weapon-bronze-xiphos',
       'weapon-hoplite-spear',
+      'weapon-minotaur-axe',
       'weapon-philosophical-tome',
     ];
     const marked = definitions.filter(({ review }) => review?.status === 'approved');

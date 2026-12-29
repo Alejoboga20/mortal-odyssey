@@ -1,0 +1,20 @@
+{
+  "id": "weapon-minotaur-axe",
+  "name": "Minotaur axe",
+  "category": "weapons",
+  "description": "A labrys at the size of the Minotaur. Presentation only: whether anyone can obtain it is not decided.",
+  "generator": "weapons/minotaur_axe",
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": { "x": 0.86, "y": 2.16, "z": 0.164 },
+    "placement": "grip",
+    "landmarks": [{ "node": "head", "at": { "x": 0, "y": 0.245, "z": 0 } }]
+  },
+  "attachment": "socket_hand_r",
+  "icon": { "direction": [0.35, -1, 0.25], "roll": -45 },
+  "review": { "reference": "GR-06", "status": "approved" }
+}

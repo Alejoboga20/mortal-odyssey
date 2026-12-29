@@ -113,4 +113,5 @@ docs                        Documentation
 - [Forest tiles](docs/art-direction/FOREST_TILES.md): woodland, olives and cypresses
 - [Philosopher](docs/art-direction/PHILOSOPHER.md): GR-02, its tome, clips and review page
 - [Temple](docs/art-direction/TEMPLE.md): GR-05, variants for Zeus and Ares, and architectural parts
+- [Minotaur](docs/art-direction/GR-06-MINOTAUR.md): GR-06, the first creature, with its own rig and axe
 - [Instructions for AI agents](CLAUDE.md)

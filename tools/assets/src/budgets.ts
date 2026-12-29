@@ -12,6 +12,8 @@ export interface Budget {
 export const CATEGORY_BUDGETS: Readonly<Record<string, Budget>> = {
   // The row "equipped human": the model alone is checked against it, and so is the total.
   characters: { triangles: { target: 7000, limit: 10_000 }, materials: 6 },
+  // The row "mythological boss", also together with its equipment.
+  creatures: { triangles: { target: 12_000, limit: 20_000 }, materials: 6 },
   weapons: { triangles: { target: 600, limit: 1000 }, materials: 3 },
   // The document has no row for helmets and shields. Provisional: as weapons, with more to show.
   armor: { triangles: { target: 1000, limit: 1200 }, materials: 3 },

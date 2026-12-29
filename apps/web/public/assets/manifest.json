@@ -555,6 +555,81 @@
       "issues": []
     },
     {
+      "id": "creature-minotaur",
+      "name": "Minotaur",
+      "category": "creatures",
+      "description": "The first mythological boss. Its axe hangs on a socket.",
+      "format": "glb",
+      "runtimePath": "models/creatures/creature-minotaur.glb",
+      "previewPath": "previews/creatures/creature-minotaur.png",
+      "rig": "minotaur-v1",
+      "equipment": [
+        {
+          "socket": "socket_hand_r",
+          "asset": "weapon-minotaur-axe"
+        }
+      ],
+      "equipped": {
+        "triangleCount": 12316,
+        "meshCount": 8
+      },
+      "review": {
+        "reference": "GR-06",
+        "status": "approved"
+      },
+      "fileSizeBytes": 786712,
+      "sha256": "b507db3c849bb092705d2053e15b96eecee9a362909840a40ad3aa6bab7c10bf",
+      "runtime": {
+        "vertexCount": 9759,
+        "triangleCount": 11334,
+        "meshCount": 5,
+        "materialCount": 5,
+        "dimensions": {
+          "x": 2.6617,
+          "y": 3.0809,
+          "z": 1.4741
+        },
+        "textures": [],
+        "animations": [
+          {
+            "name": "charge-ready",
+            "durationSeconds": 1.8
+          },
+          {
+            "name": "idle",
+            "durationSeconds": 3
+          },
+          {
+            "name": "melee-attack",
+            "durationSeconds": 0.9
+          },
+          {
+            "name": "receive-hit",
+            "durationSeconds": 0.4
+          },
+          {
+            "name": "walk",
+            "durationSeconds": 1.2
+          }
+        ]
+      },
+      "source": {
+        "objectCount": 13,
+        "vertexCount": 6776,
+        "polygonCount": 8641,
+        "triangleCount": 11334,
+        "materialCount": 5
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "creatures/minotaur",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
       "id": "geometry-test",
       "name": "Geometry test",
       "category": "diagnostics",
@@ -1384,6 +1459,51 @@
         "author": "Mortal Odyssey project"
       },
       "generator": "weapons/hoplite_spear",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "weapon-minotaur-axe",
+      "name": "Minotaur axe",
+      "category": "weapons",
+      "description": "A labrys at the size of the Minotaur. Presentation only: whether anyone can obtain it is not decided.",
+      "format": "glb",
+      "runtimePath": "models/weapons/weapon-minotaur-axe.glb",
+      "previewPath": "previews/weapons/weapon-minotaur-axe.png",
+      "iconPath": "icons/weapons/weapon-minotaur-axe.png",
+      "attachment": "socket_hand_r",
+      "review": {
+        "reference": "GR-06",
+        "status": "approved"
+      },
+      "fileSizeBytes": 54140,
+      "sha256": "2e7c320ef345a1d382a9443b5196939b261e59fa6d79140e7c350760e7d30c2c",
+      "runtime": {
+        "vertexCount": 1249,
+        "triangleCount": 982,
+        "meshCount": 3,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 0.86,
+          "y": 2.16,
+          "z": 0.164
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 4,
+        "vertexCount": 539,
+        "polygonCount": 496,
+        "triangleCount": 982,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "weapons/minotaur_axe",
       "blenderVersion": "4.5.18 LTS",
       "issues": []
     },
