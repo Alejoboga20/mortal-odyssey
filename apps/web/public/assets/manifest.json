@@ -46,6 +46,233 @@
       "issues": []
     },
     {
+      "id": "architecture-doric-kit",
+      "name": "Doric components",
+      "category": "buildings",
+      "description": "Column, broken column, wall, stairs and pedestal of the temple's architecture, at the size of a place where people walk.",
+      "format": "glb",
+      "runtimePath": "models/buildings/architecture-doric-kit.glb",
+      "previewPath": "previews/buildings/architecture-doric-kit.png",
+      "review": {
+        "reference": "GR-05",
+        "status": "approved"
+      },
+      "fileSizeBytes": 69280,
+      "sha256": "23be8c6f71d9137a791234a77751904b35197377b6e5cffa59f0395a8517ed77",
+      "runtime": {
+        "vertexCount": 1656,
+        "triangleCount": 824,
+        "meshCount": 5,
+        "materialCount": 2,
+        "dimensions": {
+          "x": 6.9876,
+          "y": 3,
+          "z": 1.2
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 6,
+        "vertexCount": 688,
+        "polygonCount": 460,
+        "triangleCount": 824,
+        "materialCount": 2
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "buildings/doric_kit",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "building-temple-ares",
+      "name": "Temple of Ares",
+      "category": "buildings",
+      "description": "The shared temple with shields, spears, bronze and deep red. Visual only.",
+      "format": "glb",
+      "runtimePath": "models/buildings/building-temple-ares.glb",
+      "previewPath": "previews/buildings/building-temple-ares.png",
+      "parameters": {
+        "ornament": "ares"
+      },
+      "review": {
+        "reference": "GR-05",
+        "status": "approved"
+      },
+      "fileSizeBytes": 641468,
+      "sha256": "8222d2b5e0d4059fe155e95123804d850299dbf8e5fb3e9b52ca30064661bcbe",
+      "runtime": {
+        "vertexCount": 16039,
+        "triangleCount": 7957,
+        "meshCount": 20,
+        "materialCount": 5,
+        "dimensions": {
+          "x": 1.72,
+          "y": 2.5035,
+          "z": 2.32
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 12,
+        "vertexCount": 10407,
+        "polygonCount": 4165,
+        "triangleCount": 7957,
+        "materialCount": 5
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "buildings/temple",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "building-temple-base",
+      "name": "Temple",
+      "category": "buildings",
+      "description": "A small Doric temple without a deity: the structure that every temple shares, with neutral ornaments. Visual only.",
+      "format": "glb",
+      "runtimePath": "models/buildings/building-temple-base.glb",
+      "previewPath": "previews/buildings/building-temple-base.png",
+      "parameters": {
+        "ornament": "plain"
+      },
+      "review": {
+        "reference": "GR-05",
+        "status": "approved"
+      },
+      "fileSizeBytes": 514116,
+      "sha256": "32509ef65d6575f520ce00facf5905d16666bc2163ba0cce57339537f87776ed",
+      "runtime": {
+        "vertexCount": 12841,
+        "triangleCount": 6603,
+        "meshCount": 14,
+        "materialCount": 5,
+        "dimensions": {
+          "x": 1.72,
+          "y": 2.2645,
+          "z": 2.32
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 11,
+        "vertexCount": 7383,
+        "polygonCount": 3367,
+        "triangleCount": 6603,
+        "materialCount": 5
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "buildings/temple",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "building-temple-unfinished",
+      "name": "Temple under construction",
+      "category": "buildings",
+      "description": "Demonstrates that the components of the temple can show construction. It defines no stages of the game.",
+      "format": "glb",
+      "runtimePath": "models/buildings/building-temple-unfinished.glb",
+      "previewPath": "previews/buildings/building-temple-unfinished.png",
+      "parameters": {
+        "stage": "unfinished"
+      },
+      "review": {
+        "reference": "GR-05",
+        "status": "approved"
+      },
+      "fileSizeBytes": 390252,
+      "sha256": "d260fcd57efd305aa9a92ee39146cfe0cf7b15b43f27bd85a079cec722e62f51",
+      "runtime": {
+        "vertexCount": 9854,
+        "triangleCount": 4984,
+        "meshCount": 6,
+        "materialCount": 3,
+        "dimensions": {
+          "x": 1.72,
+          "y": 1.415,
+          "z": 2.32
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 7,
+        "vertexCount": 3648,
+        "polygonCount": 2475,
+        "triangleCount": 4984,
+        "materialCount": 3
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "buildings/temple",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
+      "id": "building-temple-zeus",
+      "name": "Temple of Zeus",
+      "category": "buildings",
+      "description": "The shared temple with lightning, an eagle, gold and Aegean blue. Visual only.",
+      "format": "glb",
+      "runtimePath": "models/buildings/building-temple-zeus.glb",
+      "previewPath": "previews/buildings/building-temple-zeus.png",
+      "parameters": {
+        "ornament": "zeus"
+      },
+      "review": {
+        "reference": "GR-05",
+        "status": "approved"
+      },
+      "fileSizeBytes": 598092,
+      "sha256": "f905ce29281228d8d9f6b3a284e218468fe1c8aadb921a476f8593e6e78ade58",
+      "runtime": {
+        "vertexCount": 14929,
+        "triangleCount": 7653,
+        "meshCount": 17,
+        "materialCount": 6,
+        "dimensions": {
+          "x": 1.72,
+          "y": 2.4448,
+          "z": 2.32
+        },
+        "textures": [],
+        "animations": []
+      },
+      "source": {
+        "objectCount": 12,
+        "vertexCount": 8672,
+        "polygonCount": 3877,
+        "triangleCount": 7653,
+        "materialCount": 6
+      },
+      "provenance": {
+        "origin": "generated",
+        "license": "Project original, same terms as this repository",
+        "author": "Mortal Odyssey project"
+      },
+      "generator": "buildings/temple",
+      "blenderVersion": "4.5.18 LTS",
+      "issues": []
+    },
+    {
       "id": "character-philosopher",
       "name": "Philosopher",
       "category": "characters",

@@ -1,0 +1,34 @@
+{
+  "asset": "building-temple-ares",
+  "glbSha256": "8222d2b5e0d4059fe155e95123804d850299dbf8e5fb3e9b52ca30064661bcbe",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 641468,
+  "measured": {
+    "vertexCount": 16039,
+    "triangleCount": 7957,
+    "meshCount": 20,
+    "materialCount": 5,
+    "dimensions": {
+      "x": 1.72,
+      "y": 2.5035,
+      "z": 2.32
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 7957,
+    "target": 2500,
+    "limit": 8000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

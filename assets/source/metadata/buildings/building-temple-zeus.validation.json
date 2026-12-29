@@ -1,0 +1,34 @@
+{
+  "asset": "building-temple-zeus",
+  "glbSha256": "f905ce29281228d8d9f6b3a284e218468fe1c8aadb921a476f8593e6e78ade58",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 598092,
+  "measured": {
+    "vertexCount": 14929,
+    "triangleCount": 7653,
+    "meshCount": 17,
+    "materialCount": 6,
+    "dimensions": {
+      "x": 1.72,
+      "y": 2.4448,
+      "z": 2.32
+    },
+    "textures": [],
+    "animations": []
+  },
+  "triangleBudget": {
+    "measured": 7653,
+    "target": 2500,
+    "limit": 8000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

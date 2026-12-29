@@ -67,8 +67,9 @@ applications resolve them. Delete it when a real export exists.
   page (`/`), the [Asset Studio](ASSET_STUDIO.md) (`/asset-studio`), the
   [Interactive Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) (`/board-sandbox`) and the
   [art review scene](art-direction/ART_FOUNDATION.md#review-scene) (`/art-review`), the
-  [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`) and the
-  [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`), the
+  [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`) and the
+  [temple review](art-direction/TEMPLE.md) (`/temple-review`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs

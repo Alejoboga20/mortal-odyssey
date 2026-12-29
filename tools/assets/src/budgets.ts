@@ -20,4 +20,6 @@ export const CATEGORY_BUDGETS: Readonly<Record<string, Budget>> = {
   terrain: { triangles: { target: 600, limit: 750 }, materials: 2 },
   // The rows "Tree" and "Vegetation".
   vegetation: { triangles: { target: 500, limit: 800 }, materials: 2 },
+  // The row "ordinary building". A temple may have 8,000 triangles, which its definition says.
+  buildings: { triangles: { target: 2500, limit: 4000 }, materials: 5 },
 };

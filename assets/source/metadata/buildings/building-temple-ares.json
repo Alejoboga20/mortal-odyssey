@@ -1,0 +1,48 @@
+{
+  "id": "building-temple-ares",
+  "name": "Temple of Ares",
+  "category": "buildings",
+  "description": "The shared temple with shields, spears, bronze and deep red. Visual only.",
+  "generator": "buildings/temple",
+  "parameters": {
+    "ornament": "ares"
+  },
+  "provenance": {
+    "origin": "generated",
+    "author": "Mortal Odyssey project",
+    "license": "Project original, same terms as this repository"
+  },
+  "expected": {
+    "dimensions": {
+      "x": 1.72,
+      "y": 2.503,
+      "z": 2.32
+    },
+    "placement": "ground",
+    "landmarks": [
+      {
+        "node": "foundation",
+        "at": {
+          "x": 0,
+          "y": 0.15,
+          "z": 0
+        }
+      },
+      {
+        "node": "ornament-entrance",
+        "at": {
+          "x": 0,
+          "y": 0.65,
+          "z": 1.05
+        }
+      }
+    ]
+  },
+  "budgets": {
+    "maxTriangles": 8000
+  },
+  "review": {
+    "reference": "GR-05",
+    "status": "approved"
+  }
+}

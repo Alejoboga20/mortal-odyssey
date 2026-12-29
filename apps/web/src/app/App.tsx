@@ -27,6 +27,8 @@ const diagnostics = import.meta.env.DEV
       PhilosopherSurface: lazy(
         () => import('../diagnostics/philosopher-review/PhilosopherReviewSurface.tsx'),
       ),
+      TemplePage: lazy(() => import('../diagnostics/temple-review/TempleReviewPage.tsx')),
+      TempleSurface: lazy(() => import('../diagnostics/temple-review/TempleReviewSurface.tsx')),
     }
   : null;
 
@@ -80,6 +82,16 @@ function currentScreen(pathname: string) {
       surface: (
         <Suspense fallback={null}>
           <diagnostics.PhilosopherSurface />
+        </Suspense>
+      ),
+    };
+  }
+  if (diagnostics && pathname === '/temple-review') {
+    return {
+      ui: <diagnostics.TemplePage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.TempleSurface />
         </Suspense>
       ),
     };
