@@ -1,8 +1,8 @@
 {
   "blenderVersion": "4.5.18 LTS",
-  "generatorSha256": "30be4c07e664c6d6ed0ae46839b04674af35963079274df1833600484defae3b",
-  "glbSha256": "e782a9c0e3b1a8bf317e01cb6d9cfc0c49f6ccd9b34a40f8552ea0f55d8ddf42",
-  "previewGlbSha256": "5c314128512fafcfadf647698fa710287716bed069fab54d3047739520cdc3bd",
+  "generatorSha256": "8c60338788974ba237b1d4cd0e3a6736cbd4a04a0ea1532b59cef5fdf05a3e8f",
+  "glbSha256": "56412e68493477ae08d91c2ab48f53673b17755677026f15c9c413990a50209b",
+  "previewGlbSha256": "3db1d78d5e37eee840b2373607ff25d3c5067f3a12b33c2d1a0c4c35cbefc38c",
   "source": {
     "objectCount": 15,
     "vertexCount": 3879,

@@ -132,6 +132,7 @@ A pose places each foot by the lowest point of its sole. The foot has no toe joi
 tip of the sole when the heel rises and around the back of the sole when the toes do. `Humanoid` measures
 those points on what the character wears, so clips have to be added after the clothing. In `walk` a standing
 foot moves at a constant 0.99 m/s: a character that moves at that speed (times its scale) does not slide.
+`tools/assets/tests/faces.test.ts` checks that every closed piece of every model faces outwards.
 `tools/assets/tests/clips.test.ts` checks contact with the ground in every clip, sliding, the direction of the
 thrust, and that the shaft misses body, shield and ground.
 

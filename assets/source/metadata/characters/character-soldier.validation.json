@@ -1,6 +1,6 @@
 {
   "asset": "character-soldier",
-  "glbSha256": "e782a9c0e3b1a8bf317e01cb6d9cfc0c49f6ccd9b34a40f8552ea0f55d8ddf42",
+  "glbSha256": "56412e68493477ae08d91c2ab48f53673b17755677026f15c9c413990a50209b",
   "tools": {
     "gltfValidator": "2.0.0-dev.3.10",
     "three": "188"

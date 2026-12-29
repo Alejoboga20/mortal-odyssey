@@ -3,6 +3,7 @@ hang on sockets. The torso under the armour is not modelled, because nothing sho
 
 import math
 
+import bmesh
 from mathutils import Matrix, Vector
 
 from pipeline import finish, humanoid_clips, scene
@@ -15,6 +16,11 @@ HEAD = Vector((0, 0, 1.635))
 BULK, HAND, FOOT = 1.16, 1.18, 1.12
 # A factor that turns leather into dark hair.
 HAIR = (0.42, 0.36, 0.32)
+
+
+def face_outwards(part):
+    """For a closed shape whose rings run the other way round, which leaves its faces inside out."""
+    bmesh.ops.recalc_face_normals(part.bm, faces=part.bm.faces)
 
 
 def oval(centre, half_width, front, back, count, *, power=2.4, warp=None):
@@ -76,6 +82,7 @@ def head(skin, dark, white):
                 for x in (0.104, 0.124)
             ]
         )
+        face_outwards(ear)
         part.join(ear)
 
         def patch(material, outline, out):
@@ -391,6 +398,7 @@ def fist(skin):
         middle, depth = (low + high) / 2, (high - low) / 2
         rings.append([Vector((x, middle + b * depth, a * half)) for a, b in ((-1, -0.45), (-0.6, -1), (0.6, -1), (1, -0.45), (1, 0.45), (0.6, 1), (-0.6, 1), (-1, 0.45))])
     part.loft(rings)
+    face_outwards(part)
     for index in range(4):
         z = -0.0375 + 0.025 * index
         size = (0.95, 1.0, 1.03, 0.98)[index]
@@ -478,6 +486,7 @@ def foot(skin, leather):
     outline = ((0.080, 0.022), (0.056, 0.044), (0.0, 0.046), (-0.060, 0.052), (-0.115, 0.061), (-0.160, 0.056), (-0.192, 0.030))
     shape = [(0.118 + 0.05 * (0.05 - y) + half, y) for y, half in outline] + [(0.118 + 0.05 * (0.05 - y) - half, y) for y, half in reversed(outline)]
     sole.loft([[Vector((x, y, z)) for x, y in shape] for z in (0.0, 0.024)])
+    face_outwards(sole)
     part.join(sole.bevel(0.005, angle=60, where=lambda p: p.z > 0.012))
     for y, half, height, lean in ((-0.118, 0.056, 0.062, 0.0), (-0.052, 0.050, 0.090, 0.012), (0.012, 0.047, 0.118, 0.02)):
         middle = 0.118 + 0.05 * (0.05 - y)
