@@ -126,6 +126,9 @@ test('pans, zooms, rotates and resets with the mouse', async ({ page }) => {
 
 test('every toggle changes the picture', async ({ page }, testInfo) => {
   await open(page);
+  // Only whoever has movement points can reach anything.
+  await page.getByRole('button', { name: 'Begin round' }).click();
+  await page.getByRole('button', { name: 'Start turn' }).click();
   const { x, y } = await center(page);
   // A destination that is not the active character's own tile, so that there is a path.
   await page.mouse.click(x - 90, y);
@@ -156,6 +159,10 @@ test('keyboard joins, moves the cursor and controls the camera', async ({ page }
   await tap(page, 'Enter');
   await expect(status(page, 'Active device')).toHaveText('Keyboard and mouse');
   await expect(status(page, 'Active input slot')).toHaveText('Player 1');
+  // Begins the round and the turn.
+  await tap(page, 'Enter');
+  await tap(page, 'Enter');
+  await expect(status(page, 'Points')).toHaveText(/^[1-6] movement, 2 action$/);
 
   await tap(page, 'ArrowRight');
   await expect(status(page, 'Cursor')).toHaveText('q 0, r 0');
@@ -164,11 +171,11 @@ test('keyboard joins, moves the cursor and controls the camera', async ({ page }
   await tap(page, 'Enter');
   await expect(status(page, 'Coordinates')).toHaveText('q 1, r 0');
   await tap(page, 'KeyP');
-  await expect(status(page, 'Active character')).toContainText('Character 2');
+  await expect(status(page, 'Active character')).toContainText('Physician');
   await tap(page, 'KeyP');
   await tap(page, 'KeyP');
   await tap(page, 'KeyP');
-  await expect(status(page, 'Active character')).toContainText('Character 1');
+  await expect(status(page, 'Active character')).toContainText('Engineer');
   await tap(page, 'KeyE');
   await expect(status(page, 'Rotation')).toHaveText('60°');
   await tap(page, 'KeyM');

@@ -8,6 +8,7 @@ import { loadModel, type LoadedModel } from '../../models/load-model.ts';
 import { isMesh } from '../../models/measure-model.ts';
 import { assetUrl, fetchAssetLibrary } from '../../services/asset-library.ts';
 import { useBoardSandboxStore } from './board-sandbox-store.ts';
+import { fixtureOf } from './diagnostic-game.ts';
 import type { ModelPlacement } from './fixtures.ts';
 
 /**
@@ -15,7 +16,7 @@ import type { ModelPlacement } from './fixtures.ts';
  * it gets known tiles only, and pointing at a model points at its tile.
  */
 export function SandboxModels({ tiles }: { readonly tiles: readonly BoardTile[] }) {
-  const placements = useBoardSandboxStore((state) => state.fixture.models);
+  const placements = useBoardSandboxStore(({ game }) => fixtureOf(game.setup).models);
   const models = useModels(placements);
   return [...models].map(([assetId, model]) => (
     <ModelInstances

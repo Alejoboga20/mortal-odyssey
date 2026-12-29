@@ -1,7 +1,7 @@
 import { createRandom, rollDice } from '@mortal-odyssey/game-core';
 import { describe, expect, it } from 'vitest';
 
-import { budgetFromRoll, DICE_SIDES, roll, startDice } from './sandbox-dice.ts';
+import { DICE_SIDES, roll, startDice } from './sandbox-dice.ts';
 
 describe('dice session', () => {
   it('rolls what game-core rolls, for every kind of dice', () => {
@@ -17,13 +17,10 @@ describe('dice session', () => {
 
   it('repeats a sequence from the seed, and leaves earlier states alone', () => {
     const begin = startDice('seed');
-    const play = () => roll(roll(begin, { count: 2, sides: 6 }), { count: 1, sides: 20 }, true);
+    const play = () => roll(roll(begin, { count: 2, sides: 6 }), { count: 1, sides: 20 });
     expect(play()).toEqual(play());
     expect(begin.history).toEqual([]);
-    expect(play().history.map(({ number, isMovementRoll }) => [number, isMovementRoll])).toEqual([
-      [2, true],
-      [1, false],
-    ]);
+    expect(play().history.map(({ number }) => number)).toEqual([2, 1]);
   });
 
   it('keeps the latest rolls and their numbers', () => {
@@ -32,10 +29,4 @@ describe('dice session', () => {
     expect(session.history).toHaveLength(20);
     expect(session.history[0]?.number).toBe(25);
   });
-});
-
-it('turns a roll into a budget that is never negative', () => {
-  const result = { count: 1, sides: 6, rolls: [2], subtotal: 2, modifier: 1, total: 3 };
-  expect(budgetFromRoll(result)).toBe(3);
-  expect(budgetFromRoll({ ...result, modifier: -5, total: -3 })).toBe(0);
 });

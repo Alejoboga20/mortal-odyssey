@@ -79,7 +79,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) and
 [docs/art-direction/ART_FOUNDATION.md](docs/art-direction/ART_FOUNDATION.md) before creating or changing any 3D asset. Read
 [docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters. Read
-[docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md) before resolving any check.
+[docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md) before resolving any check. Read
+[docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md](docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md) before adding a gameplay system or changing the session.
 
 ## Commands
 

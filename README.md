@@ -104,7 +104,9 @@ docs                        Documentation
 - [Turns, action budgets and logical time](docs/TURN_AND_ACTION_SYSTEM.md)
 - [Inventory and resources](docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
 - [Skill checks and outcomes](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
-- [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together
+- [Interactive Board Sandbox](docs/INTERACTIVE_BOARD_SANDBOX.md), where they work together, and the
+  [gameplay session](docs/GAMEPLAY_SANDBOX_INTEGRATION.md) that joins them
+- [Contracts for the next gameplay systems](docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md)
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction document](docs/art-direction/ART_DIRECTION_DOCUMENT.md), the source of truth for visuals and assets
 - [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first approved assets

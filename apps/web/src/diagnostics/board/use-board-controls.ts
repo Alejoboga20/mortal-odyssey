@@ -5,7 +5,7 @@ import type { BoardModel } from '../../features/board-rendering/index.ts';
 import { inputSystem } from '../../input/index.ts';
 import { BoardControls } from './board-controls.ts';
 import { activeSlot, useBoardSandboxStore } from './board-sandbox-store.ts';
-import { confirmMove, focusActiveCharacter, sandboxCamera } from './sandbox-board.ts';
+import { focusActiveCharacter, followActiveCharacter, sandboxCamera } from './sandbox-board.ts';
 
 /** After a stall, held input must not make the camera jump. */
 const MAX_UPDATE_SECONDS = 0.1;
@@ -27,8 +27,9 @@ export function useBoardControls(model: BoardModel): void {
         ...state,
         model,
         camera: sandboxCamera,
-        confirmMove: () => {
-          confirmMove(model);
+        confirm: () => {
+          state.confirm();
+          followActiveCharacter(model);
         },
         nextCharacter: () => {
           state.activateNextCharacter();

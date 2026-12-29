@@ -1,4 +1,4 @@
-import { explorationStatus, getHexTile } from '@mortal-odyssey/game-core';
+import { currentBoard, explorationStatus, getHexTile } from '@mortal-odyssey/game-core';
 
 import { Choice } from '../../../components/Choice.tsx';
 import { StatusRow } from '../../../components/StatusRow.tsx';
@@ -18,7 +18,9 @@ export function TileSection() {
   const hovered = useBoardSandboxStore((state) => state.hovered);
   const cursor = useBoardSandboxStore((state) => state.cursor);
   const selected = useBoardSandboxStore((state) => state.selected);
-  const { board, exploration } = useBoardSandboxStore((state) => state.simulation);
+  const session = useBoardSandboxStore((state) => state.game.session);
+  const board = currentBoard(session);
+  const { exploration } = session;
   const isWhole = useBoardSandboxStore((state) => state.view.wholeBoard);
   const { changeTile } = useBoardSandboxStore.getState();
 
@@ -40,7 +42,8 @@ export function TileSection() {
       {tile && (
         <div className="flex flex-col gap-2 pt-3">
           <p className="text-sm text-muted-foreground">
-            Dynamic traversal test. Changes the board itself; routes and costs follow.
+            Dynamic traversal test (debug). Changes the board itself; routes and costs follow. An
+            open interaction such as the bridge still applies on top.
           </p>
           <Button
             variant="outline"

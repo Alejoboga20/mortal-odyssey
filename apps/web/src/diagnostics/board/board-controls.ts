@@ -4,7 +4,6 @@ import {
   closestTile,
   findTile,
   hasTile,
-  isSameHex,
   stepCursor,
   type BoardCameraRig,
   type BoardModel,
@@ -15,7 +14,7 @@ import type { DirectionMode } from './board-sandbox-store.ts';
 
 /**
  * What the sandbox does with semantic actions. For this page only, not gameplay bindings.
- * `select` on the selected tile confirms the movement there.
+ * What `select` and `deselect` do depends on the turn: see docs/GAMEPLAY_SANDBOX_INTEGRATION.md#controls.
  * `PRIMARY_ACTION` and `SECONDARY_ACTION` are triggers on a controller, so they are analog.
  */
 export const SANDBOX_BINDINGS = {
@@ -47,9 +46,8 @@ export interface ControlledBoard {
   readonly cursor: HexCoordinate | null;
   readonly selected: HexCoordinate | null;
   readonly moveCursor: (coordinate: HexCoordinate) => void;
-  readonly select: (coordinate: HexCoordinate | null) => void;
-  /** Moves the active character to the selected tile, if that is possible. */
-  readonly confirmMove: () => void;
+  readonly confirm: () => void;
+  readonly cancel: () => void;
   /** Changes to another character of the same player. */
   readonly nextCharacter: () => void;
 }
@@ -63,11 +61,8 @@ export class BoardControls {
     this.#updateCamera(input, board, seconds);
     if (board.directionMode === 'cursor') this.#updateCursor(input, board);
 
-    if (input.phase(SANDBOX_BINDINGS.select) === 'pressed' && board.cursor) {
-      if (isSameHex(board.cursor, board.selected)) board.confirmMove();
-      else board.select(board.cursor);
-    }
-    if (input.phase(SANDBOX_BINDINGS.deselect) === 'pressed') board.select(null);
+    if (input.phase(SANDBOX_BINDINGS.select) === 'pressed') board.confirm();
+    if (input.phase(SANDBOX_BINDINGS.deselect) === 'pressed') board.cancel();
     if (input.phase(SANDBOX_BINDINGS.nextCharacter) === 'pressed') board.nextCharacter();
   }
 

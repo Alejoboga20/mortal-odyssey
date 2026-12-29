@@ -31,8 +31,9 @@ import {
   useSandboxBoard,
 } from './sandbox-board.ts';
 import { SandboxModels } from './SandboxModels.tsx';
+import { SessionMarkers } from './SessionMarkers.tsx';
 
-/** Shows the simulation with the board renderer. Not a game scene, and not the game's look. */
+/** Shows the session with the board renderer. Not a game scene, and not the game's look. */
 export default function BoardSandboxScene() {
   const model = useSandboxBoard();
   const showDecorations = useBoardSandboxStore((state) => state.view.decorations);
@@ -52,7 +53,8 @@ export default function BoardSandboxScene() {
       <BoardPointerControls rig={sandboxCamera} />
       <BoardLights bounds={model.bounds} />
       <HexBoard model={model} decorations={decorations} onHover={hover} onSelect={selectWithMouse}>
-        <SimulationOverlays />
+        <SessionOverlays />
+        <SessionMarkers />
         <CharacterTokens />
         <PointedTiles />
         <SceneSampler />
@@ -61,9 +63,9 @@ export default function BoardSandboxScene() {
   );
 }
 
-function SimulationOverlays() {
+function SessionOverlays() {
   const { model } = useBoard();
-  const simulation = useBoardSandboxStore((state) => state.simulation);
+  const session = useBoardSandboxStore((state) => state.game.session);
   const activeCharacter = useBoardSandboxStore((state) => state.activeCharacter);
   const view = useBoardSandboxStore((state) => state.view);
   const { reachable, plan, pathCosts } = useMovement();
@@ -73,12 +75,12 @@ function SimulationOverlays() {
   const ahead = useMemo(() => reachable.filter(({ previous }) => previous !== null), [reachable]);
   const reachableCoordinates = useMemo(() => ahead.map(({ coordinate }) => coordinate), [ahead]);
   const unreachable = useMemo(
-    () => (view.unreachable ? unreachableTiles(simulation, activeCharacter) : []),
-    [view.unreachable, simulation, activeCharacter],
+    () => (view.unreachable ? unreachableTiles(session, activeCharacter) : []),
+    [view.unreachable, session, activeCharacter],
   );
   const boundary = useMemo(
-    () => (view.boundary ? boundaryOf(simulation) : []),
-    [view.boundary, simulation],
+    () => (view.boundary ? boundaryOf(session) : []),
+    [view.boundary, session],
   );
   const coordinateLabels = useMemo(
     () => model.tiles.map(({ view: { coordinate } }) => ({ coordinate, text: hexKey(coordinate) })),
@@ -89,20 +91,20 @@ function SimulationOverlays() {
     const costs = new Map<HexKey, number>(showPath ? pathCosts : []);
     if (showReach) for (const { coordinate, cost } of ahead) costs.set(hexKey(coordinate), cost);
     // Labels are drawn over everything, and would hide the tokens.
-    for (const { position } of Object.values(simulation.characters)) {
+    for (const position of Object.values(session.positions)) {
       costs.delete(hexKey(position));
     }
     return model.tiles.flatMap(({ view: { coordinate } }) => {
       const cost = costs.get(hexKey(coordinate));
       return cost === undefined ? [] : [{ coordinate, text: String(cost) }];
     });
-  }, [model, simulation, ahead, pathCosts, showReach, showPath]);
+  }, [model, session, ahead, pathCosts, showReach, showPath]);
 
   return (
     <>
       {showReach && <ReachableOverlay coordinates={reachableCoordinates} />}
       <BlockedOverlay coordinates={unreachable} />
-      {showPath && plan && 'path' in plan && <PathOverlay path={plan.path} />}
+      {showPath && plan?.found && <PathOverlay path={plan.path} />}
       <MarkerOverlay coordinates={boundary} />
       {view.coordinates && <TileLabels labels={coordinateLabels} offset={-0.24} />}
       {view.costs && <TileLabels labels={costLabels} offset={0.24} />}

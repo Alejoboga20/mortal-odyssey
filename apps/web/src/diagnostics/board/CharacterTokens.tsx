@@ -8,11 +8,12 @@ import { useBoard } from '../../features/board-rendering/scene.ts';
 import { useBoardSandboxStore } from './board-sandbox-store.ts';
 import { CHARACTER_LOOKS, type CharacterLook } from './character-looks.ts';
 import { CHARACTER_IDS, type CharacterId } from './party.ts';
+import { positionOf } from './sandbox-board.ts';
 import { motionSeconds, pointOnWay, spreadOnTile } from './token-motion.ts';
 
 const ACTIVE_COLOR = '#22d3ee';
 
-/** The four characters, where the simulation says they are. */
+/** The four characters, where the session says they are. */
 export function CharacterTokens() {
   return CHARACTER_IDS.map((id) => <Token key={id} id={id} />);
 }
@@ -26,8 +27,8 @@ function Token({ id }: { id: CharacterId }) {
 
   useFrame((_, delta) => {
     if (!group.current) return;
-    const { simulation, lastMove } = useBoardSandboxStore.getState();
-    const { position } = simulation.characters[id];
+    const { game, lastMove } = useBoardSandboxStore.getState();
+    const position = positionOf(game.session, id);
     motion.current =
       motion.current.move === lastMove
         ? { move: lastMove, elapsed: motion.current.elapsed + delta }
@@ -39,7 +40,7 @@ function Token({ id }: { id: CharacterId }) {
     group.current.visible = point !== undefined;
     if (!point) return;
     const sharing = CHARACTER_IDS.filter((other) =>
-      hexEquals(simulation.characters[other].position, position),
+      hexEquals(positionOf(game.session, other), position),
     );
     const { tileRadius } = model.layout;
     const spread = spreadOnTile(sharing.indexOf(id), sharing.length);
