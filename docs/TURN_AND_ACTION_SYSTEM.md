@@ -5,8 +5,8 @@ Whose turn it is, which points they have, when a round is complete and how logic
 browser and on the server.
 
 It does not know what an action does, where anyone stands, who controls a character or who takes part in a
-combat. Those are inputs or belong to other systems. Nothing in the application uses it yet: the
-[Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md) keeps its own diagnostic budgets, which are not game rules.
+combat. Those are inputs or belong to other systems. The
+[gameplay session](GAMEPLAY_SANDBOX_INTEGRATION.md) uses it for exploration.
 
 Import everything from `@mortal-odyssey/game-core`. The files inside `turns/` are internal. The rules come from
 sections 04, 06 and 12 of the [game design document](game-design/GAME_DESIGN_DOCUMENT.md) (GDD).

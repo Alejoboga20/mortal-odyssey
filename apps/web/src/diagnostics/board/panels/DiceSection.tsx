@@ -19,17 +19,18 @@ const notation = ({
 }: Pick<DiceRollResult, 'count' | 'sides' | 'modifier'>) =>
   `${count}d${sides}${modifier === 0 ? '' : signed(modifier)}`;
 
-/** Diagnostic dice, rolled by game-core. */
+/** Dice to try out, with their own generator. They have no effect on the session. */
 export function DiceSection() {
   const dice = useBoardSandboxStore((state) => state.dice);
   const spec = useBoardSandboxStore((state) => state.diceSpec);
-  const { setDiceSpec, resetDice, roll, rollBudget } = useBoardSandboxStore.getState();
+  const { setDiceSpec, resetDice, roll } = useBoardSandboxStore.getState();
   const [seed, setSeed] = useState(dice.seed);
   const [problem, setProblem] = useState<string | null>(null);
   const latest = dice.history[0]?.result;
   return (
     <section aria-label="Dice">
-      <h2 className="font-medium">Dice</h2>
+      <h2 className="font-medium">Dice tester</h2>
+      <p className="text-sm text-muted-foreground">Apart from the session, which rolls its own.</p>
       <label className="flex items-center justify-between gap-4 border-b py-2 text-sm">
         Seed
         <input
@@ -68,9 +69,6 @@ export function DiceSection() {
       />
       <div className="grid gap-2 pt-3">
         <Button onClick={roll}>Roll {notation(spec)}</Button>
-        <Button variant="outline" onClick={rollBudget}>
-          Roll {notation(spec)} as movement budget
-        </Button>
         <Button
           variant="outline"
           onClick={() => {
@@ -98,10 +96,9 @@ export function DiceSection() {
         value={dice.random.state.map((word) => word.toString(16).padStart(8, '0')).join(' ')}
       />
       <ol aria-label="Roll history" className="pt-3 text-sm text-muted-foreground">
-        {dice.history.map(({ number, result, isMovementRoll }) => (
+        {dice.history.map(({ number, result }) => (
           <li key={number}>
             #{number}: {notation(result)} = {result.total} ({result.rolls.join(', ')})
-            {isMovementRoll && ', movement budget'}
           </li>
         ))}
       </ol>

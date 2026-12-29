@@ -163,7 +163,7 @@ actions. They are not gameplay bindings, and `input/bindings.ts` did not change.
 
 ### One player at a time
 
-Only the device of the player who owns the active character controls the board. This is a diagnostic choice, not a
+Only the device of the player who owns the active character controls the board. The active character follows the
 turn. See [whose input counts](INTERACTIVE_BOARD_SANDBOX.md#whose-input-counts), also for the mouse.
 
 ### Cursor steps

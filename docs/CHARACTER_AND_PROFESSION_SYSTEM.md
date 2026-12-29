@@ -235,7 +235,7 @@ identifier. The client maps its slots to it, and a device that disconnects chang
 - Every ownership is complete: each character has one human player who takes part, and each of them has a character. Before
   play begins, there is simply no ownership yet.
 
-The Board Sandbox keeps its own `party.ts`, bound to input slots and four fixed identifiers. Its automatic exchange when
+The Board Sandbox maps input slots to human players in its `party.ts`. Its automatic exchange when
 a player would be left without a character is a diagnostic rule, and was not taken over.
 
 ## Milestones and levels

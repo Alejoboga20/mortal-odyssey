@@ -1,8 +1,11 @@
+import { getPartyCharacter } from '@mortal-odyssey/game-core';
+
 import { Toggle } from '../../components/asset-studio/Toggle.tsx';
 import { Choice } from '../../components/Choice.tsx';
 import { PageLink } from '../../components/PageLink.tsx';
 import { StatusRow } from '../../components/StatusRow.tsx';
 import { Button } from '../../components/ui/button.tsx';
+import type { BoardModel } from '../../features/board-rendering/index.ts';
 import { useInputState } from '../../hooks/use-input.ts';
 import {
   activeSlot,
@@ -10,13 +13,28 @@ import {
   useBoardSandboxStore,
   type SandboxView,
 } from './board-sandbox-store.ts';
+import { fixtureOf } from './diagnostic-game.ts';
 import { BOARD_FIXTURES } from './fixtures.ts';
 import { DiceSection } from './panels/DiceSection.tsx';
 import { range } from './panels/format.ts';
 import { CameraSection, RenderingSection, TileSection } from './panels/InspectionSections.tsx';
-import { MovementSection } from './panels/MovementSection.tsx';
+import { CharacterSection } from './panels/CharacterSection.tsx';
+import { eventText, problemText, stepLabel } from './panels/describe-session.ts';
+import { EventSection } from './panels/EventSection.tsx';
+import { InteractionSection } from './panels/InteractionSection.tsx';
+import { InventorySection } from './panels/InventorySection.tsx';
 import { PartySection, PlayerDevice } from './panels/PartySection.tsx';
-import { mouseSlot, sandboxCamera, useSandboxBoard } from './sandbox-board.ts';
+import { SessionSection } from './panels/SessionSection.tsx';
+import { StorageSection } from './panels/StorageSection.tsx';
+import { TurnSection } from './panels/TurnSection.tsx';
+import {
+  budgetsOf,
+  followActiveCharacter,
+  mouseSlot,
+  sandboxCamera,
+  useSandboxBoard,
+} from './sandbox-board.ts';
+import { turnStep } from './turn-step.ts';
 import { useBoardControls } from './use-board-controls.ts';
 
 const PANEL =
@@ -48,8 +66,8 @@ export default function BoardSandboxPage() {
         <header className="flex flex-col gap-1">
           <h1 className="text-xl font-medium">Board Sandbox</h1>
           <p className="text-sm text-muted-foreground">
-            Technical integration (development only). Terrain, costs, budgets and sight are
-            diagnostic values, not game rules.
+            Gameplay systems working together (development only). Boards, items, places, costs and
+            sight are diagnostic, not content or rules of the game.
           </p>
           <PageLink to="/">Diagnostics and display settings</PageLink>
           <PageLink to="/controllers">Controllers</PageLink>
@@ -57,6 +75,8 @@ export default function BoardSandboxPage() {
         </header>
         <PartySection model={model} />
         <ControlSection />
+        <EventSection />
+        <SessionSection />
         <BoardSection />
         <DiceSection />
         <HelpSection />
@@ -64,6 +84,7 @@ export default function BoardSandboxPage() {
       <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
         <ActiveCharacter />
         <div className="flex gap-2">
+          <NextStep model={model} />
           <Button
             variant="outline"
             onClick={() => {
@@ -84,7 +105,11 @@ export default function BoardSandboxPage() {
       </div>
       {arePanelsOpen && (
         <aside aria-label="Inspection" className={`${PANEL} right-0 border-l`}>
-          <MovementSection model={model} />
+          <TurnSection model={model} />
+          <InteractionSection />
+          <CharacterSection />
+          <InventorySection />
+          <StorageSection />
           <TileSection />
           <CameraSection model={model} />
           <RenderingSection />
@@ -96,24 +121,65 @@ export default function BoardSandboxPage() {
 
 /** Also visible without the panels. */
 function ActiveCharacter() {
-  const name = useBoardSandboxStore(
-    ({ simulation, activeCharacter }) => simulation.characters[activeCharacter].name,
-  );
+  const { session } = useBoardSandboxStore((state) => state.game);
+  const id = useBoardSandboxStore((state) => state.activeCharacter);
   const slot = useBoardSandboxStore(activeSlot);
+  const problem = useBoardSandboxStore((state) => state.problem);
+  const isOffered = useBoardSandboxStore((state) => state.isEndOfTurnOffered);
+  // What the latest command came to, also without the panels. Its last event says most.
+  const latest = useBoardSandboxStore(({ events }) => events[0]?.event);
+  const news = latest && eventText(latest, session);
+  const { name } = getPartyCharacter(session.party, id);
+  const budgets = budgetsOf(session, id);
+  const box = 'rounded-lg bg-background/90 px-3 py-1 text-center text-sm';
   return (
-    <p
-      role="status"
-      aria-label="Active character"
-      className="rounded-lg bg-background/90 px-3 py-1 text-sm whitespace-nowrap"
+    <>
+      {problem && (
+        <p role="alert" className={`${box} border border-destructive`}>
+          {problemText(problem, session)}
+        </p>
+      )}
+      {news && !problem && (
+        <p role="status" aria-label="Latest event" className={box}>
+          {news}
+        </p>
+      )}
+      {isOffered && (
+        <p className={box}>Confirm again to end the turn, or cancel to go on with it.</p>
+      )}
+      <p role="status" aria-label="Active character" className={`${box} whitespace-nowrap`}>
+        {name}, controlled by Player {slot}
+      </p>
+      {budgets && (
+        <p role="status" aria-label="Points" className={`${box} whitespace-nowrap`}>
+          {budgets.movement.remaining} movement, {budgets.action.remaining} action
+        </p>
+      )}
+    </>
+  );
+}
+
+function NextStep({ model }: { model: BoardModel }) {
+  const { session } = useBoardSandboxStore((state) => state.game);
+  const id = useBoardSandboxStore((state) => state.activeCharacter);
+  const { advanceTurn } = useBoardSandboxStore.getState();
+  const { step, isDue } = turnStep(session, id);
+  return (
+    <Button
+      disabled={!isDue}
+      onClick={() => {
+        advanceTurn();
+        followActiveCharacter(model);
+      }}
     >
-      {name}, controlled by Player {slot}
-    </p>
+      {stepLabel(step)}
+    </Button>
   );
 }
 
 function BoardSection() {
-  const fixture = useBoardSandboxStore((state) => state.fixture);
-  const sightRadius = useBoardSandboxStore((state) => state.simulation.sightRadius);
+  const fixture = useBoardSandboxStore(({ game }) => fixtureOf(game.setup));
+  const sightRadius = useBoardSandboxStore((state) => state.game.sightRadius);
   const view = useBoardSandboxStore((state) => state.view);
   const { chooseFixture, setSightRadius, resetBoard, resetExploration, updateView } =
     useBoardSandboxStore.getState();
@@ -197,18 +263,19 @@ function HelpSection() {
     <section aria-label="Help" className="flex flex-col gap-2 text-sm text-muted-foreground">
       <p>
         Mouse: click chooses a destination, &quot;Confirm movement&quot; goes there, drag pans,
-        wheel zooms, right or Shift drag rotates. Click the board after using a panel, to give it
-        the keyboard back.
+        wheel zooms, right or Shift drag rotates. The other actions are buttons. Click the board
+        after using a panel, to give it the keyboard back.
       </p>
       <p>
-        Keyboard: arrows or WASD move the cursor, Enter chooses and Enter again confirms, Escape
-        cancels, P changes to the player&apos;s next character, Space and F zoom, Q and E rotate, M
-        resets the camera.
+        Keyboard: Enter begins the round and the turn. Then arrows or WASD move the cursor, Enter
+        chooses a tile and Enter again goes there. Twice on the own tile, it uses what is there.
+        Escape cancels; with nothing selected, Escape and then Enter end the turn. P looks at the
+        player&apos;s next character, Space and F zoom, Q and E rotate, M resets the camera.
       </p>
       <p>
-        Controller: directional pad or left stick moves the cursor, A / Cross chooses and confirms,
-        B / Circle cancels, View / Create changes the character, right stick pans, triggers zoom,
-        bumpers rotate, Menu / Options resets the camera.
+        Controller: the same with the directional pad or left stick for the cursor, A / Cross as
+        Enter and B / Circle as Escape. View / Create looks at the next character, right stick pans,
+        triggers zoom, bumpers rotate, Menu / Options resets the camera.
       </p>
     </section>
   );

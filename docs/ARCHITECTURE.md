@@ -78,7 +78,8 @@ applications resolve them. Delete it when a real export exists.
   `SceneCanvas` creates the renderer for all of them. `scenes/diagnostics` is isolated and not a base
   for game scenes.
 - `features/board-rendering` draws board views of `game-core`. `diagnostics/board` connects it with the engine, the
-  dice, local players and 3D models. Its rules are diagnostic and stay there. See
+  dice, local players and 3D models, and plays the [gameplay session](GAMEPLAY_SANDBOX_INTEGRATION.md) of `game-core` with
+  diagnostic content that stays there. See
   [BOARD_RENDERING.md](BOARD_RENDERING.md) and [ADR 12](adr/0012-integration-sandbox.md).
 - Without WebGL 2, after losing the context, or if the scene throws, a message replaces the
   canvas and the rest of the page keeps working.
@@ -161,6 +162,9 @@ Intended properties of `game-core`:
 
 Time, randomness and I/O are passed in, never read from the environment.
 
+The [gameplay session](GAMEPLAY_SANDBOX_INTEGRATION.md) does this for exploration, in the browser only. Further systems
+join it through [these contracts](planning/GAMEPLAY_WAVE_2_CONTRACTS.md).
+
 ## Testing
 
 | Level       | Tool                          | Needs               | Covers                                                                                      |
@@ -170,7 +174,7 @@ Time, randomness and I/O are passed in, never read from the environment.
 | Functional  | Playwright                    | PostgreSQL, browser | Frontend to database; simulated controllers; full screen and preferences; WebGL not assumed |
 | No WebGL    | Playwright                    | PostgreSQL, browser | The fallback message                                                                        |
 | Assets      | Playwright, SwiftShader       | Browser             | Asset Studio; every registered asset loads in Three.js                                      |
-| Board       | Playwright, SwiftShader       | Browser             | Board Sandbox: movement, fog, dice, 3D models, full screen                                  |
+| Board       | Playwright, SwiftShader       | Browser             | Board Sandbox: turns, items, checks, fog, 3D models, full screen                            |
 | Blender     | Vitest                        | Blender             | Generation, export and previews                                                             |
 | Graphics    | Playwright, SwiftShader       | PostgreSQL, browser | The scene renders, animates and follows the presets, on the CPU                             |
 

@@ -1,8 +1,11 @@
 # Interactive Board Sandbox
 
-A development-only page, `/board-sandbox`, where the board engine, the renderer, the dice, the input system,
-the display system and the asset pipeline work together: one to four people control four placeholder
-characters, move them, discover tiles, roll dice and see Blender models on the board.
+A development-only page, `/board-sandbox`, where the board engine, the renderer, the input system, the display system,
+the asset pipeline and the gameplay systems work together: one to four people play four characters in turns, move them,
+gather and store items, make skill checks and see Blender models on the board.
+
+This page describes the board, the players and the display. Turns, items, checks, commands and saving are in
+[GAMEPLAY_SANDBOX_INTEGRATION.md](GAMEPLAY_SANDBOX_INTEGRATION.md).
 
 It is a tool for integration, not the game. Production builds do not contain it, and nothing here is a
 precedent for rules, balance, interface or art.
@@ -13,9 +16,9 @@ precedent for rules, balance, interface or art.
 
 1. Run `pnpm dev` and open <http://localhost:5173/board-sandbox>, or follow the link on the diagnostics page.
    Neither PostgreSQL nor the backend is needed.
-2. Click a light tile. The path and its cost appear. Press "Confirm movement".
-3. Click the water east of the start (`q 1, r 0`) and press "Open this tile". The other bank can be reached.
-4. Press "Roll 1d6 as movement budget" under "Dice".
+2. Press "Begin round" and "Start turn". The first character rolls for movement.
+3. Click a light tile. The path and its cost appear. Press "Confirm movement".
+4. Continue with the [gameplay loop](GAMEPLAY_SANDBOX_INTEGRATION.md#try-it).
 
 ## Confirmed decisions and diagnostic assumptions
 
@@ -27,69 +30,49 @@ characters.
 
 Everything else is an assumption that only lets the systems be tried. None of it is decided for the game:
 
-| Topic          | In the sandbox                                                                                                 |
-| -------------- | -------------------------------------------------------------------------------------------------------------- |
-| Terrain        | Costs, heights and traversal of the drawings in `fixtures.ts`                                                  |
-| Traversal      | The engine's default policy: `traversable` and `movementCost`. Height does not matter                          |
-| Budget         | 5 at the start, set by hand or by a roll, for each character. Moving spends it. Only "Reset budget" refills it |
-| Movement roll  | The total is the budget. A negative total counts as 0                                                          |
-| Occupied tiles | Characters pass through each other and may share a tile                                                        |
-| Sight          | All tiles within a radius, 2 at the start. Nothing blocks it. Moving also reveals what lies on the way         |
-| Knowledge      | One exploration state, shared by the party                                                                     |
-| Active player  | Whoever owns the active character, which is chosen by hand. There are no turns                                 |
+| Topic          | In the sandbox                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| Terrain        | Costs, heights and traversal of the drawings in `fixtures.ts`                                          |
+| Traversal      | The engine's default policy: `traversable` and `movementCost`. Height does not matter                  |
+| Occupied tiles | Characters pass through each other and may share a tile                                                |
+| Sight          | All tiles within a radius, 2 at the start. Nothing blocks it. Moving also reveals what lies on the way |
+| Knowledge      | One exploration state, shared by the party                                                             |
+| Active player  | Whoever owns the character that is shown. It follows the turn, and others can be looked at at any time |
 
-Action points, professions, encounters and turns do not exist here.
+Points, items and interactions have [their own list](GAMEPLAY_SANDBOX_INTEGRATION.md#diagnostic-settings).
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph core[game-core]
-    board[Board, paths, exploration]
-    dice[Random numbers, dice]
-  end
-  subgraph sandbox[diagnostics/board]
-    simulation[simulation.ts] --> store
-    party[party.ts] --> store
-    rolls[sandbox-dice.ts] --> store
-    store[board-sandbox-store.ts<br/>coordinator]
-  end
-  board --> simulation
-  dice --> rolls
-  input[Input system] -->|actions of the owner| store
-  store --> projection[sandbox-board.ts<br/>projectBoard] --> renderer[Board renderer]
-  store --> panels[Panels]
-  registry[Asset registry] --> models[SandboxModels] --> renderer
-```
+The [diagram of the session](GAMEPLAY_SANDBOX_INTEGRATION.md#architecture) shows how the parts work together.
 
 | In `apps/web/src/diagnostics/board` | Responsibility                                                                |
 | ----------------------------------- | ----------------------------------------------------------------------------- |
 | `fixtures.ts`                       | Boards of the engine, starting tiles, model placements                        |
-| `party.ts`                          | Players, characters, ownership and its validation. Pure                       |
-| `simulation.ts`                     | Planning, moving, sight, changes of the board. Pure, over `game-core`         |
-| `sandbox-dice.ts`                   | A generator, its history, and the link from a roll to a budget. Pure          |
-| `board-sandbox-store.ts`            | Coordinates the three                                                         |
+| `gameplay-fixtures.ts`              | Diagnostic items, places, caches and settings                                 |
+| `party.ts`                          | Relates human players to input slots. Pure                                    |
+| `diagnostic-game.ts`                | The session of `game-core` with the interactions. Pure                        |
+| `sandbox-dice.ts`                   | The dice tester: a generator and its history. Pure                            |
+| `board-sandbox-store.ts`            | Coordinates them                                                              |
 | `sandbox-board.ts`                  | What the renderer and the panels get from the store; the camera; mouse clicks |
-| `board-controls.ts`                 | Semantic actions to cursor, camera, selection and confirmation                |
+| `board-controls.ts`                 | Semantic actions to cursor, camera, confirming and cancelling                 |
 | `CharacterTokens.tsx`               | Tokens and their animation                                                    |
+| `SessionMarkers.tsx`                | Placeholder shapes for the settlement, items and interactions                 |
 | `SandboxModels.tsx`                 | GLB models as a decoration of the board renderer                              |
 | `panels/`                           | The interface                                                                 |
 
-These are not production models. A character is an identifier, a name, a position and a budget.
-
 ### State
 
-| Logical                                                               | Presentational                                               |
-| --------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Board, exploration, sight radius, characters with position and budget | Hovered tile, cursor, what directions move, visible overlays |
-| Players and ownership, active character, destination                  | The last path, for the animation                             |
-| Seed, generator state and dice history                                | Dice chosen in the panel, model status, measurements         |
+| Logical                                              | Presentational                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| The game: session, completed interactions, sight     | Character that is shown, destination, hovered tile, cursor |
+| The commands that led to it                          | Events, the last refusal, the last path for the animation  |
+| Seed, generator state and history of the dice tester | Visible overlays, dice chosen, model status, measurements  |
 
 Paths, reachable tiles and costs are not stored. They are calculated from the logical state, so they cannot
 be out of date.
 
 Everything is in memory, in a store outside React. Full screen, graphics settings and other pages of the
-application leave it alone. **Reloading the page resets it.** There is no persistence and no server.
+application leave it alone. **Reloading the page resets it**, unless you saved the game as text. There is no server.
 
 ## Board and renderer
 
@@ -115,13 +98,13 @@ crossing is opened. The other fixtures test rendering, as described in
 ## Players, devices and characters
 
 ```text
-device  --input system-->  player slot 1-4  --party.owners-->  characters  <--  active character
+device  --input system-->  player slot 1-4  --ownership-->  characters  <--  active character
 ```
 
 - **Device:** belongs to the [input system](INPUT_SYSTEM.md#local-players), which assigns it to a slot.
 - **Human player:** a slot of the input system. Slots 1 to the number of players take part.
 - **Character:** knows neither its player nor a device.
-- **Ownership:** `party.owners` has one player per character. Two owners cannot be expressed.
+- **Ownership:** `ownership` of the session has one player per character. Two owners cannot be expressed.
 
 | Players | Automatic distribution |
 | ------- | ---------------------- |
@@ -130,11 +113,11 @@ device  --input system-->  player slot 1-4  --party.owners-->  characters  <--  
 | 3       | 2 + 1 + 1              |
 | 4       | 1 + 1 + 1 + 1          |
 
-- `checkedParty` rejects anything but four characters, an owner who does not take part, and a player without a
+- The session refuses anything but four characters, an owner who does not take part, and a player without a
   character. The state stays as it was.
 - Giving away a player's only character exchanges it for the first one of the new owner, like devices that swap
   slots. So four players can reorder their characters too.
-- Changing the number of players deals the characters again and clears the destination. Positions, budgets,
+- Changing the number of players deals the characters again and clears the destination. Turns, positions, items,
   exploration, dice and devices stay. The same goes for changing an owner by hand, which moves only ownership.
 - A controller that disconnects changes nothing here. Its slot stays reserved.
 
@@ -148,21 +131,21 @@ and always work. So do the panels, camera drags and the wheel, whoever has the m
 
 ## Movement
 
-1. The destination is planned with `findPath` on `knownBoard`, which contains only discovered tiles.
+1. The destination is planned with `planMovement` of the session, which uses `findPath` on discovered tiles only.
 2. The path, its length and cost are shown exactly as returned. Reachable tiles come from
-   `findReachableTiles` with the remaining budget.
-3. "Confirm movement", or the confirm action on the chosen tile, calls `moveCharacter`. It plans again, and
-   changes position, budget and exploration in one step, or nothing.
+   `findReachableTiles` with the movement points that are left. Without a turn there are none.
+3. "Confirm movement", or confirming the chosen tile, sends the command `move-character`. The session plans again, and
+   changes position, points and exploration in one step, or nothing.
 4. The destination is cleared, so a second confirmation has nothing to do.
 
-| "Movement" says    | Meaning                                               |
-| ------------------ | ----------------------------------------------------- |
-| within the budget  | Can be confirmed                                      |
-| exceeds the budget | There is a path, which is shown                       |
-| no known way there | Blocked, or only reachable through undiscovered tiles |
-| not discovered yet | An unknown tile. Nothing else is said about it        |
-| already there      | The character's own tile                              |
-| no such tile       | Not on the board. Cannot be clicked                   |
+| "Movement" says            | Meaning                                               |
+| -------------------------- | ----------------------------------------------------- |
+| within the points          | Can be confirmed                                      |
+| not enough movement points | There is a path, which is shown                       |
+| no known way there         | Blocked, or only reachable through undiscovered tiles |
+| not discovered yet         | An unknown tile. Nothing else is said about it        |
+| already there              | The character's own tile                              |
+| no such tile               | Not on the board. Cannot be clicked                   |
 
 The token's animation starts after the character has arrived logically. It takes no part in the state, and input
 keeps working during it.
@@ -170,8 +153,8 @@ keeps working during it.
 ### Changing the board
 
 For a known tile, "Open this tile", "Block this tile" and "Cost to enter" call `updateHexTiles`. The renderer
-and the overlays follow because they read the new board. A future bridge could do the same, or supply a
-traversal policy.
+and the overlays follow because they read the new board. These are debug tools. The diagnostic bridge uses a
+traversal change of the session instead, which lies on top of the board.
 
 ![The crossing is open](images/board-integration-crossing.png)
 
@@ -183,10 +166,12 @@ character as well (`mergeExplorations`); sharing one is a shortcut of the sandbo
 
 ![Visible, discovered and unknown tiles](images/board-integration-exploration.png)
 
-## Dice
+## Dice tester
+
+Apart from the session, which has its own generators: rolling here changes nothing there.
 
 "Roll" uses `rollDice` with a generator made by `createRandom(seed)`. "Restart from the seed" gives the same
-results for the same sequence of rolls. Both kinds of roll use the same generator, so a movement roll advances it too.
+results for the same sequence of rolls.
 The panel shows the generator's state, which reveals every future result: a player's interface must never do that.
 See [RANDOMNESS_AND_DICE.md](RANDOMNESS_AND_DICE.md#multiplayer).
 
@@ -205,32 +190,22 @@ Blender is not needed to run, build or test this. Animations of models are not p
 
 ## Controls
 
-Provisional, and only for this page. The mouse, the panels and the camera are described in
-[BOARD_RENDERING.md](BOARD_RENDERING.md#controls).
-
-| Effect                            | Keyboard               | Controller (Xbox / PlayStation) | Mouse                  |
-| --------------------------------- | ---------------------- | ------------------------------- | ---------------------- |
-| Join                              | Enter                  | A / Cross                       |                        |
-| Move the cursor                   | Arrow keys, WASD       | Directional pad, left stick     |                        |
-| Choose the destination            | Enter                  | A / Cross                       | Click                  |
-| Confirm the movement              | Enter on the same tile | A / Cross on the same tile      | "Confirm movement"     |
-| Cancel                            | Escape                 | B / Circle                      | Click beside the board |
-| Next character of the same player | P                      | View / Create                   | Character buttons      |
-
-A character of another player is activated in the panel.
+Provisional, and only for this page. The table is in
+[GAMEPLAY_SANDBOX_INTEGRATION.md](GAMEPLAY_SANDBOX_INTEGRATION.md#controls). The mouse, the panels and the camera are described
+in [BOARD_RENDERING.md](BOARD_RENDERING.md#controls).
 
 ## Testing
 
 | Command                                            | Covers                                                                         |
 | -------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `pnpm --filter @mortal-odyssey/web test`           | Party, simulation, projection, dice, and the page with simulated controllers   |
+| `pnpm --filter @mortal-odyssey/web test`           | Party, the game, projection, dice, and the page with simulated controllers     |
 | `pnpm --filter @mortal-odyssey/e2e test:e2e:board` | The page in Chromium with software rendering, including models and full screen |
 
 Run `pnpm build` once before the second one, which needs the built packages.
 
 ### Performance
 
-Measured on 2026-12-27 in headless Chromium with SwiftShader, on the CPU of the homelab (16 cores, no GPU), with a
+Measured on 2026-12-27, before the session and its markers were added, in headless Chromium with SwiftShader, on the CPU of the homelab (16 cores, no GPU), with a
 canvas of 640 × 720 pixels, quality `medium` and the whole board shown. Draw calls include shadows. This says
 nothing about real graphics hardware, and none of it is a budget:
 
@@ -262,32 +237,34 @@ Not done yet with physical controllers, on a TV or on Windows. Use Chrome or Edg
 
 1. Leave "Human players" at 1. Click the board, then press Enter, or A / Cross on a controller. "Player 1 input"
    names the device.
-2. Check that there are four characters, and change between them with P or View / Create.
-3. Move each of them to a different place. The others stay where they are, and fog lifts around the one that moves.
-4. Roll three times, press "Restart from the seed" and roll again. The results are the same.
+2. Check that there are four characters, and look at each with P or View / Create.
+3. Play a round. Move each of them to a different place. The others stay where they are, and fog lifts around the one that
+   moves.
+4. Roll three times in the dice tester, press "Restart from the seed" and roll again. The results are the same.
 
 **Two players**
 
 1. Connect two controllers and press A / Cross on each. Set "Human players" to 2.
-2. Player 1 has characters 1 and 3, player 2 has 2 and 4. With character 1 active, only the first controller does
-   anything.
-3. Press "Character 2". Now only the second one does. View / Create changes to character 4, never to 1 or 3.
+2. Player 1 has the Engineer and the Philosopher, player 2 the Physician and the Soldier. In the Engineer's turn, only the
+   first controller does anything.
+3. End it with B / Circle and A / Cross. Now only the second controller does. View / Create shows the Soldier, never the
+   others.
 
 **Three players**
 
-1. Set "Human players" to 3. Player 1 has characters 1 and 4.
-2. Activate each character in turn. Its owner can move it, and nobody else can.
+1. Set "Human players" to 3. Player 1 has the Engineer and the Soldier.
+2. Play a round. The owner of each character can move it, and nobody else can.
 
 **Four players**
 
 1. Connect four controllers and join with each. Set "Human players" to 4.
-2. Activate each character in turn, and let all four people press buttons at once. Only the owner has an effect.
+2. Play a round, and let all four people press buttons at once. Only the owner has an effect.
 3. Unplug one controller. There are still four characters. Plug it in again and press A / Cross.
 
 **Display**
 
 1. Move a character, roll, and enter full screen with the button, V, or the right stick button.
-2. Positions, owners, budget, fog and dice history are unchanged. Leave full screen and check again.
+2. Positions, owners, points, items, fog and dice history are unchanged. Leave full screen and check again.
 3. Follow "Diagnostics and display settings", change the graphics quality, and come back with the link there. Nothing
    was lost, and the controllers still have their slots.
 
@@ -304,22 +281,7 @@ Not done yet with physical controllers, on a TV or on Windows. Use Chrome or Edg
 - Physical controllers, real graphics hardware, TVs, Windows and an installed window are unverified. Controllers are
   simulated in the tests.
 - Tokens cannot be clicked. A click goes to the tile behind them.
-- The panels cannot be operated with a controller, so handing over to another player needs a mouse.
+- The panels cannot be operated with a controller, so items and changes of owners need a mouse.
 - Four tokens on one tile are crowded.
 - A discovered tile shows its current values, not those last seen: a
   [limitation of the engine's view](HEX_BOARD_ENGINE.md#known-limitations).
-
-## Future gameplay
-
-Nothing here is implemented. What the real systems could take from the sandbox:
-
-- **Characters and professions:** state keyed by a character identifier; a traversal policy per character for
-  `findPath`.
-- **Turns and action points:** a rule decides the active character instead of a button, and refills budgets. Action
-  points would be a second, separate number.
-- **Encounters, quests and combat:** positions on the board say who is near. Moving returns the whole path, so a rule
-  can look at every tile on the way.
-- **Campaigns and multiplayer:** the logical state is plain data except for the board, which has its own serialized
-  form. A server would hold it, and receive the intention to move, never the result.
-
-Rules belong in `game-core`. Write them there from product requirements instead of moving this code.
