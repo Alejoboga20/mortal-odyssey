@@ -1,0 +1,63 @@
+{
+  "asset": "character-philosopher",
+  "glbSha256": "1e5900d00c5f8879fed42d4ed79b1e4585afbe9838a0ff3225c75b138e1a123f",
+  "tools": {
+    "gltfValidator": "2.0.0-dev.3.10",
+    "three": "188"
+  },
+  "technicalValidation": "passed",
+  "issues": [],
+  "fileSizeBytes": 683472,
+  "measured": {
+    "vertexCount": 8089,
+    "triangleCount": 8109,
+    "meshCount": 12,
+    "materialCount": 5,
+    "dimensions": {
+      "x": 1.1751,
+      "y": 1.8,
+      "z": 0.5412
+    },
+    "textures": [],
+    "animations": [
+      {
+        "name": "idle",
+        "durationSeconds": 2.4
+      },
+      {
+        "name": "idle-ponder",
+        "durationSeconds": 4.8
+      },
+      {
+        "name": "melee-attack",
+        "durationSeconds": 0.7
+      },
+      {
+        "name": "melee-thrust",
+        "durationSeconds": 0.8
+      },
+      {
+        "name": "melee-tome",
+        "durationSeconds": 0.9
+      },
+      {
+        "name": "walk",
+        "durationSeconds": 0.8
+      }
+    ]
+  },
+  "equipped": {
+    "triangleCount": 9099,
+    "meshCount": 17
+  },
+  "triangleBudget": {
+    "measured": 9099,
+    "target": 7000,
+    "limit": 10000,
+    "isWithinTarget": false
+  },
+  "artisticReview": {
+    "reference": "GR-02",
+    "status": "approved"
+  }
+}
