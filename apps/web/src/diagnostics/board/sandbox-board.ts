@@ -6,14 +6,12 @@ import {
   hexKey,
   knownBoard,
   planMovement,
-  toExploredHexBoardView,
   toHexBoardView,
   type ExplorationState,
   type GameSession,
   type HexBoard,
   type HexCoordinate,
   type HexKey,
-  type HexTileView,
   type MovementPlan,
 } from '@mortal-odyssey/game-core';
 import { useMemo } from 'react';
@@ -21,6 +19,7 @@ import { useMemo } from 'react';
 import {
   BoardCameraRig,
   createBoardModel,
+  createExploredBoardModel,
   findTile,
   type BoardModel,
 } from '../../features/board-rendering/index.ts';
@@ -32,18 +31,8 @@ import type { CharacterId } from './party.ts';
 /** Shared by the scene, which shows it, and by the controls and buttons, which move it. */
 export const sandboxCamera = new BoardCameraRig();
 
-/** Stands in for a tile that the party does not know. It says nothing except where it is. */
-const CONCEALED: Omit<HexTileView, 'coordinate'> = {
-  terrainId: 'unknown',
-  elevation: 0,
-  traversable: false,
-  movementCost: 0,
-};
-
 /**
- * What the renderer gets. game-core leaves out unknown tiles, and the renderer draws them as fog, so
- * they come back here as coordinates without data. The outline and the extent of the board are
- * therefore not secret.
+ * What the renderer gets: only what the party knows.
  *
  * @param isWhole Debug: everything, whatever is explored.
  */
@@ -51,23 +40,9 @@ export function projectBoard(
   { board, exploration }: { readonly board: HexBoard; readonly exploration: ExplorationState },
   isWhole: boolean,
 ): BoardModel {
-  const whole = createBoardModel(toHexBoardView(board));
-  if (isWhole) return whole;
-  const { tiles } = toExploredHexBoardView(board, exploration);
-  const known = new Set(tiles.map(({ coordinate }) => hexKey(coordinate)));
-  const concealed = whole.tiles
-    .filter(({ view }) => !known.has(hexKey(view.coordinate)))
-    .map(({ view }) => ({ ...CONCEALED, coordinate: view.coordinate }));
-  return createBoardModel(
-    { tiles: [...tiles, ...concealed] },
-    {
-      exploration: tiles.map(({ coordinate, explorationStatus }) => ({
-        coordinate,
-        status: explorationStatus,
-      })),
-      bounds: whole.bounds,
-    },
-  );
+  return isWhole
+    ? createBoardModel(toHexBoardView(board))
+    : createExploredBoardModel(board, exploration);
 }
 
 const useSession = () => useBoardSandboxStore((state) => state.game.session);

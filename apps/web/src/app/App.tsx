@@ -33,6 +33,8 @@ const diagnostics = import.meta.env.DEV
       CreatureSurface: lazy(
         () => import('../diagnostics/creature-review/CreatureReviewSurface.tsx'),
       ),
+      GoldenPage: lazy(() => import('../diagnostics/golden-scene/GoldenScenePage.tsx')),
+      GoldenSurface: lazy(() => import('../diagnostics/golden-scene/GoldenSceneSurface.tsx')),
     }
   : null;
 
@@ -56,6 +58,16 @@ function currentScreen(pathname: string) {
       surface: (
         <Suspense fallback={null}>
           <diagnostics.BoardSurface />
+        </Suspense>
+      ),
+    };
+  }
+  if (diagnostics && pathname === '/golden-scene') {
+    return {
+      ui: <diagnostics.GoldenPage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.GoldenSurface />
         </Suspense>
       ),
     };

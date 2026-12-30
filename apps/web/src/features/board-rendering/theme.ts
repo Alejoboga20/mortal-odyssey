@@ -38,6 +38,8 @@ export interface BoardTheme {
   readonly explorationTints: Readonly<Record<Exclude<ExplorationStatus, 'unknown'>, string>>;
   readonly decorations: Readonly<Record<'canopy' | 'trunk' | 'rock', SurfaceStyle>>;
   readonly overlays: Readonly<Record<OverlayName, OverlayStyle>>;
+  /** Pulls overlays towards the camera, in steps of the depth buffer, past uneven ground. 1 by default. */
+  readonly overlayDepthBias?: number;
 }
 
 /** Technical placeholder. Not the game's look: see docs/art-direction/ART_DIRECTION_DOCUMENT.md. */

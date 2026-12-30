@@ -14,6 +14,8 @@ interface Props {
   /** From `createBoardModel`. Keep its identity while the board does not change. */
   model: BoardModel;
   decorations?: Readonly<Record<string, DecorationComponent>>;
+  /** Drawn instead of prisms and decorations, such as `ModelTiles`. Made of `Instances` with tiles. */
+  terrain?: ReactNode;
   /** The pointer moved to another tile. Null when it left the board. */
   onHover?: (coordinate: HexCoordinate | null) => void;
   /** A tile was clicked, or the space around the board: null. */
@@ -26,6 +28,7 @@ interface Props {
 export function HexBoard({
   model,
   decorations = PLACEHOLDER_DECORATIONS,
+  terrain,
   onHover,
   onSelect,
   children,
@@ -64,7 +67,7 @@ export function HexBoard({
           if (event.type === 'click') onSelect?.(null);
         }}
       >
-        <Terrain decorations={decorations} />
+        {terrain ?? <Terrain decorations={decorations} />}
       </group>
       {/* Outside the group, so overlays never get in the way of the pointer. */}
       {children}

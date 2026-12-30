@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { Object3D } from 'three';
 
 import { useGraphicsSettings } from '../../hooks/use-display.ts';
+import { ATMOSPHERES, DEFAULT_ATMOSPHERE, type AtmosphereId } from './atmospheres.ts';
 import { ReflectionEnvironment, TrueColors } from './ReflectionEnvironment.tsx';
 
 interface Props {
@@ -10,30 +11,36 @@ interface Props {
   reach: number;
   /** Where contact shadows are worth their cost. */
   contact?: { position: readonly [number, number, number]; size: number };
+  atmosphere?: AtmosphereId;
 }
 
+/** In texels of the shadow map, which grow with the scene. Less, and flat ground shadows itself. */
+const SHADOW_BIAS = 2.2;
+
 /**
- * Candidate for the "Mediterranean Day" of the Art Direction Document, section 08: warm sun, soft
- * sky fill, reflections for metal, contact shadows. Values are provisional.
+ * The light of every scene with approved models: sun, soft sky fill, reflections for metal, contact
+ * shadows. Colors and strengths come from `ATMOSPHERES`, so that no scene has its own.
  */
-export function DioramaLights({ reach, contact }: Props) {
+export function DioramaLights({ reach, contact, atmosphere = DEFAULT_ATMOSPHERE }: Props) {
+  const { sun, environment } = ATMOSPHERES[atmosphere];
+  const [x, y, z] = sun.direction;
   const { shadowsEnabled, shadowMapSize } = useGraphicsSettings();
   const target = useMemo(() => new Object3D(), []);
   return (
     <>
       <TrueColors />
-      <ReflectionEnvironment intensity={0.72} />
+      <ReflectionEnvironment intensity={environment} />
       <primitive object={target} />
       <directionalLight
         // Three.js never resizes an existing shadow map, so a new size needs a new light.
         key={shadowMapSize}
-        position={[reach * 0.9, reach * 1.5, reach * 0.8]}
-        color="#fff0d8"
-        intensity={2.3}
+        position={[reach * x, reach * y, reach * z]}
+        color={sun.color}
+        intensity={sun.intensity}
         target={target}
         castShadow={shadowsEnabled}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
-        shadow-normalBias={0.018}
+        shadow-normalBias={Math.max(0.018, (reach * 2 * SHADOW_BIAS) / shadowMapSize)}
         shadow-radius={2}
       >
         <orthographicCamera
