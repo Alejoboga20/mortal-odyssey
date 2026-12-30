@@ -8,6 +8,7 @@ export * from './combat/index.js';
 export * from './dice/index.js';
 export * from './effects/index.js';
 export * from './divine/index.js';
+export * from './encounters/index.js';
 export * from './integration/index.js';
 export * from './inventory/index.js';
 export * from './random/index.js';

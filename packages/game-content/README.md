@@ -8,6 +8,8 @@ Contains declarative game definitions. So far:
 - [combat abilities, equipment, rules and diagnostic enemies](../../docs/COMBAT_SYSTEM.md#content).
 - [gods and their effects](../../docs/DIVINE_SYSTEM.md#content). All numbers are
   provisional.
+- [reference encounters and quests](../../docs/ENCOUNTER_AND_QUEST_SYSTEM.md), which show what the
+  engine can do. Not a campaign, and all numbers are provisional.
 
 Rules:
 
