@@ -12,6 +12,7 @@ So far:
 - [status effects and recovery](../../docs/STATUS_EFFECT_SYSTEM.md)
 - [crafting and construction](../../docs/CONSTRUCTION_SYSTEM.md)
 - [combat](../../docs/COMBAT_SYSTEM.md)
+- [gods, favor, the collective temple and divine wrath](../../docs/DIVINE_SYSTEM.md)
 - [the session that joins them](../../docs/GAMEPLAY_SANDBOX_INTEGRATION.md), and
   [contracts between systems](../../docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md)
 

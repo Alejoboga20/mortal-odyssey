@@ -6,6 +6,8 @@ Contains declarative game definitions. So far:
   numbers are provisional.
 - [reference recipes and buildings](../../docs/CONSTRUCTION_SYSTEM.md). All numbers are provisional.
 - [combat abilities, equipment, rules and diagnostic enemies](../../docs/COMBAT_SYSTEM.md#content).
+- [gods and their effects](../../docs/DIVINE_SYSTEM.md#content). All numbers are
+  provisional.
 
 Rules:
 

@@ -4,6 +4,8 @@ import { expect, it } from 'vitest';
 import {
   COMBAT_DEFINITIONS,
   CONSTRUCTION_DEFINITIONS,
+  DIVINE_DEFINITIONS,
+  DIVINE_EFFECTS,
   EFFECTS_DEFINITIONS,
   ITEMS,
 } from '../src/index.js';
@@ -39,4 +41,15 @@ it('construction: makes items that exist', () => {
     Object.values(outcomes).flatMap((outcome) => outcome.outputs ?? []),
   );
   expect(itemIds).toEqual(expect.arrayContaining(outputs.map(({ itemId }) => itemId)));
+});
+
+it('divine: its effects are part of the effects content, and its gods own every temple', () => {
+  expect(effectIds).toEqual(expect.arrayContaining(DIVINE_EFFECTS.map(({ id }) => id)));
+  const temples = CONSTRUCTION_DEFINITIONS.buildings.flatMap(({ id, category }) =>
+    category === 'temple' ? [id] : [],
+  );
+  expect(temples.length).toBeGreaterThan(0);
+  expect(DIVINE_DEFINITIONS.deities.flatMap(({ temple }) => temple.buildingDefinitionIds)).toEqual(
+    expect.arrayContaining(temples),
+  );
 });
