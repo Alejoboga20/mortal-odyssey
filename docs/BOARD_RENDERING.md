@@ -94,7 +94,7 @@ What the renderer assumes:
 ### With game-core
 
 `toHexBoardView(board)` can be passed to `createBoardModel` as it is. `toExploredHexBoardView` leaves out unknown tiles, so
-they would not be drawn at all. `projectBoard` in `diagnostics/board/sandbox-board.ts` shows how to draw them as fog
+they would not be drawn at all. `createExploredBoardModel` draws them as fog
 without their data. Paths of `findPath` go to `PathOverlay`, and coordinates of `findReachableTiles` to
 `ReachableOverlay`.
 
@@ -230,6 +230,11 @@ primitive shapes. To use a GLB from the [asset pipeline](ASSET_PIPELINE.md):
 3. Dispose the model in the effect that loaded it, and pass `{ ...PLACEHOLDER_DECORATIONS, forest: YourForest }`.
 
 `diagnostics/board/SandboxModels.tsx` does this for single tiles, with assets of the registry.
+
+For a board made of models only, pass `terrain` to `HexBoard`, for example `ModelTiles`. It replaces the prisms and
+decorations. The [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) does this, and also shows the clouds
+(`FogOfWar`), the fading of scenery in front of characters (`BoardEffects`), `TokenIndicator` and `ContactShading`.
+Uneven models need a larger `overlayDepthBias` in the theme, or their mounds cut holes into overlays.
 
 ## Resources and performance
 

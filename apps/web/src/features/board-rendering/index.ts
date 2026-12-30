@@ -12,6 +12,7 @@ export {
   type BoardModelOptions,
   type BoardTile,
 } from './adapters/board-model.ts';
+export { createExploredBoardModel } from './adapters/explored-board.ts';
 export { DIAGNOSTIC_BOARD_THEME, type BoardTheme } from './theme.ts';
 export {
   BoardCameraRig,

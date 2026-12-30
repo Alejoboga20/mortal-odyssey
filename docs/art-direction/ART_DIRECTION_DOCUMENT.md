@@ -39,11 +39,13 @@ Quality is not the number of polygons. A polished silhouette, visual hierarchy a
 | Merchant | Broad belt, coin bags, textiles, amphorae and ornamented clothing | #B98143 #92705A #C1A05C #754F3D |
 | Navigator | Rope, blue tunic, sturdy arms, nautical tools and anchor | #427F98 #B2A58B #68594B #D1C8B5 |
 
-These are visual archetypes, not fixed gender/body requirements or equipment restrictions. A profession remains recognizable even when ordinary weapons change. Duplicate professions in the four-character party must remain distinguishable.
+These are visual archetypes, not fixed gender/body requirements or equipment restrictions. A profession remains recognizable even when ordinary weapons change. Duplicate professions in the four-character party must remain distinguishable: in the MVP by the color of their ring or by a label, not by their appearance.
 
 ### Customization and equipment
 
-**CONFIRMED:** Modular preset customization, not a sculpting UI. Support compatible body presets (slender, standard, robust), faces, hair, beard, skin tones and secondary clothing colors. Start by validating one humanoid body and one rig; expand variants only after fit and deformation are proven. No continuous facial or anatomy sliders initially. The exact variant catalog is OPEN.
+**CONFIRMED (product owner, 2026-12-30):** Cosmetic customization comes after the MVP. In the MVP each profession has its iconic default appearance, and no cosmetic variants are produced. The modular infrastructure and dynamic equipment stay.
+
+**CONFIRMED, after the MVP:** Modular preset customization, not a sculpting UI. Support compatible body presets (slender, standard, robust), faces, hair, beard, skin tones and secondary clothing colors. Start by validating one humanoid body and one rig; expand variants only after fit and deformation are proven. No continuous facial or anatomy sliders initially. The exact variant catalog is OPEN.
 
 Hybrid appearance: dynamically attached primary/secondary weapons and shields, replaceable helmets and compatible armor variants; retain base professional clothing cues and mostly fixed small accessories. Rings and amulets need not be rendered; backpack contents are not shown individually. Equipment slots and eligibility are governed by the GDD, not inferred from visual sockets. Shared skeleton, rest pose, skinning conventions and attachment transforms must be compatible across modules. Do not require a separate GLB for every possible combination. Runtime versus offline composition of skinned garments is OPEN and must be validated before expanding the catalog.
 

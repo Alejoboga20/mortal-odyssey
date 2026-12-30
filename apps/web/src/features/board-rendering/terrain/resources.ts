@@ -111,7 +111,7 @@ function createMaterials(theme: BoardTheme) {
       // Together with the overlays' lift, keeps them from flickering on the surface.
       polygonOffset: true,
       polygonOffsetFactor: -1,
-      polygonOffsetUnits: -1,
+      polygonOffsetUnits: -(theme.overlayDepthBias ?? 1),
     });
   };
   return {
