@@ -8,6 +8,7 @@ import {
   DIVINE_EFFECTS,
   EFFECTS_DEFINITIONS,
   ITEMS,
+  REFERENCE_ENCOUNTER_CONTENT,
 } from '../src/index.js';
 
 /*
@@ -51,5 +52,35 @@ it('divine: its effects are part of the effects content, and its gods own every 
   expect(temples.length).toBeGreaterThan(0);
   expect(DIVINE_DEFINITIONS.deities.flatMap(({ temple }) => temple.buildingDefinitionIds)).toEqual(
     expect.arrayContaining(temples),
+  );
+});
+
+/** Every value of a kind, wherever it is nested: conditions and consequences are in many places. */
+function findAll(data: unknown, matches: (value: Record<string, unknown>) => boolean): unknown[] {
+  if (typeof data !== 'object' || data === null) return [];
+  const nested = Object.values(data).flatMap((value) => findAll(value, matches));
+  const value = data as Record<string, unknown>;
+  return matches(value) ? [value, ...nested] : nested;
+}
+
+it('encounters: name buildings, effects, arenas and enemies that exist', () => {
+  const idsOf = (...kinds: string[]) =>
+    findAll(REFERENCE_ENCOUNTER_CONTENT, ({ kind }) => kinds.includes(String(kind))).map(
+      (value) => (value as { definitionId: string }).definitionId,
+    );
+  const buildings = idsOf('building');
+  expect(buildings.length).toBeGreaterThan(0);
+  expect(CONSTRUCTION_DEFINITIONS.buildings.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(buildings),
+  );
+  expect(effectIds).toEqual(expect.arrayContaining(idsOf('apply-effect', 'remove-effect')));
+
+  const combats = REFERENCE_ENCOUNTER_CONTENT.encounters.flatMap((each) => each.combats ?? []);
+  expect(combats.length).toBeGreaterThan(0);
+  expect(COMBAT_DEFINITIONS.arenas.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(combats.map(({ arenaId }) => arenaId)),
+  );
+  expect(COMBAT_DEFINITIONS.enemies.map(({ id }) => id)).toEqual(
+    expect.arrayContaining(combats.flatMap(({ enemyDefinitionIds }) => enemyDefinitionIds)),
   );
 });
