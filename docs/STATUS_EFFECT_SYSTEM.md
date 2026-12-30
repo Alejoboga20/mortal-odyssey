@@ -76,11 +76,12 @@ An `EffectDefinition` is data. There are no scripts or conditions in it.
 
 An effect with none of these is a mark, such as `wet` or `flammable`. Others find it in `definitionIds`.
 
-Another system adds its own effects as data, by joining lists before the check. There is one catalog:
+Another system adds its own effects as data. There is one catalog, and `EFFECTS_DEFINITIONS` already has those of the gods.
+Further lists join before the check:
 
 ```ts
 createEffectsRules(
-  { ...EFFECTS_DEFINITIONS, effects: [...EFFECTS_DEFINITIONS.effects, ...divineEffects] },
+  { ...EFFECTS_DEFINITIONS, effects: [...EFFECTS_DEFINITIONS.effects, ...moreEffects] },
   sessionRules,
 );
 ```

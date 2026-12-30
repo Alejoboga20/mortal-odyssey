@@ -102,7 +102,11 @@ it('offers whoever is incapacitated a way back without a check', () => {
   }
 });
 
-it.each(effectIds)('applies "%s" to a character whose statistics can be resolved', (id) => {
+const forCharacters = EFFECTS_DEFINITIONS.effects.flatMap(({ id, subjects }) =>
+  subjects.includes('character') ? [id] : [],
+);
+
+it.each(forCharacters)('applies "%s" to a character whose statistics can be resolved', (id) => {
   const durations = rules.effects.get(id)?.durations ?? [];
   const { state } = applyEffectsRequest(
     createEffectsState(),
