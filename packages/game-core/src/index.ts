@@ -4,6 +4,7 @@
 export * from './board/index.js';
 export * from './characters/index.js';
 export * from './construction/index.js';
+export * from './combat/index.js';
 export * from './dice/index.js';
 export * from './effects/index.js';
 export * from './integration/index.js';

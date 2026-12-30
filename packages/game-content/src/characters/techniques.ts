@@ -1,8 +1,9 @@
 import type { TechniqueDefinition } from '@mortal-odyssey/game-core';
 
 /**
- * One example per profession from section 09 of the Game Design Document. References only: they do
- * nothing yet. PROVISIONAL: the levels, because no unlock schedule is decided.
+ * One example per profession from section 09 of the Game Design Document. References only: what
+ * some of them do in combat is in `COMBAT_DEFINITIONS`. PROVISIONAL: the levels, because no unlock
+ * schedule is decided.
  */
 export const TECHNIQUES: readonly TechniqueDefinition[] = [
   { id: 'improvised-defense', name: 'Improvised Defense', minimumLevel: 1 },

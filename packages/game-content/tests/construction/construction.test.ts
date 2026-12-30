@@ -16,11 +16,11 @@ import {
 } from '@mortal-odyssey/game-core';
 import { expect, it } from 'vitest';
 
-import { CHARACTER_DEFINITIONS, CONSTRUCTION_DEFINITIONS, CRAFTED_ITEMS } from '../../src/index.js';
+import { CHARACTER_DEFINITIONS, CONSTRUCTION_DEFINITIONS, ITEMS } from '../../src/index.js';
 
 const session: SessionRules = {
   characters: createCharacterCatalog(CHARACTER_DEFINITIONS),
-  items: createItemCatalog([...BASIC_RESOURCES, ...CRAFTED_ITEMS], PROVISIONAL_EQUIPMENT_SLOTS),
+  items: createItemCatalog([...BASIC_RESOURCES, ...ITEMS], PROVISIONAL_EQUIPMENT_SLOTS),
   carryingCapacity: PROVISIONAL_INVENTORY_CAPACITY,
   turn: PROVISIONAL_EXPLORATION_TURN_CONFIG,
   sightRadius: 1,

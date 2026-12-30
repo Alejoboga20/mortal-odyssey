@@ -20,7 +20,7 @@ import {
 import { CONSTRUCTION_DEFINITIONS } from '@mortal-odyssey/game-content';
 
 const rules: ConstructionRules = {
-  session: sessionRules, // Its item catalog contains CRAFTED_ITEMS.
+  session: sessionRules, // Its item catalog contains ITEMS.
   catalog: createConstructionCatalog(
     { ...CONSTRUCTION_DEFINITIONS, sites: [{ id: 'hill', categories: ['temple'] }] },
     sessionRules,
@@ -197,7 +197,7 @@ Checks use the generator of the session. The system's own (`['construction']`) i
 ## Reference content
 
 `CONSTRUCTION_DEFINITIONS` has two recipes and eight buildings: forge, clinic, harbor, defensive wall with three levels,
-temples of Zeus and Ares, bridge and camp. `CRAFTED_ITEMS` has the two items that the recipes make. They show the system. They are
+temples of Zeus and Ares, bridge and camp. `ITEMS` has the two items that the recipes make. They show the system. They are
 not a catalog, and **every number is provisional**. The costs of the bronze sword are the example of the GDD: 5 wood and 3
 metal, 4 and 3 for a soldier, 3 and 2 for an engineer.
 

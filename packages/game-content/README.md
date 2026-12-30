@@ -5,6 +5,7 @@ Contains declarative game definitions. So far:
 - [professions, skills and character rules](../../docs/CHARACTER_AND_PROFESSION_SYSTEM.md). All
   numbers are provisional.
 - [reference recipes and buildings](../../docs/CONSTRUCTION_SYSTEM.md). All numbers are provisional.
+- [combat abilities, equipment, rules and diagnostic enemies](../../docs/COMBAT_SYSTEM.md#content).
 
 Rules:
 
