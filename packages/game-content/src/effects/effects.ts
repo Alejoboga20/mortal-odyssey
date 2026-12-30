@@ -1,0 +1,176 @@
+import type { ContentMetadata, EffectDefinition } from '@mortal-odyssey/game-core';
+
+const FROM_GDD: ContentMetadata = {
+  balance: 'provisional',
+  notes: 'State: GDD section 12. Numbers, stacking and ticks: placeholders.',
+};
+
+const DIAGNOSTIC: ContentMetadata = {
+  balance: 'provisional',
+  notes: 'Diagnostic. The GDD confirms injuries and diseases, but names none.',
+};
+
+/**
+ * A reference set, not the catalog of the game. The states are candidates of section 12 of the Game
+ * Design Document. PROVISIONAL: all numbers, how each stacks and when it ticks.
+ */
+export const EFFECTS: readonly EffectDefinition[] = [
+  {
+    id: 'burning',
+    name: 'Burning',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    tick: { amount: -2, at: 'round' },
+    metadata: FROM_GDD,
+  },
+  {
+    id: 'poisoned',
+    name: 'Poisoned',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat', 'until-removed'],
+    stacking: { kind: 'stacks', maximum: 3, refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    tick: { amount: -1, at: 'round' },
+    treatment: { rest: 0, care: 1 },
+    metadata: FROM_GDD,
+  },
+  {
+    // Only a mark. Whatever reacts to it reads `definitionIds`.
+    id: 'wet',
+    name: 'Wet',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    metadata: FROM_GDD,
+  },
+  {
+    // Only a mark, like `wet`.
+    id: 'flammable',
+    name: 'Flammable',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    metadata: FROM_GDD,
+  },
+  {
+    // An accuracy penalty: there is no statistic for accuracy, so it lowers the skills of attacks.
+    id: 'confused',
+    name: 'Confused',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'latest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    modifiers: [
+      { target: { type: 'skill', id: 'melee' }, value: -2 },
+      { target: { type: 'skill', id: 'marksmanship' }, value: -2 },
+    ],
+    metadata: FROM_GDD,
+  },
+  {
+    id: 'immobilized',
+    name: 'Immobilized',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'unique' },
+    removal: 'anyone',
+    source: 'status-effect',
+    prevents: { movement: true },
+    metadata: FROM_GDD,
+  },
+  {
+    // There is no statistic for damage taken, so it lowers armor, which cannot go below 0.
+    id: 'vulnerable',
+    name: 'Vulnerable',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    modifiers: [{ target: { type: 'statistic', id: 'armor' }, value: -2 }],
+    metadata: FROM_GDD,
+  },
+  {
+    // There is no statistic for damage taken, so it raises armor: the opposite of `vulnerable`.
+    id: 'protected',
+    name: 'Protected',
+    category: 'status',
+    subjects: ['character', 'enemy'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'refresh', refresh: 'longest' },
+    removal: 'anyone',
+    source: 'status-effect',
+    modifiers: [{ target: { type: 'statistic', id: 'armor' }, value: 2 }],
+    metadata: FROM_GDD,
+  },
+  {
+    id: 'blessed',
+    name: 'Blessed',
+    category: 'blessing',
+    subjects: ['character'],
+    durations: ['world', 'combat'],
+    stacking: { kind: 'replace', family: 'blessing', rank: 1 },
+    removal: 'anyone',
+    source: 'status-effect',
+    modifiers: [{ target: { type: 'statistic', id: 'defense' }, value: 1 }],
+    metadata: FROM_GDD,
+  },
+  {
+    id: 'cursed',
+    name: 'Cursed',
+    category: 'curse',
+    subjects: ['character'],
+    durations: ['world', 'combat', 'until-removed'],
+    stacking: { kind: 'independent' },
+    // Lifting it is a matter of whoever cursed, or of a treatment.
+    removal: 'cause-system',
+    source: 'status-effect',
+    modifiers: [{ target: { type: 'attribute', id: 'WIS' }, value: -2 }],
+    treatment: { rest: 0, care: 1 },
+    metadata: FROM_GDD,
+  },
+  {
+    id: 'injured',
+    name: 'Injured',
+    category: 'injury',
+    subjects: ['character'],
+    durations: ['until-removed'],
+    stacking: { kind: 'unique' },
+    removal: 'anyone',
+    source: 'injury',
+    modifiers: [
+      { target: { type: 'statistic', id: 'movementModifier' }, value: -1 },
+      { target: { type: 'skill', id: 'athletics' }, value: -1 },
+    ],
+    treatment: { rest: 1, care: 1 },
+    metadata: DIAGNOSTIC,
+  },
+  {
+    id: 'ill',
+    name: 'Ill',
+    category: 'disease',
+    subjects: ['character'],
+    durations: ['world', 'until-removed'],
+    stacking: { kind: 'unique' },
+    removal: 'anyone',
+    source: 'status-effect',
+    modifiers: [{ target: { type: 'attribute', id: 'CON' }, value: -2 }],
+    treatment: { rest: 2, care: 1 },
+    metadata: DIAGNOSTIC,
+  },
+];
