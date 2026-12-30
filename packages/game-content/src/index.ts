@@ -1,6 +1,7 @@
 /** Public entry point of the declarative game definitions. */
 export * from './characters/index.js';
 export * from './effects/index.js';
+export * from './construction/index.js';
 
 /** Proves that both applications resolve this package. Delete it once they use a real export. */
 export const GAME_CONTENT_PACKAGE = '@mortal-odyssey/game-content';

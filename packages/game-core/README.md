@@ -10,6 +10,7 @@ So far:
 - [inventory and resources](../../docs/INVENTORY_AND_RESOURCE_SYSTEM.md)
 - [skill checks and outcomes](../../docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md)
 - [status effects and recovery](../../docs/STATUS_EFFECT_SYSTEM.md)
+- [crafting and construction](../../docs/CONSTRUCTION_SYSTEM.md)
 - [the session that joins them](../../docs/GAMEPLAY_SANDBOX_INTEGRATION.md), and
   [contracts between systems](../../docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md)
 
