@@ -187,7 +187,7 @@ effects and tiles are in the saved states of their owners.
 
 ## Integration requirements
 
-For the campaign coordinator:
+The [campaign coordinator](CAMPAIGN_COORDINATOR.md) does the following, except 5: only a directive changes favor from outside.
 
 1. Join `divineModifiers(state, catalog)` with the modifiers of the effects system in `rules.modifiersOf`, and create it
    again after every change of the state.

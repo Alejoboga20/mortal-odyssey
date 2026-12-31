@@ -5,6 +5,7 @@ import type {
   CharacterModifier,
   CharacterOwnership,
   HumanPlayerId,
+  MilestoneId,
   Party,
 } from '../characters/index.js';
 import type { IntegrationRequest, TraversalChange } from '../integration/index.js';
@@ -171,7 +172,20 @@ export type SessionEvent =
       readonly reason: string;
     })
   | (OfCharacter & { readonly type: 'check-resolved'; readonly result: SkillCheckResult })
-  | { readonly type: 'ownership-changed'; readonly ownership: CharacterOwnership };
+  | { readonly type: 'ownership-changed'; readonly ownership: CharacterOwnership }
+  /** Put somewhere else without walking there. See `relocateCharacter`. */
+  | (OfCharacter & {
+      readonly type: 'character-relocated';
+      readonly from: HexCoordinate;
+      readonly to: HexCoordinate;
+      readonly reason: string;
+    })
+  | {
+      readonly type: 'party-level-raised';
+      readonly milestoneId: MilestoneId;
+      /** That all characters have now. */
+      readonly level: number;
+    };
 
 /** Why nothing happened. */
 export type SessionRefusal =

@@ -188,6 +188,8 @@ A second notification does nothing. Later events of that combat are ignored, and
 
 ## What a coordinator does
 
+The [campaign coordinator](CAMPAIGN_COORDINATOR.md) does all of this.
+
 1. Join this `ModifierProvider` with that of the divine system in `rules.modifiersOf`, and create it again after every change.
    Identifiers start with `effects:` or `effects.fatigue:`.
 2. Pass on every event in order, together with the combat it belongs to. Carry out the requests, and pass on their events,

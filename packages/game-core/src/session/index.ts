@@ -5,6 +5,12 @@ export {
   suspendSession,
   type SessionCommand,
 } from './commands.js';
+export {
+  passWorldRounds,
+  raisePartyLevel,
+  relocateCharacter,
+  setSessionEligibility,
+} from './coordination.js';
 export { createGameSession, type SessionSetup } from './create.js';
 export {
   cachesAt,

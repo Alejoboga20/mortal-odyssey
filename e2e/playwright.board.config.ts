@@ -22,7 +22,7 @@ export default defineConfig({
   projects: [
     {
       name: 'graphics',
-      testMatch: ['board-sandbox.spec.ts', 'board-integration.spec.ts'],
+      testMatch: ['board-sandbox.spec.ts', 'board-integration.spec.ts', 'gameplay-sandbox.spec.ts'],
       use: { launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } },
     },
     {
