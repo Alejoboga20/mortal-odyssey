@@ -109,6 +109,7 @@ docs                        Documentation
 - [Contracts for the next gameplay systems](docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md)
 - [Game design document](docs/game-design/GAME_DESIGN_DOCUMENT.md), the source of truth for the game
 - [Art direction document](docs/art-direction/ART_DIRECTION_DOCUMENT.md), the source of truth for visuals and assets
+- [UI/UX design document](docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md), the source of truth for interfaces and interaction
 - [Art foundation](docs/art-direction/ART_FOUNDATION.md): shared shapes, materials, rig, sockets and the first approved assets
 - [Forest tiles](docs/art-direction/FOREST_TILES.md): woodland, olives and cypresses
 - [Philosopher](docs/art-direction/PHILOSOPHER.md): GR-02, its tome, clips and review page

@@ -203,6 +203,7 @@ on `game-core` yet.
 - Lowering a stack limit in a new version makes saved stacks above it invalid. There are no migrations.
 - One item uses one equipment slot. There are no two-handed weapons.
 - Requirements are not checked again if the wearer changes later.
-- Open in the design: final numbers, storage capacity and whether it takes equipment and consumables, who may
-  spend shared resources, how long overflow is kept, exceptions for quest items (which can be given and
-  removed like any other here), and what happens with an excess.
+- Open in the design: final numbers, storage capacity and whether it takes equipment and consumables, limits on
+  withdrawals, how long overflow is kept, exceptions for quest items (which can be given and
+  removed like any other here), and what happens with an excess. Ordinary crafting may spend shared
+  resources without a vote, and new settlement buildings need one: section 04 of the design document.

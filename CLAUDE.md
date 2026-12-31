@@ -8,6 +8,21 @@ the server. All numbers are provisional. Do not add gameplay without an explicit
 TypeScript monorepo (pnpm, Turborepo): React + React Three Fiber client, NestJS + Socket.IO
 server, PostgreSQL + Prisma, Zod contracts.
 
+## Design documents: which one governs
+
+Three approved documents are authoritative, each for its own scope:
+
+| Document                                                               | Governs                                                              |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [Game Design Document](docs/game-design/GAME_DESIGN_DOCUMENT.md)       | Gameplay rules and mechanics                                         |
+| [Art Direction Document](docs/art-direction/ART_DIRECTION_DOCUMENT.md) | Artistic identity and asset-production standards                     |
+| [UI/UX Design Document](docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md)           | Interface design, navigation, presentation and interaction standards |
+
+- Read every document whose scope your task touches. A combat screen needs the GDD and the UI/UX document.
+- For a question inside one scope, the document of that scope decides. Presentation never changes a rule.
+- When two documents disagree, stop and report it. Do not choose silently.
+- They describe the intended game, not what exists. Check the code before relying on a feature.
+
 ## Game Design — Source of Truth
 
 The official Game Design Document is located at:
@@ -49,9 +64,24 @@ All agents working on visual assets, Blender generators, character models, terra
 - Do not modify approved art direction without explicit product-owner authorization.
 - Do not begin mass asset production before the Golden Reference Collection has been approved.
 
-The Game Design Document governs gameplay and content requirements. The Art Direction Document governs visual presentation and asset production standards.
-
 Visual implementation must never silently modify authoritative gameplay rules.
+
+## UI/UX Design — Source of Truth
+
+The official UI/UX Design Document is located at:
+
+`docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md`
+
+All agents working on screens, menus, HUD, navigation, focus, controller mapping, dice and result presentation, interface audio or accessibility must consult this document before planning or implementing changes.
+
+### Rules
+
+- Interfaces project authoritative state and issue commands. They never calculate rules, costs or probabilities themselves.
+- Votes shown in the interface are not enough: the authoritative rules must enforce collective approval.
+- Never reveal hidden information through the interface.
+- Treat example names, costs and probabilities from mockups as illustrative, not as balance.
+- Treat PROVISIONAL values, such as the controller mapping, as subject to verification and playtesting.
+- Do not modify approved UI/UX design without explicit product-owner authorization.
 
 ## Where things are
 

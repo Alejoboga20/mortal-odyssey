@@ -230,5 +230,6 @@ All numbers are **provisional**:
 | Appeasement                                   | Materials; for Zeus and Ares also religion against 12      | Placeholder |
 
 Open in the GDD, and only configuration here: benefits of patrons, rules for changing them, effects, duration and stacking of
-wrath, and appeasement. Not covered: who approves a demolition, whether upgrades improve a blessing, renouncing a
+wrath, and appeasement. Demolishing the temple
+needs every participating human (GDD section 04), which construction and the coordinator have to ensure, not this system. Not covered: whether upgrades improve a blessing, renouncing a
 patron without a new one, and favor with gods who are not the patron.
