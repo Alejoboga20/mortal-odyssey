@@ -1,14 +1,21 @@
 # Mortal Odyssey
-## Art Direction Document — v1.0
+## Art Direction Document — v1.1
 
 **Status:** Approved art direction; technical budgets and visual quality subject to validation.
-**Date:** December 28, 2026
+**Date:** December 28, 2026; revised December 31, 2026
 **Intended path:** `docs/art-direction/ART_DIRECTION_DOCUMENT.md`
-**Companion:** `docs/game-design/GAME_DESIGN_DOCUMENT.md` (GDD v1.0)
+**Companions:** `docs/game-design/GAME_DESIGN_DOCUMENT.md` (GDD v1.1), `docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md` (UI/UX v1.0)
 
 ### Governance
 
-This document consolidates the eleven approved art-direction blocks. **CONFIRMED** means an approved visual or production principle; **PROVISIONAL** means a starting target to validate; **OPEN** means a decision requiring a prototype or repository inspection; **FUTURE** means not required by the first quality gate. The GDD owns gameplay rules, content eligibility and scope; this document owns visual presentation. Examples of enemies, buildings, items and variants are not a commitment to ship them in the first campaign. Do not change confirmed game design to accommodate artwork. Do not mistake reference illustrations from the design discussion for actual exported assets or licensed production material. The reference descriptions below are the briefs; no external images are bundled.
+This document consolidates the eleven approved art-direction blocks. **CONFIRMED** means an approved visual or production principle; **PROVISIONAL** means a starting target to validate; **OPEN** means a decision requiring a prototype or repository inspection; **FUTURE** means not required by the first quality gate. The GDD owns gameplay rules, content eligibility and scope; this document owns artistic identity and asset production standards; the UI/UX Design Document owns interface design, navigation, presentation and interaction. Examples of enemies, buildings, items and variants are not a commitment to ship them in the first campaign. Do not change confirmed game design to accommodate artwork. Do not mistake reference illustrations from the design discussion for actual exported assets or licensed production material. The reference descriptions below are the briefs; no external images are bundled.
+
+### Revision history
+
+| Version | Date | Approved changes |
+|---|---|---|
+| 1.0 | 2026-12-28 | Initial approved art direction |
+| 1.1 | 2026-12-31 | One iconic default appearance per profession in the MVP, decided on 2026-12-30; cosmetic customization classified as FUTURE; modular infrastructure, shared rigs, animations and dynamic equipment preserved (section 02) |
 
 ## 01 — Visual Identity & Art Pillars
 
@@ -39,15 +46,15 @@ Quality is not the number of polygons. A polished silhouette, visual hierarchy a
 | Merchant | Broad belt, coin bags, textiles, amphorae and ornamented clothing | #B98143 #92705A #C1A05C #754F3D |
 | Navigator | Rope, blue tunic, sturdy arms, nautical tools and anchor | #427F98 #B2A58B #68594B #D1C8B5 |
 
-These are visual archetypes, not fixed gender/body requirements or equipment restrictions. A profession remains recognizable even when ordinary weapons change. Duplicate professions in the four-character party must remain distinguishable: in the MVP by the color of their ring or by a label, not by their appearance.
+These are visual archetypes, not fixed gender/body requirements or equipment restrictions. A profession remains recognizable even when ordinary weapons change. Duplicate professions in the four-character party must remain distinguishable: in the MVP by name, owner label and color, and selection ring, not by cosmetic variants.
 
 ### Customization and equipment
 
-**CONFIRMED (product owner, 2026-12-30):** Cosmetic customization comes after the MVP. In the MVP each profession has its iconic default appearance, and no cosmetic variants are produced. The modular infrastructure and dynamic equipment stay.
+**CONFIRMED (product owner, 2026-12-30), MVP scope:** One iconic default appearance per profession. No additional cosmetic variants of hair, beard, face, body, skin tone or clothing are required or produced. Preserve the existing modular character-generation infrastructure, the shared rigs and animations, and the dynamic equipment attachments.
 
-**CONFIRMED, after the MVP:** Modular preset customization, not a sculpting UI. Support compatible body presets (slender, standard, robust), faces, hair, beard, skin tones and secondary clothing colors. Start by validating one humanoid body and one rig; expand variants only after fit and deformation are proven. No continuous facial or anatomy sliders initially. The exact variant catalog is OPEN.
+**FUTURE:** Cosmetic customization. Its approved direction is modular presets, not a sculpting UI: compatible body presets (slender, standard, robust), faces, hair, beard, skin tones and secondary clothing colors, without continuous facial or anatomy sliders initially. Expand variants only after fit and deformation are proven. The exact variant catalog is OPEN.
 
-Hybrid appearance: dynamically attached primary/secondary weapons and shields, replaceable helmets and compatible armor variants; retain base professional clothing cues and mostly fixed small accessories. Rings and amulets need not be rendered; backpack contents are not shown individually. Equipment slots and eligibility are governed by the GDD, not inferred from visual sockets. Shared skeleton, rest pose, skinning conventions and attachment transforms must be compatible across modules. Do not require a separate GLB for every possible combination. Runtime versus offline composition of skinned garments is OPEN and must be validated before expanding the catalog.
+**CONFIRMED, including the MVP:** Hybrid appearance: dynamically attached primary/secondary weapons and shields, replaceable helmets and compatible armor variants; retain base professional clothing cues and mostly fixed small accessories. Rings and amulets need not be rendered; backpack contents are not shown individually. Equipment slots and eligibility are governed by the GDD, not inferred from visual sockets. Shared skeleton, rest pose, skinning conventions and attachment transforms must be compatible across modules. Do not require a separate GLB for every possible combination. Runtime versus offline composition of skinned garments is OPEN and must be validated before expanding the catalog.
 
 Humorous objects (tomes, busts, amphorae, pepper barrels, oversized anchors) receive the same craftsmanship as conventional weapons. Express personality through silhouette, gesture and anticipation rather than low-quality caricature.
 
@@ -324,7 +331,7 @@ The integrated scene is visual QA only, not a campaign, new combat implementatio
 2. **First Quality Gate:** GR-01, GR-03, GR-07, GR-08. Generate actual models, demonstrate shared humanoid idle/walk/melee subset and sword attachment, adjacent plains tiles, consistent previews/icons. Stop for visual review; iterate until approved.
 3. **Golden Reference Collection:** GR-02, GR-04, GR-05, GR-06. Expand shared helpers and compatible rig/terrain/building components based on validated foundation.
 4. **Integrated Golden Scene:** GR-09. Verify all references together in real renderer, both scale contexts, camera, materials, lighting, fog, animation and performance. Obtain manual approval.
-5. **Parallel production:** only after approval; agents for humanoids/customization, terrain/vegetation, architecture, weapons/items, creatures, animation/VFX. Shared contracts and versioned references; changes to the standard require coordination and approval.
+5. **Parallel production:** only after approval; agents for humanoids and their equipment (not cosmetic customization, which is FUTURE), terrain/vegetation, architecture, weapons/items, creatures, animation/VFX. Shared contracts and versioned references; changes to the standard require coordination and approval.
 
 ### Open decisions and guardrails
 

@@ -133,7 +133,7 @@ additional costs in essential plans, or offer the material elsewhere.
 
 - Everything is paid with `payItemCost`, at the start. The command says whether materials come from the `inventory` or the
   `storage`. Drachmas are always the character's.
-- The storage needs the character at the settlement, and `context.storageSpendingApproved`. Who approves is open.
+- The storage needs the character at the settlement, and `context.storageSpendingApproved`. See [collective approval](#collective-approval).
 - Structures in the field never take from the storage: their materials have to be carried.
 - Returned materials and products go to the character with `deliverReward`. What does not fit waits in the cache
   `reward:construction:<projectId>`.
@@ -165,6 +165,19 @@ missing.
   while the first is being built. An approved demolition comes first. The god follows from `definitionId`.
 
 Identifiers come from a counter in the state (`project-3`, `building-3`) and are never used again.
+
+### Collective approval
+
+Section 04 of the Game Design Document decides who approves. **This system does not enforce all of it yet:**
+
+| Decision of the GDD                                             | Here today                                                                                                        |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| A new settlement building needs a strict majority of the humans | **Missing.** Only spending from the storage needs a flag, so a building paid from the inventory needs no approval |
+| Demolishing the temple needs all humans                         | `approvedDemolitionId` is required, but only names the building. Counting votes is left to the coordinator        |
+| Crafting from the storage needs no vote                         | `storageSpendingApproved` is one flag for crafting and construction, so the coordinator has to tell them apart    |
+| An approval belongs to one proposal, and is validated again     | **Missing.** Neither field names a proposal or a revision                                                         |
+
+Open in the GDD: upgrades, field structures, demolition of other buildings, and votes of players who disconnect or abstain.
 
 ## Structures in the field
 
@@ -206,8 +219,8 @@ metal, 4 and 3 for a soldier, 3 and 2 for an engineer.
 | Decision                                                 | Here                                                         |
 | -------------------------------------------------------- | ------------------------------------------------------------ |
 | Costs, difficulties, losses, quality, levels, work       | Content. Provisional                                         |
-| Who may spend shared resources                           | `storageSpendingApproved`, no default                        |
-| Who approves a demolition, and of what                   | `approvedDemolitionId`, no default. Needed for all buildings |
+| Who approves upgrades and field structures               | Nobody is asked, except for spending from the storage        |
+| Who approves the demolition of buildings but the temple  | `approvedDemolitionId`, no default. Needed for all buildings |
 | How multipliers combine                                  | They multiply. Provisional                                   |
 | Rounding of costs                                        | `costRounding`, no default                                   |
 | What a cancellation returns                              | `cancelReturnPercent`, no default                            |
@@ -220,7 +233,8 @@ metal, 4 and 3 for a soldier, 3 and 2 for an engineer.
 ## For the coordinator
 
 1. Keep `ConstructionState` beside the session, and save both together.
-2. Fill the context for each command: other facilities, multipliers of the divine system, and both approvals.
+2. Fill the context for each command: other facilities, multipliers of the divine system, and both approvals, as
+   [collective approval](#collective-approval) describes.
 3. Carry out the requests in order, or discard the whole command.
 4. Pass `building-completed` and `building-demolished` on to the divine system and to quests, and `construction-resolved` to
    whoever offers recovery.

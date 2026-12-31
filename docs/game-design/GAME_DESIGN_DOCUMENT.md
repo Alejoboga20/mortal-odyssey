@@ -1,8 +1,8 @@
 # Mortal Odyssey
-## Game Design Document — v1.0
+## Game Design Document — v1.1
 
 **Status:** Approved conceptual design; numerical balance and content specifications pending playtesting.  
-**Date:** December 27, 2026  
+**Date:** December 27, 2026; revised December 31, 2026  
 **Intended repository path:** `docs/game-design/GAME_DESIGN_DOCUMENT.md`  
 **Audience:** Product, game design, art, engineering, QA, and implementation agents.
 
@@ -17,6 +17,15 @@ This document consolidates the design discussions and the latest decisions for M
 - **NON-GOAL:** Explicitly excluded from the initial design.
 
 Later decisions supersede earlier ones: the party is always four characters rather than three or four; the standard combat arena is compact; specializations are deferred as unlockable professions rather than in-campaign class trees; the initial release has only one difficulty. Examples do not imply that a specific campaign, item, asset, or numerical value is approved for production.
+
+The Art Direction Document (`docs/art-direction/ART_DIRECTION_DOCUMENT.md`) governs artistic identity and asset production. The UI/UX Design Document (`docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md`) governs interface, navigation, presentation and interaction. Neither changes the rules in this document.
+
+### Revision history
+
+| Version | Date | Approved changes |
+|---|---|---|
+| 1.0 | 2026-12-27 | Initial approved design |
+| 1.1 | 2026-12-31 | Cosmetic character customization deferred beyond the MVP (section 05). Collective decisions: strict majority for new settlement buildings, unanimity for demolishing the collective temple, no vote for ordinary crafting with shared resources (sections 04, 10, 11 and 13). Patronage decisions belong to the character's human player (section 13) |
 
 ### Contents
 
@@ -116,7 +125,7 @@ Candidate terrain includes plains, forests, mountains, rivers, coasts and water.
 | Market | Trade and resource exchange |
 | Training ground | Military techniques and preparation |
 
-Building roster, exact prerequisites, upgrade levels and costs are content specifications, not fixed balance. No workers, automatic production chains, farming economy or decorative building management in initial design. Defense scenarios may reflect the buildings the party has constructed.
+Building roster, exact prerequisites, upgrade levels and costs are content specifications, not fixed balance. No workers, automatic production chains, farming economy or decorative building management in initial design. Defense scenarios may reflect the buildings the party has constructed. Constructing a new settlement building requires collective approval (section 04).
 
 ## 04 — Party and multiplayer
 
@@ -137,6 +146,21 @@ Local co-op uses one shared display and individual controllers. A single player 
 
 Each character has an individual position, turn, inventory and collection of rewards. Players may separate voluntarily and perform different activities: an engineer builds a bridge, a hunter investigates a forest, a physician returns to the settlement, and a soldier explores ruins. Characters can call others into missions; combat participation depends on location and encounter type. Major main missions and bosses require all four. Exact invitation radius, consent, movement/repositioning cost and rules for joining an already active encounter are **OPEN**; a radius-based invitation was proposed, not finalized. Do not allow diagnostic teleportation to become a production rule by accident.
 
+### Collective decisions
+
+**CONFIRMED.** Some decisions concern the whole party and need the approval of the participating human players. Votes belong to distinct humans, never to characters: one human who controls several characters has one vote, and a single player confirms once.
+
+| Decision | Who decides |
+|---|---|
+| Construct a new settlement building, including a temple | Strict majority of the participating human players |
+| Demolish the collective temple | Unanimity of the participating human players |
+| Ordinary crafting with shared resources | The active player, subject to the existing authorization rules; no collective vote |
+| Choose or change a character's patron | The human player who controls the character |
+
+A strict majority is more than half: 1 of 1, 2 of 2, 2 of 3, 3 of 4. The vote concerns the construction itself, whatever the source of its materials. An approval applies to one specific proposal and is not a reusable permission: legality and resources are validated again before the decision is carried out, and an outdated proposal must not be executed. The authoritative rules enforce approval; an interface alone is not sufficient. Presentation is specified in section 10 of the UI/UX Design Document.
+
+**OPEN:** the effect of disconnection, abstention and timeouts on a vote; approval of building upgrades, of demolishing buildings other than the temple, and of field structures. Do not silently add a timeout, a host override or a default vote.
+
 ## 05 — Professions and characters
 
 **CONFIRMED:** eight initial profession concepts; repeated professions are allowed. Everyone can perform fundamental actions (build, heal, fight, craft, negotiate, explore), but efficiency, bonuses and techniques differ. Some special professional techniques are exclusive without blocking universal actions. All professions must be viable in combat. The party does not require a mandatory engineer, physician or soldier.
@@ -153,6 +177,14 @@ Each character has an individual position, turn, inventory and collection of rew
 | Navigator | Orientation, travel, routes and maritime exploration | WIS and navigation |
 
 Character creation combines profession-defined baseline attributes with a small allocation of additional player-selected points. Professions confer starting skills, affinities and distinct techniques. Characters can develop skills outside their profession. Exact starting equipment, skill lists and point budgets require content design.
+
+### Appearance
+
+**CONFIRMED:** in the MVP, each profession uses one iconic default appearance. Dynamic equipment, interchangeable weapons and the visual progression of equipment remain supported. Characters with the same profession are told apart by name, owner and selection indicators, not by cosmetic variants.
+
+**FUTURE:** cosmetic character customization, such as hair, beard, face, body, skin tone and clothing colors. It is not part of the MVP. The existing modular character infrastructure is preserved.
+
+### Unlockable professions
 
 **FUTURE:** additional professions unlocked through campaign completion (e.g. Champion, Pyromancer, Artificer, Alchemist, Architect, Surgeon, Strategist, Sophist, Guardian, Archer, Tracker, Oracle, Smuggler, Diplomat, Corsair, Explorer). These are new selectable professions for future campaigns, not mandatory specialization trees or upgrades of existing characters. They should offer alternative playstyles rather than strictly greater power. The full roster is conceptual; the first playable slice may use a subset subject to MVP planning.
 
@@ -298,7 +330,7 @@ Potential equipment and attribute bonuses include reinforced backpacks, herb bag
 
 ### Shared storage and trade
 
-The base has a communal chest/warehouse. Characters physically at the base can deposit or withdraw materials. Base construction can consume resources directly from shared storage; field construction requires transported materials. Direct exchanges are possible between characters on the same hex. Individual currencies and personal inventory remain distinct from shared resources. The warehouse is not accessible remotely by default. Exact permission rules for spending shared resources remain open.
+The base has a communal chest/warehouse. Characters physically at the base can deposit or withdraw materials. Base construction can consume resources directly from shared storage; field construction requires transported materials. Direct exchanges are possible between characters on the same hex. Individual currencies and personal inventory remain distinct from shared resources. The warehouse is not accessible remotely by default. Ordinary crafting may spend shared resources without a collective vote, subject to these access rules; constructing a new settlement building needs collective approval (section 04). Permission rules for any other spending of shared resources, and limits on withdrawals, remain open.
 
 ### Survival and upkeep
 
@@ -316,7 +348,7 @@ Example (provisional): a bronze sword requires a forge and has difficulty 14. An
 |---|---|
 | Port, wall, forge, medical center, academy, temple, market, training ground | Bridge, camp, barricade, observation tower, shelter, altar, road repair |
 
-Base buildings occupy predefined locations, unlock functions and can have a limited number of meaningful upgrades. Example wall progression: none → palisade → stone wall → fortified wall. Not every building requires multiple levels. Field structures modify traversal, recovery or tactical possibilities. No freeform city layout or automated supply chains. Construction should visually change the board/base where appropriate.
+Base buildings occupy predefined locations, unlock functions and can have a limited number of meaningful upgrades. Example wall progression: none → palisade → stone wall → fortified wall. Not every building requires multiple levels. Field structures modify traversal, recovery or tactical possibilities. No freeform city layout or automated supply chains. Construction should visually change the board/base where appropriate. New base buildings require a strict majority of the participating human players; approval of upgrades and field structures is open (section 04).
 
 ### Critical progression safety
 
@@ -421,13 +453,13 @@ A soldier holds a minotaur's attention; a merchant applies an oil-based Flammabl
 
 ### Individual patronage
 
-A character may select one patron at creation or begin without a patron and establish a relationship later through discovery. Patron choice is independent of profession. Changing patron is possible, with loss of the previous patron's accumulated favor and benefits. Personal favor increases through relevant quests, offerings, sanctuaries and appropriate decisions; no automatic decay merely from elapsed rounds. Favor unlocks passive benefits and may be spent on divine interventions, creating a trade-off between retaining benefits and seeking immediate assistance.
+A character may select one patron at creation or begin without a patron and establish a relationship later through discovery. Patron choice is independent of profession and belongs to the human player who controls the character; it is never a collective decision. Changing patron is possible, with loss of the previous patron's accumulated favor and benefits. Personal favor increases through relevant quests, offerings, sanctuaries and appropriate decisions; no automatic decay merely from elapsed rounds. Favor unlocks passive benefits and may be spent on divine interventions, creating a trade-off between retaining benefits and seeking immediate assistance.
 
 **PROVISIONAL:** favor scale 0–100; benefit thresholds 25/50/75/100; example quest reward +15, intervention cost 10. Exact patron benefits, switching rules and thresholds are content/balance decisions. Personal patronage does not determine the collective temple and does not prevent a character from receiving its benefits.
 
 ### Collective temple and divine wrath
 
-**CONFIRMED:** the base may have only one temple, dedicated to one god at a time. Constructing it grants specific bonuses to the entire party, regardless of individual patrons. A different temple requires demolishing the current temple and constructing a new one. Demolition immediately removes the previous blessing and triggers a temporary collective punishment from the abandoned god. The punishment reflects that deity's domain and may change world traversal, combat or other systems. Starting without a temple does not invoke wrath.
+**CONFIRMED:** the base may have only one temple, dedicated to one god at a time. Constructing it grants specific bonuses to the entire party, regardless of individual patrons. A different temple requires demolishing the current temple and constructing a new one. Demolition immediately removes the previous blessing and triggers a temporary collective punishment from the abandoned god. The punishment reflects that deity's domain and may change world traversal, combat or other systems. Starting without a temple does not invoke wrath. Constructing a temple requires a strict majority of the participating human players, like any new settlement building; demolishing it requires their unanimity (section 04).
 
 | God | Domain | Candidate collective blessing | Candidate wrath after demolition |
 |---|---|---|---|
@@ -444,7 +476,7 @@ A character may select one patron at creation or begin without a patron and esta
 
 Zeus and Ares punishments are explicit user examples; the remaining effects are approved conceptual candidates, not exact production definitions. Favor-generating actions should reflect each god's domain (leadership for Zeus, prudent decisions for Athena, victories for Ares, maritime feats for Poseidon, creation for Hephaestus, exchange/travel for Hermes, hunting for Artemis, healing for Apollo, appropriate underworld actions for Hades, and celebration or chaos for Dionysus).
 
-**Working policies:** collective approval before demolition, clear warning about wrath, temporary duration measured in overworld rounds, no automatic cancellation by building a new temple or rebuilding the old one, no permanent campaign lockout. Multiple simultaneous wrath effects and optional appeasement through offerings or quests were proposed; exact stacking, voting procedure, cancellation, duration and recovery rules remain to be specified.
+**Working policies:** clear warning about wrath before a demolition is approved, temporary duration measured in overworld rounds, no automatic cancellation by building a new temple or rebuilding the old one, no permanent campaign lockout. Multiple simultaneous wrath effects and optional appeasement through offerings or quests were proposed; exact stacking, cancellation, duration and recovery rules remain to be specified.
 
 Example: a party initially builds a temple to Hephaestus for construction. Later a maritime chapter makes Poseidon's temple attractive. Demolishing Hephaestus's temple removes its blessing and temporarily raises crafting costs; the new temple grants Poseidon's benefit but does not immediately remove the earlier punishment.
 
@@ -478,7 +510,7 @@ Example divine side quest: discover Hephaestus's abandoned forge, approach bronz
 
 Main narrative milestones level all four characters simultaneously. No experience grinding through side quests, and no character-level divergence caused by individual encounters. Level-ups may grant attribute points, skill points, maximum HP and additional professional techniques; exact unlock schedules and allocation budgets are provisional.
 
-Campaign-local state (levels, attributes, gear, resources, buildings and divine favor) resets when starting a new campaign. Permanent progression is horizontal: new selectable professions, campaigns, achievements, cosmetics and weapon appearances may be unlocked. Do not grant permanent stat or power bonuses that make future campaigns inherently easier. Do not carry equipment or materials into a new campaign.
+Campaign-local state (levels, attributes, gear, resources, buildings and divine favor) resets when starting a new campaign. Permanent progression is horizontal: new selectable professions, campaigns, achievements, cosmetics and weapon appearances may be unlocked. Cosmetic customization is FUTURE and not part of the MVP (section 05). Do not grant permanent stat or power bonuses that make future campaigns inherently easier. Do not carry equipment or materials into a new campaign.
 
 | Campaign scale | Provisional duration | Provisional progression |
 |---|---|---|
@@ -531,7 +563,7 @@ The approved design is the target game, not a commitment to implement every feat
 
 ### Future / non-goals
 
-- Future: online co-op, unlockable professions beyond the initial eight, extended campaigns, optional alternate difficulties if needed, advanced logistics, expanded content and cosmetics.
+- Future: online co-op, unlockable professions beyond the initial eight, extended campaigns, optional alternate difficulties if needed, advanced logistics, expanded content, and cosmetic character customization (section 05).
 - Non-goals for initial development: in-campaign specialization trees, AI companions for solo play, dynamic balance by human count, mandatory hunger/thirst, equipment durability, freeform city building, automated farming, infinite repeatable gathering, universal mana, permanent character death, multiple simultaneous collective temples, difficulty selection.
 
 ### Engineering context (informative, not repository verification)
@@ -549,19 +581,19 @@ The conceptual design is approved. The following is an explicit backlog of detai
 | Area | Open specification / validation |
 |---|---|
 | Overworld | Board sizes, terrain costs, visibility sharing and radius, movement rolls, AP allocation, turn order, round/day relationship |
-| Party | Invitation radius, consent, repositioning, mid-encounter joining, controller handoff behavior |
+| Party | Invitation radius, consent, repositioning, mid-encounter joining, controller handoff behavior; disconnection, abstention and timeouts in collective votes |
 | Characters | Balanced base stats for all eight professions, creation point budget, skill ranks and level progression, exact initial loadouts |
 | Dice | Difficulty ranges, critical eligibility, partial success thresholds, modifier bounds, probability presentation |
 | Encounters | Trigger frequency, repeatability, choice schemas, timed mission activation, overflow reward retention |
-| Inventory | Final slot/stack/cap numbers, storage capacity, equipment bonuses, quest-item exceptions, shared spend permissions |
+| Inventory | Final slot/stack/cap numbers, storage capacity, equipment bonuses, quest-item exceptions, shared spend permissions beyond crafting and new settlement buildings, withdrawal limits |
 | Economy | Prices, reward distributions, crafting costs, material losses, recipe quality, finite resource recovery guarantees |
-| Base | Building roster per campaign, unlock prerequisites, upgrade effects, construction timing, defense interactions |
+| Base | Building roster per campaign, unlock prerequisites, upgrade effects, construction timing, defense interactions; approval of upgrades, of field structures and of demolishing buildings other than the temple |
 | Survival | Health formulas, fatigue/rest/injury/disease durations and consequences |
 | Combat | Arena sizes and placement, MP/AP costs, initiative ties, occupancy, line of sight, cover, disengagement, AoE previews, enemy AI, damage/armor/resistance formulas, status timing, cooldowns, revival and retreat |
-| Divine | Patron benefits and favor thresholds, collective voting, temple costs, exact wrath effects/durations/stacking, appeasement |
+| Divine | Patron benefits and favor thresholds, temple costs, exact wrath effects/durations/stacking, appeasement |
 | Campaigns | First campaign narrative, quest graph, milestone count, generation constraints, difficulty balance, unlock conditions |
 | Saves | Save format/versioning, mid-combat resume policy, persistence implementation, RNG and state restoration |
-| Art/UI | Visual style, models, lighting, animation, HUD, dice presentation, controller navigation and TV readability |
+| Art/UI | Specified in the Art Direction and UI/UX Design Documents. Their provisional values, controller mapping and TV readability require validation |
 
 ### Product acceptance scenarios
 
@@ -580,12 +612,12 @@ The conceptual design is approved. The following is an explicit backlog of detai
 
 ### Next deliverables
 
-1. `docs/art-direction/ART_DIRECTION_DOCUMENT.md` — visual identity and production asset guidance.
-2. `docs/design-system/UI_UX_DESIGN_SYSTEM.md` — controller-first UI, shared-screen flow, HUD and accessibility.
+1. `docs/art-direction/ART_DIRECTION_DOCUMENT.md` — visual identity and production asset guidance. **Approved.**
+2. `docs/ui-ux/UI_UX_DESIGN_DOCUMENT.md` — controller-first UI, shared-screen flow, HUD and accessibility. **Approved.**
 3. `docs/planning/MVP_SCOPE.md` — explicit feature/content scope and vertical slice acceptance criteria.
 4. `docs/planning/FIRST_CAMPAIGN.md` — narrative, map anchors, quests, encounters and reward economy.
 5. `docs/planning/IMPLEMENTATION_ROADMAP.md` — implementation dependencies, agent ownership, tests and milestones.
 
 ---
 
-**End of Game Design Document v1.0.** All numerical examples are provisional unless explicitly marked otherwise; later approved changes should be versioned in this document before implementation.
+**End of Game Design Document v1.1.** All numerical examples are provisional unless explicitly marked otherwise; later approved changes should be versioned in this document before implementation.
