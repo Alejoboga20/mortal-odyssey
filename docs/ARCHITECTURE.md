@@ -67,16 +67,17 @@ connections that are not built.**
 ```mermaid
 flowchart TD
   pages["Board Sandbox<br/>development page in web"]
+  slice["Gameplay Sandbox<br/>development page in web"]
   screens["Game screens<br/>NOT BUILT"]:::missing
   server["server: rooms, saved campaigns<br/>NOT BUILT"]:::missing
-  coordinator["Campaign coordinator<br/>NOT BUILT"]:::missing
+  coordinator["campaign<br/>coordinator of all systems"]
 
-  subgraph engines["Engines: built and tested alone, NOT CONNECTED"]
-    combat[combat]:::unconnected
-    construction[construction]:::unconnected
-    encounters["encounters<br/>and quests"]:::unconnected
-    effects["effects<br/>and recovery"]:::unconnected
-    divine[divine]:::unconnected
+  subgraph engines["Engines: connected only through the coordinator"]
+    combat[combat]
+    construction[construction]
+    encounters["encounters<br/>and quests"]
+    effects["effects<br/>and recovery"]
+    divine[divine]
   end
 
   session["session<br/>exploration"]
@@ -94,8 +95,9 @@ flowchart TD
 
   screens -.-> coordinator
   server -.-> coordinator
-  coordinator -.-> combat & construction & encounters & effects & divine
-  coordinator -.-> session
+  slice --> coordinator
+  coordinator --> combat & construction & encounters & effects & divine
+  coordinator --> session
   pages --> session
   engines --> session
   engines --> integration
@@ -108,23 +110,23 @@ flowchart TD
   dice --> random
 
   classDef missing stroke-dasharray: 6 4
-  classDef unconnected stroke-width: 3px
 ```
 
 An arrow from or to a group stands for several of its members. Engines also import the foundations directly, which
 the diagram leaves out.
 
-| System         | Connected to the session | Playable in a page | Used by the server |
-| -------------- | ------------------------ | ------------------ | ------------------ |
-| `session`      | It is the session        | Board Sandbox      | No                 |
-| `combat`       | No                       | No                 | No                 |
-| `construction` | No                       | No                 | No                 |
-| `encounters`   | No                       | No                 | No                 |
-| `effects`      | No                       | No                 | No                 |
-| `divine`       | No                       | No                 | No                 |
+| System         | Connected to the session | Playable in a page              | Used by the server |
+| -------------- | ------------------------ | ------------------------------- | ------------------ |
+| `campaign`     | Holds it                 | Gameplay Sandbox                | No                 |
+| `session`      | It is the session        | Board Sandbox, Gameplay Sandbox | No                 |
+| `combat`       | Through `campaign`       | Gameplay Sandbox                | No                 |
+| `construction` | Through `campaign`       | Gameplay Sandbox                | No                 |
+| `encounters`   | Through `campaign`       | Gameplay Sandbox                | No                 |
+| `effects`      | Through `campaign`       | Gameplay Sandbox                | No                 |
+| `divine`       | Through `campaign`       | Gameplay Sandbox                | No                 |
 
 - Engines import types and helpers of the session, but the session does not know them. They never import each other:
-  the coordinator will pass requests and events between them, as
+  the [coordinator](CAMPAIGN_COORDINATOR.md) passes requests and events between them, as
   [the contracts](planning/GAMEPLAY_WAVE_2_CONTRACTS.md) describe.
 - The [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) is staged: its combat and storm show the art, not the engines.
 - Definitions of professions, items, enemies, buildings, quests and gods live in `game-content`.
@@ -141,8 +143,10 @@ the diagram leaves out.
   [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`), the
   [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`), the
   [temple review](art-direction/TEMPLE.md) (`/temple-review`), the
-  [creature review](art-direction/GR-06-MINOTAUR.md) (`/creature-review`) and the
-  [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) (`/golden-scene`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  [creature review](art-direction/GR-06-MINOTAUR.md) (`/creature-review`), the
+  [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) (`/golden-scene`), the
+  [Gameplay Sandbox](GAMEPLAY_SANDBOX_II.md) (`/gameplay-sandbox`) and the
+  [UI Foundation](ui-ux/UI_FOUNDATION.md) (`/ui-foundation`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
@@ -159,6 +163,9 @@ the diagram leaves out.
 - `input/` turns keyboard, mouse and up to four controllers into semantic actions per local
   player. It is the only code that reads devices, and is independent of React and of the rendering
   loop. See [INPUT_SYSTEM.md](INPUT_SYSTEM.md).
+- `game-ui/` is the interface of the game: focus for controllers, hints, layout and components. It holds no rules, and
+  no game screen uses it yet. See [UI_FOUNDATION.md](ui-ux/UI_FOUNDATION.md) and
+  [ADR 16](adr/0016-interface-foundation.md).
 - `display/` owns full screen, display preferences (saved in the browser only) and graphics presets.
   `pwa/` handles installation and new versions. There is no service worker.
 - `stores/` holds Zustand stores, `services/` network access without React, `hooks/` the glue.

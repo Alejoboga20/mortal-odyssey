@@ -47,6 +47,7 @@ export default function DiagnosticsPage() {
         <PageLink to="/asset-studio">Asset Studio</PageLink>
         <PageLink to="/board-sandbox">Board Sandbox</PageLink>
         <PageLink to="/ui-foundation">UI Foundation</PageLink>
+        <PageLink to="/gameplay-sandbox">Gameplay Sandbox</PageLink>
         <PageLink to="/golden-scene">Golden Scene</PageLink>
         <PageLink to="/art-review">Art review</PageLink>
         <PageLink to="/forest-review">Forest review</PageLink>

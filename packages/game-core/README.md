@@ -16,6 +16,7 @@ So far:
 - [the session that joins them](../../docs/GAMEPLAY_SANDBOX_INTEGRATION.md), and
   [contracts between systems](../../docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md)
 - [encounters and quests](../../docs/ENCOUNTER_AND_QUEST_SYSTEM.md)
+- [the campaign that coordinates all of them](../../docs/CAMPAIGN_COORDINATOR.md)
 
 Rules:
 

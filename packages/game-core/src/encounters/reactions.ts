@@ -14,6 +14,7 @@ import type { EncounterContext, EncounterState, EncounterTransition } from './ty
 /** Events of the session after which something can be discovered, completed or over. */
 const RELEVANT_EVENTS: ReadonlySet<SessionEvent['type']> = new Set<SessionEvent['type']>([
   'character-moved',
+  'character-relocated',
   'tiles-discovered',
   'items-collected',
   'items-given',

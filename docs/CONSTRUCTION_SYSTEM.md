@@ -168,14 +168,15 @@ Identifiers come from a counter in the state (`project-3`, `building-3`) and are
 
 ### Collective approval
 
-Section 04 of the Game Design Document decides who approves. **This system does not enforce all of it yet:**
+Section 04 of the Game Design Document decides who approves. This system knows no people. **The
+[campaign coordinator](CAMPAIGN_COORDINATOR.md#collective-approval) enforces it,** and only then sets the fields of this system:
 
-| Decision of the GDD                                             | Here today                                                                                                        |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| A new settlement building needs a strict majority of the humans | **Missing.** Only spending from the storage needs a flag, so a building paid from the inventory needs no approval |
-| Demolishing the temple needs all humans                         | `approvedDemolitionId` is required, but only names the building. Counting votes is left to the coordinator        |
-| Crafting from the storage needs no vote                         | `storageSpendingApproved` is one flag for crafting and construction, so the coordinator has to tell them apart    |
-| An approval belongs to one proposal, and is validated again     | **Missing.** Neither field names a proposal or a revision                                                         |
+| Decision of the GDD                                             | This system                                    | The coordinator                              |
+| --------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
+| A new settlement building needs a strict majority of the humans | Asks for a flag only when the storage pays     | Asks for an approved proposal, whatever pays |
+| Demolishing the temple needs all humans                         | `approvedDemolitionId` names the building      | Fills it only after everyone has approved    |
+| Crafting from the storage needs no vote                         | `storageSpendingApproved` is one flag for both | Tells crafting and construction apart        |
+| An approval belongs to one proposal, and is validated again     | Knows no proposals                             | Compares the exact command, cost and players |
 
 Open in the GDD: upgrades, field structures, demolition of other buildings, and votes of players who disconnect or abstain.
 
@@ -232,6 +233,8 @@ metal, 4 and 3 for a soldier, 3 and 2 for an engineer.
 
 ## For the coordinator
 
+The [campaign coordinator](CAMPAIGN_COORDINATOR.md) does all of this.
+
 1. Keep `ConstructionState` beside the session, and save both together.
 2. Fill the context for each command: other facilities, multipliers of the divine system, and both approvals, as
    [collective approval](#collective-approval) describes.
@@ -248,4 +251,4 @@ metal, 4 and 3 for a soldier, 3 and 2 for an engineer.
 - Demolishing a bridge does not consider who stands on it or on the other bank.
 - A scenario cannot begin with buildings yet.
 - Commands work only while exploring, because `payForAction` does.
-- There is no interface, and the Board Sandbox does not use this system.
+- There is no interface. The [Gameplay Sandbox](GAMEPLAY_SANDBOX_II.md) shows it for diagnosis.

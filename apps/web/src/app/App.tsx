@@ -17,6 +17,8 @@ const diagnostics = import.meta.env.DEV
       StudioSurface: lazy(() => import('../components/asset-studio/AssetStudioSurface.tsx')),
       BoardPage: lazy(() => import('../diagnostics/board/BoardSandboxPage.tsx')),
       BoardSurface: lazy(() => import('../diagnostics/board/BoardSandboxSurface.tsx')),
+      GameplayPage: lazy(() => import('../diagnostics/gameplay/GameplayPage.tsx')),
+      GameplaySurface: lazy(() => import('../diagnostics/gameplay/GameplaySurface.tsx')),
       ArtPage: lazy(() => import('../diagnostics/art-review/ArtReviewPage.tsx')),
       ArtSurface: lazy(() => import('../diagnostics/art-review/ArtReviewSurface.tsx')),
       ForestPage: lazy(() => import('../diagnostics/forest-review/ForestReviewPage.tsx')),
@@ -64,6 +66,16 @@ function currentScreen(pathname: string) {
     };
   }
   if (diagnostics && pathname === '/ui-foundation') return { ui: <diagnostics.UiPage /> };
+  if (diagnostics && pathname === '/gameplay-sandbox') {
+    return {
+      ui: <diagnostics.GameplayPage />,
+      surface: (
+        <Suspense fallback={null}>
+          <diagnostics.GameplaySurface />
+        </Suspense>
+      ),
+    };
+  }
   if (diagnostics && pathname === '/golden-scene') {
     return {
       ui: <diagnostics.GoldenPage />,

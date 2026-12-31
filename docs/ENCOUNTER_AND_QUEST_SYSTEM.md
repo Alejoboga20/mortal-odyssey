@@ -297,12 +297,14 @@ publishes nothing. Content is not saved, so changing or removing definitions can
 
 ## What the coordinator must do
 
+The [campaign coordinator](CAMPAIGN_COORDINATOR.md) does all of this. Drawing from tables is a directive of the host.
+
 1. Create the state, then call `updateEncounters` once.
 2. After every command of the session or of a system, pass each event to `handleEncounterEvent`, with the session and
    `world` after that event.
 3. Carry out the requests in order, or discard everything if one fails. The session has its new revision already.
 4. Suspend exploration for `start-combat` and resume it before passing on `combat-ended`.
-5. Call `applyLevelMilestone` for milestones of the `main` line.
+5. Call `raisePartyLevel` for milestones of the `main` line.
 6. Supply `buildings`, `facts`, `authorizedCharacterIds` and `effectsOn`, and call `updateEncounters` when facts change.
 7. Decide when to draw from tables.
 8. Save this state together with the session.

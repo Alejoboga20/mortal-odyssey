@@ -10,6 +10,8 @@ Contains declarative game definitions. So far:
   provisional.
 - [reference encounters and quests](../../docs/ENCOUNTER_AND_QUEST_SYSTEM.md), which show what the
   engine can do. Not a campaign, and all numbers are provisional.
+- [provisional policies and the diagnostic campaign](../../docs/CAMPAIGN_COORDINATOR.md#policies) of the Gameplay
+  Sandbox. Not a campaign for players.
 
 Rules:
 

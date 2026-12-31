@@ -1,9 +1,9 @@
 # Mortal Odyssey: agent guide
 
 Cooperative, turn-based, tabletop-inspired RPG set in a mythological Ancient Greece.
-**Phase: gameplay systems, not yet a playable game.** The rules exist in `game-core`, but combat, construction,
-encounters and quests, status effects and the divine system are not connected to the session, the client or
-the server. All numbers are provisional. Do not add gameplay without an explicit product requirement.
+**Phase: gameplay systems, not yet a playable game.** The rules exist in `game-core`, and the campaign coordinator joins
+them. Only the development page `/gameplay-sandbox` plays them, with diagnostic content: no game screen and no server
+does. All numbers are provisional. Do not add gameplay without an explicit product requirement.
 
 TypeScript monorepo (pnpm, Turborepo): React + React Three Fiber client, NestJS + Socket.IO
 server, PostgreSQL + Prisma, Zod contracts.
@@ -95,6 +95,7 @@ All agents working on screens, menus, HUD, navigation, focus, controller mapping
 | `apps/web/src/game-ui`                  | Interface of the game: focus navigation, hints, layout, components. No rules    |
 | `apps/web/src/features/board-rendering` | Draws board views of `game-core`. No rules                                      |
 | `apps/web/src/diagnostics/board`        | Board Sandbox: engine, dice, players and models together. Diagnostic rules only |
+| `apps/web/src/diagnostics/gameplay`     | Gameplay Sandbox: a whole campaign with every system. Diagnostic content        |
 | `apps/web/src/diagnostics/art-review`   | `/art-review`: approved assets of the first art gate in the real renderer       |
 | `packages/game-core`                    | Board engine, randomness, dice, future rules. Pure TypeScript                   |
 | `packages/game-content`                 | Future definitions. Data only                                                   |
@@ -113,7 +114,8 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/art-direction/ART_FOUNDATION.md](docs/art-direction/ART_FOUNDATION.md) before creating or changing any 3D asset. Read
 [docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters. Read
 [docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md](docs/SKILL_CHECK_AND_OUTCOME_SYSTEM.md) before resolving any check. Read
-[docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md](docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md) before adding a gameplay system or changing the session.
+[docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md](docs/planning/GAMEPLAY_WAVE_2_CONTRACTS.md) before adding a gameplay system or changing the session. Read
+[docs/CAMPAIGN_COORDINATOR.md](docs/CAMPAIGN_COORDINATOR.md) before sending commands to the game or showing its state.
 
 ## Commands
 
