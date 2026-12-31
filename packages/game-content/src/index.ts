@@ -1,4 +1,5 @@
 /** Public entry point of the declarative game definitions. */
+export * from './campaign/index.js';
 export * from './characters/index.js';
 export * from './effects/index.js';
 export * from './construction/index.js';

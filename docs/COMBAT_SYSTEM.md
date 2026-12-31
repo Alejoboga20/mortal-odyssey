@@ -4,8 +4,8 @@ One combat on its own small board: who acts, where they stand, attacks, abilitie
 `packages/game-core/src/combat`, is plain TypeScript, and gives the same results in the browser and on the server.
 
 It follows section 12 of the [Game Design Document](game-design/GAME_DESIGN_DOCUMENT.md) (GDD) and the
-[contracts of Wave 2](planning/GAMEPLAY_WAVE_2_CONTRACTS.md). There is no interface yet, no coordinator, and it has only
-been tested with fixtures in place of the effects and encounter systems.
+[contracts of Wave 2](planning/GAMEPLAY_WAVE_2_CONTRACTS.md). The [campaign coordinator](CAMPAIGN_COORDINATOR.md)
+connects it with the other systems, and the [Gameplay Sandbox](GAMEPLAY_SANDBOX_II.md) plays it.
 
 Import everything from `@mortal-odyssey/game-core`. The files inside `combat/` are internal.
 
@@ -175,7 +175,7 @@ checks identifiers, positions, turns, eligibility, cooldowns, generator and outc
 
 ## Coordinator
 
-An example, not part of the package. The coordinator keeps all new states together, or none.
+The [campaign coordinator](CAMPAIGN_COORDINATOR.md) does this. The example shows the idea. It keeps all new states together, or none.
 
 ```ts
 const suspended = suspendSession(session, request.combatId);

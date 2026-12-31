@@ -11,10 +11,11 @@ Five systems will be implemented in parallel, each by its own agent on its own b
 | E   | Mythology & Divine        | `divine/`                             | `divine`       |
 
 This document says who owns what and how they talk. It adds no rules to the
-[Game Design Document](../game-design/GAME_DESIGN_DOCUMENT.md) (GDD). None of the five exists yet.
+[Game Design Document](../game-design/GAME_DESIGN_DOCUMENT.md) (GDD). All five exist now, and the
+[campaign coordinator](../CAMPAIGN_COORDINATOR.md) joins them. Where this plan and that document differ, that document is right.
 
-**Implemented and tested:** everything under "Public contracts" and "Existing APIs". **Proposed:** the names of directories
-and the work that is left to each system.
+**Implemented and tested:** everything under "Public contracts" and "Existing APIs", the five systems and the coordinator.
+The sections about branches describe how the wave was built.
 
 ## Rules for every system
 
@@ -38,7 +39,7 @@ flowchart BT
   encounters[C encounters] --> session
   effects[D effects] --> session
   divine[E divine] --> session
-  campaign[Campaign coordinator<br/>after Wave 2] --> combat & construction & encounters & effects & divine
+  campaign[Campaign coordinator] --> combat & construction & encounters & effects & divine
 ```
 
 Arrows are imports. At run time, messages travel through whoever coordinates:
@@ -80,7 +81,7 @@ Where two could claim something:
 - **Stabilizing in combat.** D owns the rule and its operation. In combat, A only charges the action points and checks
   range; the coordinator calls D.
 - **Temple.** B builds and demolishes it, and enforces one temple. E knows which god it belongs to, from `definitionId`,
-  and decides blessing and wrath. Collective approval comes before B's command and is open.
+  and decides blessing and wrath. Collective approval comes before B's command, and belongs to the coordinator.
 - **Field structures.** B asks to open the way. It does not write to the board.
 - **Checks.** Everyone uses `resolveCheck`. Nobody adds up modifiers.
 - **Rewards.** Whoever completes something decides that a reward is due, once. `deliverReward` hands it over. Loot of a
@@ -134,9 +135,10 @@ Facts. Nobody can refuse them, and only the owner publishes them.
 | `building-demolished`     | B     | E, C           | `buildingId`, `definitionId`, `place`                                                       |
 | `quest-milestone-reached` | C     | E, coordinator | `questId`, `milestoneId`, `line`, `characterIds`                                            |
 
+- The session publishes `party-level-raised` and `character-relocated` for steps that only the coordinator takes.
 - An upgrade is `building-completed` with a higher `level`. `place` is a site of the settlement or a tile.
 - `combat-ended` has no conditions of characters: D already knows them.
-- A milestone with `line: 'main'` makes the coordinator call `applyLevelMilestone` with `milestoneId`. Side quests never do.
+- A milestone with `line: 'main'` makes the coordinator call `raisePartyLevel` with `milestoneId`. Side quests never do.
 - The session's own events are `SessionEvent`, which includes every `TurnEvent`. `health-changed`, `clock-advanced`,
   `round-completed` and `character-moved` matter most to others.
 
@@ -197,7 +199,10 @@ A refusal is a value with a kebab-case `reason`. Malformed input throws `RangeEr
 | Take turns in combat                      | `createCombatTurns`, `startCombatTurn`, `spendPoints`, `changeBudgets`, `endTurn`, `setEligibility` |
 | Measure time                              | `startDuration(clock, rounds)`, `remainingRounds(duration, clock)`                                  |
 | Arenas, ranges, areas, ways               | `createHexBoard`, `hexDistance`, `hexesInRadius`, `findPath`, `findReachableTiles`                  |
-| Raise the level                           | `applyLevelMilestone`                                                                               |
+| Raise the level                           | `raisePartyLevel`. Only the coordinator                                                             |
+| Change who has turns while exploring      | `setSessionEligibility`. Only the coordinator                                                       |
+| Move somebody without a way               | `relocateCharacter`. Only the coordinator                                                           |
+| Let the world clock run without a round   | `passWorldRounds`. Only the coordinator                                                             |
 | Roll                                      | `createRandomStream(seed, path)`, `restoreRandom`, `rollDice`                                       |
 
 `runCommand` raises the revision. Call it once per player command, never inside a step.
@@ -321,7 +326,7 @@ Within each branch, with fixtures:
 3. Saving, restoring and continuing gives the same results as continuing.
 4. The same seed and commands give the same results.
 
-For the coordinator, after merging:
+For the coordinator, all in `packages/game-content/tests/campaign`:
 
 5. Ambush: exploration is suspended, the combat ends, exploration continues as it was, and the reward arrives once.
 6. Demolition: the blessing goes, the wrath comes and expires, and a new temple does not end it.

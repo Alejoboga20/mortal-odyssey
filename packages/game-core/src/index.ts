@@ -2,6 +2,7 @@
  * Public entry point of the authoritative game rules. README.md lists the document of each module.
  */
 export * from './board/index.js';
+export * from './campaign/index.js';
 export * from './characters/index.js';
 export * from './construction/index.js';
 export * from './combat/index.js';
