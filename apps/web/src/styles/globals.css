@@ -1,10 +1,12 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+@import './fonts.css';
+@import './tokens.css';
 
 /*
- * Neutral shadcn/ui defaults, not the game's visual identity. The look of interfaces is undecided:
- * docs/art-direction/ART_DIRECTION_DOCUMENT.md does not cover it.
+ * Neutral shadcn/ui defaults for development pages. The game's own look is in tokens.css and applies
+ * inside `GameScreen`: docs/ui-ux/UI_FOUNDATION.md.
  */
 
 @custom-variant dark (&:is(.dark *));

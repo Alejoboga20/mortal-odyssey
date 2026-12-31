@@ -138,6 +138,9 @@ only the frontend, on port 5274, and needs no database. `pnpm test:blender` is d
 `pnpm --filter @mortal-odyssey/e2e test:e2e:board` tests the [Board Sandbox](INTERACTIVE_BOARD_SANDBOX.md), on port 5275 and
 without a database. Run `pnpm build` first.
 
+`pnpm --filter @mortal-odyssey/e2e test:e2e:ui` tests the [UI foundation](ui-ux/UI_FOUNDATION.md#testing), on port 5276, without
+a database or WebGL.
+
 CI does not run graphical tests, because software rendering is slow and its timing varies there.
 
 ## Debugging

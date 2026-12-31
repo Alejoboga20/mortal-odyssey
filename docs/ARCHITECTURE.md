@@ -143,9 +143,10 @@ the diagram leaves out.
   [forest review scene](art-direction/FOREST_TILES.md#review-scene) (`/forest-review`), the
   [philosopher review](art-direction/PHILOSOPHER.md#review-page) (`/philosopher-review`), the
   [temple review](art-direction/TEMPLE.md) (`/temple-review`), the
-  [creature review](art-direction/GR-06-MINOTAUR.md) (`/creature-review`) and the
-  [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) (`/golden-scene`) and the
-  [Gameplay Sandbox](GAMEPLAY_SANDBOX_II.md) (`/gameplay-sandbox`) in development only. Any static host must answer `/controllers` with `index.html`, and
+  [creature review](art-direction/GR-06-MINOTAUR.md) (`/creature-review`), the
+  [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) (`/golden-scene`), the
+  [Gameplay Sandbox](GAMEPLAY_SANDBOX_II.md) (`/gameplay-sandbox`) and the
+  [UI Foundation](ui-ux/UI_FOUNDATION.md) (`/ui-foundation`) in development only. Any static host must answer `/controllers` with `index.html`, and
   serve that file with `Cache-Control: no-cache`. Production builds contain a placeholder message and
   no diagnostics code.
 - All rendering happens on the client with WebGL 2 through React Three Fiber. The server needs
@@ -162,6 +163,9 @@ the diagram leaves out.
 - `input/` turns keyboard, mouse and up to four controllers into semantic actions per local
   player. It is the only code that reads devices, and is independent of React and of the rendering
   loop. See [INPUT_SYSTEM.md](INPUT_SYSTEM.md).
+- `game-ui/` is the interface of the game: focus for controllers, hints, layout and components. It holds no rules, and
+  no game screen uses it yet. See [UI_FOUNDATION.md](ui-ux/UI_FOUNDATION.md) and
+  [ADR 16](adr/0016-interface-foundation.md).
 - `display/` owns full screen, display preferences (saved in the browser only) and graphics presets.
   `pwa/` handles installation and new versions. There is no service worker.
 - `stores/` holds Zustand stores, `services/` network access without React, `hooks/` the glue.

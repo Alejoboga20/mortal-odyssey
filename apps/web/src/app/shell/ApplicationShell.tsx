@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 
 import { ErrorBoundary } from '../../components/ErrorBoundary.tsx';
 import { displaySystem, useDisplayPreferences } from '../../display/index.ts';
+import { useGameUi } from '../../game-ui/use-game-ui.ts';
 import { useInputSystem } from '../../hooks/use-input.ts';
 import { startPwa } from '../../pwa/index.ts';
 import { ApplicationOverlay } from './ApplicationOverlay.tsx';
@@ -20,6 +21,7 @@ interface Props {
  */
 export function ApplicationShell({ surface, children }: Props) {
   useInputSystem();
+  useGameUi();
   useFullscreenActions();
   useEffect(() => displaySystem.start(), []);
   useEffect(() => startPwa(), []);

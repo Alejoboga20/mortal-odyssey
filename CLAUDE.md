@@ -92,6 +92,7 @@ All agents working on screens, menus, HUD, navigation, focus, controller mapping
 | `apps/web/src/input`                    | Keyboard, mouse and controllers as actions per local player                     |
 | `apps/web/src`                          | `app` root, `components`, `scenes` (3D), `stores`, `services`, `hooks`          |
 | `apps/server/src`                       | `modules` (REST), `realtime` (Socket.IO), `database`, `config`                  |
+| `apps/web/src/game-ui`                  | Interface of the game: focus navigation, hints, layout, components. No rules    |
 | `apps/web/src/features/board-rendering` | Draws board views of `game-core`. No rules                                      |
 | `apps/web/src/diagnostics/board`        | Board Sandbox: engine, dice, players and models together. Diagnostic rules only |
 | `apps/web/src/diagnostics/gameplay`     | Gameplay Sandbox: a whole campaign with every system. Diagnostic content        |
@@ -108,6 +109,7 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before structural changes and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for environment, testing and troubleshooting. Read
 [docs/INPUT_SYSTEM.md](docs/INPUT_SYSTEM.md) before handling any user input beyond DOM controls, and
 [docs/DISPLAY_SYSTEM.md](docs/DISPLAY_SYSTEM.md) before adding screens, scenes or display settings. Read
+[docs/ui-ux/UI_FOUNDATION.md](docs/ui-ux/UI_FOUNDATION.md) before building any screen or component of the game. Read
 [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) and
 [docs/art-direction/ART_FOUNDATION.md](docs/art-direction/ART_FOUNDATION.md) before creating or changing any 3D asset. Read
 [docs/INTERACTIVE_BOARD_SANDBOX.md](docs/INTERACTIVE_BOARD_SANDBOX.md) before changing the board, its rendering or characters. Read
@@ -125,6 +127,7 @@ pnpm test:e2e           # browser
 pnpm test:e2e:graphics  # when changing 3D rendering
 pnpm test:e2e:assets    # when changing the Asset Studio or models. No database needed
 pnpm --filter @mortal-odyssey/e2e test:e2e:board   # when changing the board or its sandbox. After pnpm build
+pnpm --filter @mortal-odyssey/e2e test:e2e:ui      # when changing the game's interface. No database needed
 pnpm assets:generate <id>   # also :doctor, :preview, :screenshot, :validate, :check
 pnpm test:blender       # when changing tools/assets/blender. Needs Blender
 pnpm --filter @mortal-odyssey/web test   # one package

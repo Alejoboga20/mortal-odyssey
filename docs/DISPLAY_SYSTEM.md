@@ -127,7 +127,10 @@ for this browser and origin only: `localhost`, a hostname and an IP each have th
 validated when loading and an invalid one gets its default. Blocked or full storage only means that
 preferences last until the page closes. Nothing is sent to the server.
 
-The diagnostics page can change and reset them. A settings menu for players does not exist yet.
+Motion, animation speed and volume are kept the same way, under `mortal-odyssey.presentation`: see
+[UI_FOUNDATION.md](ui-ux/UI_FOUNDATION.md#presentation-settings).
+
+The diagnostics page can change and reset the display preferences. A settings menu for players does not exist yet.
 
 ## Installation (PWA)
 
@@ -244,5 +247,6 @@ or Edge.
 - A controller cannot enter full screen by itself.
 - The right stick button can be pressed by accident. Its binding is one line in `input/bindings.ts`.
 - Reloading or installing an update leaves full screen, and controllers must join again.
-- The interface cannot be operated with a controller yet, apart from full screen and closing its notice.
+- The development pages cannot be operated with a controller, apart from `/ui-foundation`, whose components
+  the screens of the game will use.
 - Nothing works offline.

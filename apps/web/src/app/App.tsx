@@ -35,6 +35,7 @@ const diagnostics = import.meta.env.DEV
       CreatureSurface: lazy(
         () => import('../diagnostics/creature-review/CreatureReviewSurface.tsx'),
       ),
+      UiPage: lazy(() => import('../diagnostics/ui-foundation/UiFoundationPage.tsx')),
       GoldenPage: lazy(() => import('../diagnostics/golden-scene/GoldenScenePage.tsx')),
       GoldenSurface: lazy(() => import('../diagnostics/golden-scene/GoldenSceneSurface.tsx')),
     }
@@ -64,6 +65,7 @@ function currentScreen(pathname: string) {
       ),
     };
   }
+  if (diagnostics && pathname === '/ui-foundation') return { ui: <diagnostics.UiPage /> };
   if (diagnostics && pathname === '/gameplay-sandbox') {
     return {
       ui: <diagnostics.GameplayPage />,
