@@ -1,8 +1,9 @@
 # Mortal Odyssey: agent guide
 
 Cooperative, turn-based, tabletop-inspired RPG set in a mythological Ancient Greece.
-**Phase: technical foundation. No gameplay exists.** Do not add any without an explicit
-product requirement.
+**Phase: gameplay systems, not yet a playable game.** The rules exist in `game-core`, but combat, construction,
+encounters and quests, status effects and the divine system are not connected to the session, the client or
+the server. All numbers are provisional. Do not add gameplay without an explicit product requirement.
 
 TypeScript monorepo (pnpm, Turborepo): React + React Three Fiber client, NestJS + Socket.IO
 server, PostgreSQL + Prisma, Zod contracts.
