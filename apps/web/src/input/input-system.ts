@@ -201,6 +201,15 @@ export class InputSystem {
     this.store.setState({ joinTarget });
   }
 
+  /**
+   * Ends every action in progress and ignores each control until it has been let go. For a change of
+   * screen, so that what was pressed for one screen does nothing on the next.
+   */
+  interrupt(): void {
+    for (const deviceId of this.#trackers.keys()) this.#enqueueRelease(deviceId);
+    this.#deliver();
+  }
+
   /** Resolves to whether the player's controller accepted the vibration. */
   async vibrate(slot: LocalPlayerSlot, vibration: Vibration): Promise<boolean> {
     const deviceId = this.store.getState().assignments[slot]?.deviceId;

@@ -351,3 +351,38 @@ describe('vibration', () => {
     await expect(input.vibrate(3, vibration)).resolves.toBe(false);
   });
 });
+
+describe('actions of the interface', () => {
+  it('gives X and Y actions of their own, next to those they share with the triggers', () => {
+    const fake = join(0);
+    fake.held = { FACE_LEFT: 1 };
+    browser.frame();
+    expect(log().sort()).toEqual(['1 CONTEXT_ACTION pressed', '1 PRIMARY_ACTION pressed']);
+    events = [];
+    fake.held = { FACE_TOP: 1 };
+    browser.frame();
+    expect(log()).toContain('1 OPEN_INVENTORY pressed');
+    fake.held = { LEFT_TRIGGER: 1, RIGHT_TRIGGER: 1 };
+    events = [];
+    browser.frame();
+    expect(log().filter((entry) => /CONTEXT|INVENTORY/.test(entry))).toEqual([
+      '1 OPEN_INVENTORY released',
+    ]);
+  });
+});
+
+describe('interrupt', () => {
+  it('ends what is held, and ignores it until it is let go', () => {
+    const fake = join(0);
+    fake.held = { FACE_BOTTOM: 1 };
+    browser.frame();
+    input.interrupt();
+    expect(log()).toEqual(['1 CONFIRM pressed', '1 CONFIRM released']);
+    for (let step = 0; step < 20; step += 1) browser.frame(50);
+    expect(log()).toHaveLength(2);
+    expect(input.player(1).isActive('CONFIRM')).toBe(false);
+    press(fake);
+    press(fake);
+    expect(log().filter((entry) => entry === '1 CONFIRM pressed')).toHaveLength(2);
+  });
+});

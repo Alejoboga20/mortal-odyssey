@@ -30,6 +30,8 @@ export const DEFAULT_BINDINGS: InputBindings = {
     PREVIOUS_TAB: ['LEFT_BUMPER'],
     NEXT_TAB: ['RIGHT_BUMPER'],
     TOGGLE_FULLSCREEN: ['RIGHT_STICK_PRESS'],
+    CONTEXT_ACTION: ['FACE_LEFT'],
+    OPEN_INVENTORY: ['FACE_TOP'],
   },
   keyboard: {
     CONFIRM: ['Enter', 'NumpadEnter'],
@@ -45,6 +47,8 @@ export const DEFAULT_BINDINGS: InputBindings = {
     PREVIOUS_TAB: ['KeyQ'],
     NEXT_TAB: ['KeyE'],
     TOGGLE_FULLSCREEN: ['KeyV'],
+    CONTEXT_ACTION: ['KeyX'],
+    OPEN_INVENTORY: ['KeyI'],
   },
   mouse: {
     PRIMARY_ACTION: ['LEFT'],

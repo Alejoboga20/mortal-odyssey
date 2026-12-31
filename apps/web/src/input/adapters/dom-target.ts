@@ -1,5 +1,6 @@
 const EDITABLE = 'input, select, textarea, [contenteditable]:not([contenteditable="false"])';
-const INTERACTIVE = `button, a[href], summary, label, ${EDITABLE}`;
+/** `data-focus-id` marks what the game's interface can focus. */
+const INTERACTIVE = `button, a[href], summary, label, [data-focus-id], ${EDITABLE}`;
 
 const matches = (event: Event, selector: string) =>
   event.target instanceof Element && event.target.closest(selector) !== null;

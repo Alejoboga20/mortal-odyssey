@@ -13,6 +13,10 @@ export const INPUT_ACTIONS = [
   'PREVIOUS_TAB',
   'NEXT_TAB',
   'TOGGLE_FULLSCREEN',
+  // Each has a control of its own, unlike PRIMARY_ACTION and SECONDARY_ACTION, which share theirs with
+  // the triggers. A control may stand for several actions: a screen listens to the ones it means.
+  'CONTEXT_ACTION',
+  'OPEN_INVENTORY',
 ] as const;
 export type InputAction = (typeof INPUT_ACTIONS)[number];
 

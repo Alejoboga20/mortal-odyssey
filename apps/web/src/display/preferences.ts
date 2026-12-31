@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { create } from 'zustand';
-import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { preferenceStorage } from '../lib/preference-storage.ts';
 import { GRAPHICS_QUALITIES, RENDER_SCALES } from './graphics.ts';
 
 export const UI_SCALES = [1, 1.25, 1.5, 2] as const;
@@ -26,34 +27,6 @@ export function parsePreferences(stored: unknown): DisplayPreferences {
   return result.success ? result.data : DEFAULT_PREFERENCES;
 }
 
-/** Storage may be blocked or full. Preferences then last until the page closes. */
-const storage: StateStorage = {
-  getItem(key) {
-    try {
-      const value = localStorage.getItem(key);
-      // Rejects malformed content here, where it can be ignored.
-      if (value !== null) JSON.parse(value);
-      return value;
-    } catch {
-      return null;
-    }
-  },
-  setItem(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (error) {
-      console.warn('Display preferences could not be saved', error);
-    }
-  },
-  removeItem(key) {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      // Nothing was stored.
-    }
-  },
-};
-
 interface PreferencesState extends DisplayPreferences {
   update: (changes: Partial<DisplayPreferences>) => void;
   reset: () => void;
@@ -73,7 +46,7 @@ export const useDisplayPreferences = create<PreferencesState>()(
     {
       name: PREFERENCES_KEY,
       version: 1,
-      storage: createJSONStorage(() => storage),
+      storage: createJSONStorage(() => preferenceStorage),
       partialize: ({ quality, renderScale, uiScale }) => ({ quality, renderScale, uiScale }),
       // `merge` validates whatever comes out, from any version.
       migrate: (stored) => stored as DisplayPreferences,

@@ -82,7 +82,7 @@ const stop = inputSystem.onAction(({ player, action, type, value }) => {});
 | Standard gamepads  | Xbox, PlayStation and others that the browser reports as `standard`        |
 | Other gamepads     | Raw input only. Their layout is unknown, so guessing would misfire actions |
 
-Typing in a field, pressing Enter or Space on a focused button, clicking page controls and browser
+Typing in a field, pressing Enter or Space on a focused button or on an element with `data-focus-id`, clicking page controls and browser
 shortcuts do not produce actions. Escape also leaves full screen; pages cannot prevent that.
 
 ## Actions and default bindings
@@ -101,9 +101,15 @@ Provisional defaults, not final gameplay bindings.
 | `PREVIOUS_TAB`        | Left bumper                  | Q                |       |
 | `NEXT_TAB`            | Right bumper                 | E                |       |
 | `TOGGLE_FULLSCREEN`   | Right stick button           | V                |       |
+| `CONTEXT_ACTION`      | X / Square                   | X                |       |
+| `OPEN_INVENTORY`      | Y / Triangle                 | I                |       |
 | `NAVIGATION` (analog) | Left stick                   | Arrow keys, WASD |       |
 | `SECONDARY` (analog)  | Right stick                  |                  |       |
 | `POINTER`, `SCROLL`   |                              |                  | Yes   |
+
+A control may stand for several actions: X produces `PRIMARY_ACTION` and `CONTEXT_ACTION`, Y produces
+`SECONDARY_ACTION` and `OPEN_INVENTORY`. Only the first of each is also on a trigger. A screen listens to one
+of them. The game's interface names commands instead: see [UI_FOUNDATION.md](ui-ux/UI_FOUNDATION.md#focus-navigation).
 
 `TOGGLE_FULLSCREEN` is handled by the application shell, for any device, assigned or not. Browsers do
 not let a controller enter full screen: see [DISPLAY_SYSTEM.md](DISPLAY_SYSTEM.md#browser-restrictions).
@@ -125,6 +131,8 @@ touching consumers. There is no remapping interface yet.
 - **Lost focus:** everything is released, and nothing is read until the page has focus again. A
   button still held then is ignored until it is let go. Clicking in the developer tools counts as
   losing focus.
+- **Another screen:** `interrupt()` releases everything too, so that what was pressed for one screen does
+  nothing on the next. The interface's navigation calls it.
 - **Full screen:** entering or leaving releases everything once. Slots and the loop are unaffected.
 
 ## Local players
