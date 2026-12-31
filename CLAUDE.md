@@ -109,7 +109,8 @@ pnpm --filter @mortal-odyssey/web test   # one package
 7. Do not introduce circular dependencies. `scripts/check-boundaries.mjs` holds the allowed graph.
 8. Prefer simple, explicit implementations.
 9. Do not add infrastructure without a demonstrated requirement.
-10. Do not make undocumented architectural changes; record decisions in `docs/adr`.
+10. Do not make undocumented architectural changes; record decisions in `docs/adr`. When adding or connecting a
+    game system, update the diagram and table in [Game systems](docs/ARCHITECTURE.md#game-systems).
 11. Run the relevant tests before declaring a task complete.
 12. Do not claim that unexecuted tests passed.
 13. Do not invent game mechanics or art direction.
