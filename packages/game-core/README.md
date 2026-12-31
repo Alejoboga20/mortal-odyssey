@@ -24,5 +24,4 @@ Rules:
 - Rules live here; the data they operate on lives in `game-content`.
 - Logic should be deterministic, serializable and testable without a running application.
 
-Intended (not implemented) concepts are described in
-[docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md#future-deterministic-game-engine).
+[docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md#game-systems) shows how the systems relate and which are connected.

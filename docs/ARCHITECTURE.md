@@ -56,8 +56,79 @@ How the boundaries are enforced:
   types, so platform APIs are type errors. ESLint rejects framework imports.
 - **Public API:** packages are compiled to `dist` and expose only what `exports` lists.
 
-`game-core` and `game-content` each export one placeholder constant, used to verify that both
-applications resolve them. Delete it when a real export exists.
+`server` depends on `game-core` and `game-content` but uses neither yet: only a test imports them. Each still
+exports one constant that proves both applications resolve it. Delete it once the server uses a real export.
+
+## Game systems
+
+What is inside `game-core`, and what plays it today. **Solid arrows are imports that exist. Dotted arrows are
+connections that are not built.**
+
+```mermaid
+flowchart TD
+  pages["Board Sandbox<br/>development page in web"]
+  screens["Game screens<br/>NOT BUILT"]:::missing
+  server["server: rooms, saved campaigns<br/>NOT BUILT"]:::missing
+  coordinator["Campaign coordinator<br/>NOT BUILT"]:::missing
+
+  subgraph engines["Engines: built and tested alone, NOT CONNECTED"]
+    combat[combat]:::unconnected
+    construction[construction]:::unconnected
+    encounters["encounters<br/>and quests"]:::unconnected
+    effects["effects<br/>and recovery"]:::unconnected
+    divine[divine]:::unconnected
+  end
+
+  session["session<br/>exploration"]
+  integration["integration<br/>contracts between systems"]
+
+  subgraph foundations["Foundations"]
+    characters[characters]
+    inventory[inventory]
+    turns[turns]
+    checks[skill-checks]
+    board[board]
+    dice[dice]
+    random[random]
+  end
+
+  screens -.-> coordinator
+  server -.-> coordinator
+  coordinator -.-> combat & construction & encounters & effects & divine
+  coordinator -.-> session
+  pages --> session
+  engines --> session
+  engines --> integration
+  session --> integration
+  session --> foundations
+  integration --> foundations
+  inventory --> board
+  turns --> board & dice & random
+  checks --> dice & random
+  dice --> random
+
+  classDef missing stroke-dasharray: 6 4
+  classDef unconnected stroke-width: 3px
+```
+
+An arrow from or to a group stands for several of its members. Engines also import the foundations directly, which
+the diagram leaves out.
+
+| System         | Connected to the session | Playable in a page | Used by the server |
+| -------------- | ------------------------ | ------------------ | ------------------ |
+| `session`      | It is the session        | Board Sandbox      | No                 |
+| `combat`       | No                       | No                 | No                 |
+| `construction` | No                       | No                 | No                 |
+| `encounters`   | No                       | No                 | No                 |
+| `effects`      | No                       | No                 | No                 |
+| `divine`       | No                       | No                 | No                 |
+
+- Engines import types and helpers of the session, but the session does not know them. They never import each other:
+  the coordinator will pass requests and events between them, as
+  [the contracts](planning/GAMEPLAY_WAVE_2_CONTRACTS.md) describe.
+- The [Golden Scene](art-direction/GOLDEN_REFERENCE_SCENE.md) is staged: its combat and storm show the art, not the engines.
+- Definitions of professions, items, enemies, buildings, quests and gods live in `game-content`.
+- **Keep this section current.** A pull request that adds a system or connects one updates the diagram and the table.
 
 ## Frontend
 
@@ -152,9 +223,9 @@ sequenceDiagram
   S-->>C: broadcast result
 ```
 
-## Future: deterministic game engine
+## Deterministic game engine
 
-Intended properties of `game-core`:
+Properties of `game-core`:
 
 - **Commands:** every game action is a serializable description of an intention.
 - **Deterministic transitions:** the same state and command always give the same result.
@@ -164,8 +235,9 @@ Intended properties of `game-core`:
 
 Time, randomness and I/O are passed in, never read from the environment.
 
-The [gameplay session](GAMEPLAY_SANDBOX_INTEGRATION.md) does this for exploration, in the browser only. Further systems
-join it through [these contracts](planning/GAMEPLAY_WAVE_2_CONTRACTS.md).
+The [gameplay session](GAMEPLAY_SANDBOX_INTEGRATION.md) does this for exploration, in the browser only. Each engine does
+it for its own state. **Future:** one campaign state that holds the session and every engine, and migration of old
+saves: today, data of another version is rejected.
 
 ## Testing
 
